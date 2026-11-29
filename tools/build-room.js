@@ -121,7 +121,7 @@ ${PRESETS.map(([n, w, d]) => `      <button type="button" data-n="${n}" data-w="
 
   <article>
     <h2>침대는 매트리스가 아니라 프레임 치수로</h2>
-    <p>매트리스 크기는 퀸이 1500 × 2000mm, 슈퍼싱글이 1100 × 2000mm인 제품이 많습니다. 하지만 방에 들어가는 건 프레임이에요. 헤드보드가 있는 프레임은 매트리스보다 길어서, 같은 슈퍼싱글이라도 프레임 길이가 2170mm인 제품이 있습니다. 판매 페이지에서 ‘프레임 전체 크기’를 찾아 넣어야 실제와 맞습니다.</p>
+    <p>침대 크기를 나란히 비교하려면 <a href="/bed-size/">침대 사이즈 비교</a>를 보세요. 매트리스 크기는 퀸이 1500 × 2000mm, 슈퍼싱글이 1100 × 2000mm인 제품이 많습니다. 하지만 방에 들어가는 건 프레임이에요. 헤드보드가 있는 프레임은 매트리스보다 길어서, 같은 슈퍼싱글이라도 프레임 길이가 2170mm인 제품이 있습니다. 판매 페이지에서 ‘프레임 전체 크기’를 찾아 넣어야 실제와 맞습니다.</p>
 
     <h2>먼저 큰 가구, 그다음 문과 통로</h2>
     <p>침대·옷장·소파처럼 큰 가구 자리부터 잡고, 문이 열리는 영역과 지나다닐 길을 비워 둔 뒤 작은 가구를 채우면 실패가 줄어듭니다. 옷장은 문을 여는 공간까지, 서랍장은 서랍을 빼는 공간까지 앞쪽을 비워 두세요. 이 도우미에서 가구 앞에 빈 상자를 하나 넣어 두면 그 공간을 확인할 수 있어요.</p>
@@ -352,8 +352,14 @@ document.addEventListener('click', e => { if (e.target.closest('[data-a="reset"]
 (function(){
   const q = new URLSearchParams(location.search); const w = parseFloat(q.get('w')), l = parseFloat(q.get('l'));
   const loaded = load();
-  if (w > 0 && l > 0 && w < 30 && l < 30) { $('rw').value = Math.round(w * 100); $('rd').value = Math.round(l * 100); history.replaceState(null, '', location.pathname); }
-  if (!loaded) { items = [{ n: '퀸 침대', w: 150, d: 200, x: 0, y: 0 }, { n: '옷장', w: 120, d: 60, x: 210, y: 0 }, { n: '책상', w: 120, d: 60, x: 0, y: 300 }]; }
+  if (w > 0 && l > 0 && w < 30 && l < 30) { $('rw').value = Math.round(w * 100); $('rd').value = Math.round(l * 100); }
+  // 침대 사이즈 페이지에서 ?bed=SS|Q|K|LK 로 오면 그 침대를 넣어 줌
+  const BEDS = { SS: ['슈퍼싱글 침대', 110, 200], Q: ['퀸 침대', 150, 200], K: ['킹 침대', 160, 200], LK: ['라지킹 침대', 180, 200] };
+  const bed = BEDS[(q.get('bed') || '').toUpperCase()];
+  if (location.search) history.replaceState(null, '', location.pathname);
+  if (bed && !loaded) { items = [{ n: bed[0], w: bed[1], d: bed[2], x: 0, y: 0 }]; }
+  else if (bed) { items.forEach(clamp); const p = freeSpot(bed[1], bed[2]); items.push({ n: bed[0], w: bed[1], d: bed[2], x: p.x, y: p.y }); sel = items.length - 1; }
+  if (!loaded && !bed) { items = [{ n: '퀸 침대', w: 150, d: 200, x: 0, y: 0 }, { n: '옷장', w: 120, d: 60, x: 210, y: 0 }, { n: '책상', w: 120, d: 60, x: 0, y: 300 }]; }
   items.forEach(clamp);
   render();
 })();

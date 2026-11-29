@@ -107,7 +107,7 @@ const faq = [
 ];
 
 const html = kit.head({
-  title: '견적서 작성기 – 인테리어·공사 견적서 양식 무료 작성, 부가세 자동 계산·PDF 저장',
+  title: '견적서 양식 무료 작성 – 인테리어·공사 견적서, 부가세 자동 계산·PDF·이미지 저장',
   desc: '공종별 항목과 수량·단가를 넣으면 공급가액·부가세·합계와 한글 금액이 자동으로 계산되는 무료 인테리어 견적서 양식입니다. 로그인 없이 바로 작성하고 PDF로 저장하세요.',
   url: 'https://jibcalc.com/estimate/',
   jsonld: kit.faqJsonLd(faq),

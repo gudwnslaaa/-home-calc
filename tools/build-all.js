@@ -4,6 +4,6 @@ const { execFileSync } = require('child_process');
 const path = require('path');
 const run = (f) => execFileSync(process.execPath, [path.join(__dirname, f)], { stdio: ['ignore', 'pipe', 'inherit'] });
 run('apply-theme.js');
-for (const b of ['vat', 'labor', 'estimate', 'area', 'pyeong', 'waste', 'measure', 'schedule', 'insulation', 'room', 'moving', 'order', '404']) run(`build-${b}.js`);
+for (const b of ['vat', 'labor', 'estimate', 'area', 'pyeong', 'waste', 'measure', 'schedule', 'insulation', 'room', 'moving', 'order', 'bedsize', 'movein', '404']) run(`build-${b}.js`);
 run('sync-lists.js');
 process.stdout.write(run('stamp-assets.js'));

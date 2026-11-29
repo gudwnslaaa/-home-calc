@@ -22,7 +22,7 @@ const faq = [
 ];
 
 const html = kit.head({
-  title: '뽁뽁이 계산기 – 창문 단열 뽁뽁이 롤 수·문풍지·단열벽지 수량 계산',
+  title: '단열뽁뽁이 계산기 – 창문 뽁뽁이 롤 수·재단표, 문풍지·단열벽지 수량',
   desc: '창문 유리 크기를 넣으면 단열 뽁뽁이가 몇 롤 필요한지, 어떻게 잘라야 하는지 재단표까지 알려 줍니다. 문풍지 길이와 결로 잦은 벽에 바를 단열벽지 롤 수도 함께 계산하세요.',
   url: 'https://jibcalc.com/insulation/',
   jsonld: kit.faqJsonLd(faq),
