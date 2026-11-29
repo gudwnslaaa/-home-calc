@@ -23,7 +23,8 @@ for (const f of walk(ROOT)) {
 }
 // 서비스 워커 저장소 이름도 함께 바꿔 옛 저장분을 정리
 const swp = path.join(ROOT, 'sw.js');
-const sw = fs.readFileSync(swp, 'utf8').replace(/const CACHE = 'jibcalc-[^']+';/, `const CACHE = 'jibcalc-${V.css}${V.js}';`)
+const IMG = ['favicon.svg', 'img/logo-mark.svg', 'favicon-32.png', 'apple-touch-icon.png'].map((f) => fs.existsSync(path.join(ROOT, f)) ? ver(f) : '').join('').slice(0, 8); // 로고가 바뀌어도 저장분 교체
+const sw = fs.readFileSync(swp, 'utf8').replace(/const CACHE = 'jibcalc-[^']+';/, `const CACHE = 'jibcalc-${V.css}${V.js}${IMG}';`)
   .replace(/'\/common\.css(\?v=[0-9a-f]+)?'/, `'/common.css?v=${V.css}'`).replace(/'\/common\.js(\?v=[0-9a-f]+)?'/, `'/common.js?v=${V.js}'`);
 fs.writeFileSync(swp, sw);
 console.log(`버전 표시: css ${V.css}, js ${V.js} · ${n}개 파일 갱신`);
