@@ -113,7 +113,7 @@ ${extraStyle}
 const back = (href, text) => `<p style="margin-bottom:10px"><a href="${href}" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">${text}</a></p>`;
 
 const foot = (note) => `  <footer>
-    <div class="foot-links"><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a></div>
+    <div class="foot-links"><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
     ${note}
   </footer>
 </div>
