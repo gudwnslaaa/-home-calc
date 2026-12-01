@@ -1,23 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jibcalc.com/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/tile/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/wallpaper/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/paint/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/floor/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jibcalc.com/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/tile/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/wallpaper/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/paint/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/floor/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jibcalc.com/pyeong/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/39/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/49/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/59/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/74/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/84/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/101/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/114/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jibcalc.com/area/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/size-1/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/size-3/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/size-5/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/pyeong/size-10/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jibcalc.com/waste/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jibcalc.com/measure/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jibcalc.com/schedule/</loc><lastmod>2026-11-28</lastmod></url>
@@ -27,10 +16,16 @@
   <url><loc>https://jibcalc.com/insulation/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jibcalc.com/room/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jibcalc.com/moving/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jibcalc.com/order/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jibcalc.com/bed-size/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jibcalc.com/move-in/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jibcalc.com/about/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/renovation-order/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/bathroom-tile/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/wallpaper-quote/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/self-paint/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/floor-choice/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/guide/winter-window/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://jibcalc.com/about/</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://jibcalc.com/privacy/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://jibcalc.com/contact/</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

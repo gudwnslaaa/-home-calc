@@ -63,7 +63,7 @@ const EXTRA_STYLE = `<style>
 @media (max-width:560px){ .swap{flex-direction:column;align-items:stretch} .swap .eq{text-align:center;padding:0} }
 </style>`;
 
-function head({ title, desc, url, jsonld = '' }) {
+function head({ title, desc, url, jsonld = '', noindex = false }) {
   jsonld = require('./site-kit').crumbJsonLd(title.split(' – ')[0], url) + jsonld;
   return `<!doctype html>
 <html lang="ko">
@@ -82,7 +82,7 @@ function head({ title, desc, url, jsonld = '' }) {
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${url}">
 ${jsonld}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 ${BASE_STYLE}
@@ -103,7 +103,7 @@ ${EXTRA_STYLE}
 const BACK = (href, text) => `<p style="margin-bottom:10px"><a href="${href}" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">${text}</a></p>`;
 
 const FOOT = `  <footer>
-    <div class="foot-links"><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
     결과는 참고용 추정치입니다. 아파트 공급면적은 단지마다 다르니 분양 공고나 건축물대장으로 확인하세요.
   </footer>
 </div>
@@ -332,7 +332,7 @@ function areaPage(n) {
     return `<tr><td>${Math.round(r * 100)}%</td><td>약 ${f0(s)}㎡</td><td>약 ${f1(m2ToPyeong(s))}평</td></tr>`;
   }).join('');
 
-  return head({ title, desc, url }) + `  <header>
+  return head({ title, desc, url, noindex: true }) + `  <header>
     ${BACK('/pyeong/', '평수 계산기로 돌아가기')}
     <h1>${n}㎡는 몇 평?</h1>
     <p>전용면적 ${n}㎡를 평으로 바꾸고, 흔히 말하는 평형과의 차이를 정리했습니다.</p>
@@ -391,7 +391,7 @@ function sizePage(n) {
   const title = `${n}평 크기는 어느 정도? ${f2(m2)}㎡를 방 치수로 보기 | 집 공사 계산기`;
   const desc = `${n}평은 약 ${f2(m2)}㎡입니다. 정사각형이면 한 변 약 ${side.toFixed(2)}m, 직사각형 방 치수 예시와 계산 방법, 도배·장판 수량까지 바로 이어서 계산해 보세요.`;
   const url = `https://jibcalc.com/pyeong/size-${n}/`;
-  return head({ title, desc, url }) + `  <header>
+  return head({ title, desc, url, noindex: true }) + `  <header>
     ${BACK('/pyeong/', '평수 계산기로 돌아가기')}
     <h1>${n}평 크기는 어느 정도?</h1>
     <p>${n}평을 ㎡와 실제 방 치수로 바꿔 봤습니다.</p>

@@ -77,7 +77,7 @@ function crumbJsonLd(name, url) {
     { '@type': 'ListItem', position: 2, name, item: url }] })}</script>\n`;
 }
 
-function head({ title, desc, url, jsonld = '', extraStyle = '' }) {
+function head({ title, desc, url, jsonld = '', extraStyle = '', noindex = false }) {
   jsonld = crumbJsonLd(title.split(' – ')[0], url) + jsonld;
   return `<!doctype html>
 <html lang="ko">
@@ -96,7 +96,7 @@ function head({ title, desc, url, jsonld = '', extraStyle = '' }) {
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${url}">
+${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${url}">
 ${jsonld}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 ${BASE_STYLE}
@@ -117,7 +117,7 @@ ${extraStyle}
 const back = (href, text) => `<p style="margin-bottom:10px"><a href="${href}" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">${text}</a></p>`;
 
 const foot = (note) => `  <footer>
-    <div class="foot-links"><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
     ${note}
   </footer>
 </div>
