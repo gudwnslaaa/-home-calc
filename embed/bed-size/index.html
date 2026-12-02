@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<base target="_blank">
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>침대 사이즈 비교 – 슈퍼싱글·퀸·킹·라지킹 크기(mm), 우리 방에 들어갈까?</title>
+<meta name="description" content="슈퍼싱글 1100×2000, 퀸 1500×2000, 킹 1600×2000, 라지킹 1800×2000mm. 침대 사이즈를 같은 축척 그림으로 비교하고, 방 크기를 넣으면 양옆·발치에 남는 공간을 바로 계산합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집 공사 계산기">
+<meta property="og:title" content="침대 사이즈 비교 – 슈퍼싱글·퀸·킹·라지킹 크기(mm), 우리 방에 들어갈까?">
+<meta property="og:description" content="슈퍼싱글 1100×2000, 퀸 1500×2000, 킹 1600×2000, 라지킹 1800×2000mm. 침대 사이즈를 같은 축척 그림으로 비교하고, 방 크기를 넣으면 양옆·발치에 남는 공간을 바로 계산합니다.">
+<meta property="og:url" content="https://jibcalc.com/bed-size/">
+<meta property="og:image" content="https://jibcalc.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jibcalc.com/bed-size/">
+<script type="application/ld+json" id="crumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"집 공사 계산기","item":"https://jibcalc.com/"},{"@type":"ListItem","position":2,"name":"침대 사이즈 비교","item":"https://jibcalc.com/bed-size/"}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
+:root{
+  color-scheme:light;
+  --bg:#eef0ec; --card:#ffffff; --ink:#1c2024; --muted:#5b636b; --line:#d6dad3;
+  --field:#f7f8f5; --accent:#7a5a00; --accent-soft:#fff3c4; --soft:#f2f3ef;
+  --tape:#ffc400; --tape-deep:#e0ab00; --panel:#1c2024;
+  --shadow:0 1px 0 rgba(28,32,36,.04);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums}
+/* 페이지 맨 위 줄자 띠 */
+body::before{content:"";display:block;height:14px;background-color:var(--tape);
+  background-image:
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px);
+  background-size:100% 9px,100% 4px;background-repeat:no-repeat;background-position:0 0,0 0;
+  border-bottom:1px solid var(--tape-deep)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+a{color:var(--ink);text-decoration-color:var(--tape);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+header{text-align:left;margin-bottom:8px}
+header h1{font-size:1.85rem;font-weight:700;margin:4px 0 6px;letter-spacing:-0.02em;line-height:1.3}
+header p{margin:0;color:var(--muted);font-size:1rem;max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:-0.01em}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:5px;background:var(--tape);color:var(--ink);font-size:.8rem;font-weight:700;margin-right:9px;vertical-align:1px}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--field);color:var(--ink);font-size:1rem;font-family:inherit;
+  transition:border-color .15s, box-shadow .15s, background .15s}
+input::placeholder,textarea::placeholder{color:#8f969c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--card);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.del{border:none;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer;
+  min-width:44px;min-height:44px;padding:8px 10px;line-height:1;border-radius:8px}
+.del:hover{color:var(--ink);background:var(--soft)}
+.add{margin-top:6px;border:1px dashed #b9beb6;background:transparent;color:var(--ink);
+  border-radius:10px;padding:11px 12px;cursor:pointer;font-size:.92rem;width:100%;font-family:inherit;font-weight:500}
+.add:hover{border-color:var(--ink);background:var(--accent-soft)}
+.hint{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.divider{height:1px;background:var(--line);margin:22px 0}
+/* 결과판: 흑연색 바탕에 노란 숫자. 안쪽은 색 변수를 바꿔 어두운 판에 맞춤 */
+.result{--card:#1c2024;--ink:#f2f3ef;--muted:#aeb4b9;--line:#353b41;--field:#262b30;--soft:#262b30;--accent:#ffc400;--accent-soft:rgba(255,196,0,.16);
+  background:var(--panel);color:var(--ink);border-color:var(--panel);position:relative;overflow:hidden;padding-top:30px}
+.result::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg,#1c2024 0 1px,transparent 1px 10px);background-size:100% 4px;background-repeat:no-repeat}
+.result a{color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
+.stat .k{font-size:.86rem;color:var(--muted)}
+.stat .v{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-0.02em;line-height:1.25;margin-top:2px}
+.stat .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
+.detail{margin-top:14px;font-size:.92rem;color:var(--muted);line-height:1.9}
+.detail b{color:var(--ink);font-weight:600}
+.ad-slot{margin-top:20px;min-height:0}
+article{margin-top:48px;padding:0 2px;max-width:40em}
+article h2{font-size:1.2rem;font-weight:700;margin:40px 0 10px;letter-spacing:-0.01em}
+article h3{font-size:1rem;font-weight:700;margin:24px 0 4px}
+article p,article li{color:#30363c}
+article table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;margin:12px 0;
+  background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+article th,article td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
+article tr:last-child td{border-bottom:none}
+article th{color:var(--muted);font-weight:600;background:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:left}
+@media (max-width:560px){
+  .wrap{padding-top:20px}
+  header h1{font-size:1.6rem}
+  .card{padding:20px 16px}
+  .g2,.g3{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 1fr auto}
+  .row .name{grid-column:1 / -1}
+  .big{grid-template-columns:1fr 1fr}
+  .stat{padding:13px 14px}
+  .stat .v{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.beds{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+@media (max-width:640px){ .beds{grid-template-columns:1fr 1fr} }
+.bed{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.bed[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--tape) inset}
+.bed b{display:block;font-size:1.05rem}
+.bed .mm{display:block;font-variant-numeric:tabular-nums;margin-top:2px;white-space:nowrap;font-size:.9rem}
+.bed .who{display:block;color:var(--muted);font-size:.82rem;margin-top:4px;line-height:1.4}
+.scale{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-top:18px}
+.scale svg{width:100%;height:auto;display:block}
+.cmp{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:right}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffc400">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/common.css?v=36fed339">
+</head>
+<body class="embed">
+<div class="wrap">
+  <header>
+    <p style="margin-bottom:10px"><a href="/" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">집 공사 계산기 처음으로</a></p>
+    <h1>침대 사이즈 비교</h1>
+    <p>매트리스 크기를 한눈에 보고, 우리 방에 넣었을 때 남는 공간까지 바로 확인하세요.</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">1</span>침대 고르기</h2>
+    <div class="beds" role="group" aria-label="침대 크기">
+      <button type="button" class="bed" data-k="SS" aria-pressed="false"><b>슈퍼싱글 <small style="color:var(--muted);font-weight:400">SS</small></b><span class="mm">1100 × 2000mm</span><span class="who">혼자 넉넉하게</span></button>
+      <button type="button" class="bed" data-k="Q" aria-pressed="true"><b>퀸 <small style="color:var(--muted);font-weight:400">Q</small></b><span class="mm">1500 × 2000mm</span><span class="who">두 사람이 쓰는 가장 흔한 크기</span></button>
+      <button type="button" class="bed" data-k="K" aria-pressed="false"><b>킹 <small style="color:var(--muted);font-weight:400">K</small></b><span class="mm">1600 × 2000mm</span><span class="who">퀸보다 10cm 넓게</span></button>
+      <button type="button" class="bed" data-k="LK" aria-pressed="false"><b>라지킹 <small style="color:var(--muted);font-weight:400">LK</small></b><span class="mm">1800 × 2000mm</span><span class="who">두 사람이 넓게, 아이와 함께</span></button>
+    </div>
+    <input type="hidden" id="bed" value="Q">
+    <p class="hint">여러 브랜드 매트리스에서 공통으로 쓰는 크기예요. 프레임은 이보다 커요.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>방 크기 (cm)</h2>
+    <div class="grid g2">
+      <div><label for="rw">방 가로 (cm)</label><input id="rw" data-cm="1" data-unit="none" type="number" inputmode="numeric" min="100" step="1" value="330"></div>
+      <div><label for="rd">방 세로 (cm)</label><input id="rd" data-unit="none" type="number" inputmode="numeric" min="100" step="1" value="360"></div>
+      <div><label for="fx">프레임이 더 큰 만큼 (cm)</label><input id="fx" data-unit="none" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+    </div>
+    <p class="hint">침대 머리를 벽에 붙이고 방 가운데에 둔다고 보고 계산해요. 프레임 크기를 알면 매트리스보다 큰 만큼(예: 길이 +17cm)을 넣으세요.</p>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <h2>우리 방에 넣으면</h2>
+    <div class="big">
+      <div class="stat"><div class="k">양옆에 남는 공간</div><div class="v" id="rSide">0<small>cm씩</small></div></div>
+      <div class="stat"><div class="k">발치에 남는 공간</div><div class="v" id="rFoot">0<small>cm</small></div></div>
+    </div>
+    <div class="detail" id="rDetail"></div>
+    <div class="actions" style="margin-top:12px"><a class="btn primary" id="goRoom" href="/room/">가구 배치 도우미에서 넣어 보기</a></div>
+  </section>
+
+  <!-- 애드센스 승인 후 광고 코드를 여기에 넣으세요 -->
+  <div class="ad-slot"></div>
+
+  <div class="scale"><svg viewBox="0 0 760 280" role="img" aria-label="슈퍼싱글·퀸·킹·라지킹 매트리스 크기를 같은 축척으로 비교한 그림" font-family="inherit"><g><rect x="20" y="20" width="110" height="200" rx="6" fill="#fff3c4" stroke="#1c2024" stroke-width="2"/>
+      <rect x="28" y="28" width="94" height="26" rx="5" fill="#ffe58a"/>
+      <text x="75" y="120" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2024">슈퍼싱글</text>
+      <text x="75" y="150" text-anchor="middle" font-size="18" fill="#5b636b">1100×2000</text>
+      <text x="75" y="250" text-anchor="middle" font-size="20" fill="#5b636b">폭 110cm</text></g><g><rect x="170" y="20" width="150" height="200" rx="6" fill="#fff3c4" stroke="#1c2024" stroke-width="2"/>
+      <rect x="178" y="28" width="134" height="26" rx="5" fill="#ffe58a"/>
+      <text x="245" y="120" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2024">퀸</text>
+      <text x="245" y="150" text-anchor="middle" font-size="18" fill="#5b636b">1500×2000</text>
+      <text x="245" y="250" text-anchor="middle" font-size="20" fill="#5b636b">폭 150cm</text></g><g><rect x="360" y="20" width="160" height="200" rx="6" fill="#fff3c4" stroke="#1c2024" stroke-width="2"/>
+      <rect x="368" y="28" width="144" height="26" rx="5" fill="#ffe58a"/>
+      <text x="440" y="120" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2024">킹</text>
+      <text x="440" y="150" text-anchor="middle" font-size="18" fill="#5b636b">1600×2000</text>
+      <text x="440" y="250" text-anchor="middle" font-size="20" fill="#5b636b">폭 160cm</text></g><g><rect x="560" y="20" width="180" height="200" rx="6" fill="#fff3c4" stroke="#1c2024" stroke-width="2"/>
+      <rect x="568" y="28" width="164" height="26" rx="5" fill="#ffe58a"/>
+      <text x="650" y="120" text-anchor="middle" font-size="26" font-weight="700" fill="#1c2024">라지킹</text>
+      <text x="650" y="150" text-anchor="middle" font-size="18" fill="#5b636b">1800×2000</text>
+      <text x="650" y="250" text-anchor="middle" font-size="20" fill="#5b636b">폭 180cm</text></g></svg></div>
+
+  <article>
+    <h2>침대 사이즈 한눈에 보기</h2>
+    <table class="cmp">
+      <thead><tr><th>크기</th><th>가로 × 세로 (mm)</th><th>바닥 면적</th><th>평</th></tr></thead>
+      <tbody>
+        <tr><td><b>슈퍼싱글</b> (SS)</td><td>1100 × 2000</td><td>2.20㎡</td><td>0.67평</td></tr>
+        <tr><td><b>퀸</b> (Q)</td><td>1500 × 2000</td><td>3.00㎡</td><td>0.91평</td></tr>
+        <tr><td><b>킹</b> (K)</td><td>1600 × 2000</td><td>3.20㎡</td><td>0.97평</td></tr>
+        <tr><td><b>라지킹</b> (LK)</td><td>1800 × 2000</td><td>3.60㎡</td><td>1.09평</td></tr>
+      </tbody>
+    </table>
+    <p>네 가지 모두 길이는 2000mm로 같고 폭만 다릅니다. 퀸에서 라지킹으로 바꾸면 폭이 30cm 늘어나는데, 방에서는 양옆 통로가 15cm씩 줄어드는 셈이에요.</p>
+
+    <h2>매트리스 크기와 프레임 크기는 달라요</h2>
+    <p>위 크기는 매트리스 기준입니다. 방에 실제로 들어가는 건 프레임이라, 헤드보드나 테두리가 있으면 더 커집니다. 예를 들어 슈퍼싱글 매트리스(1100 × 2000mm)를 올리는 프레임 중에는 길이가 2170mm인 제품도 있어요. 사기 전에 판매 페이지에서 ‘프레임 전체 크기’를 꼭 확인하세요.</p>
+
+    <h2>방에 넣기 전에 볼 것</h2>
+    <ul>
+      <li>침대 옆으로 지나다닐 폭과, 옷장 문·서랍을 열 공간이 남는지</li>
+      <li>방문이 열리는 자리에 침대 모서리가 걸리지 않는지</li>
+      <li>엘리베이터·현관·방문을 매트리스가 통과할 수 있는지 (특히 라지킹)</li>
+    </ul>
+    <p>옷장·책상까지 함께 놓아 보려면 <a href="/room/">가구 배치 도우미</a>를, 방 넓이를 평으로 보고 싶다면 <a href="/pyeong/">평수 계산기</a>를 쓰세요.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>슈퍼싱글 사이즈는 얼마인가요?</h3>
+    <p>슈퍼싱글(SS) 매트리스는 가로 1100 × 세로 2000mm인 제품이 많습니다. 시몬스·씰리·킹스다운·에몬스 같은 여러 브랜드의 슈퍼싱글이 이 크기예요. 프레임은 이보다 커서, 헤드보드가 있으면 길이가 2100mm를 넘기도 합니다.</p>
+    <h3>퀸, 킹, 라지킹은 얼마나 다른가요?</h3>
+    <p>매트리스 기준으로 퀸은 1500 × 2000mm, 킹은 1600 × 2000mm, 라지킹은 1800 × 2000mm인 제품이 많습니다. 길이는 같고 폭만 다르며, 퀸과 라지킹은 폭이 30cm 차이 납니다.</p>
+    <h3>싱글 사이즈는 왜 없나요?</h3>
+    <p>싱글은 브랜드마다 폭이 달라서 한 가지 숫자로 적지 않았습니다. 사려는 제품의 판매 페이지에서 폭을 확인해 가구 배치 도우미에 직접 넣어 보세요.</p>
+    <h3>방에 들어가는지는 어떻게 확인하나요?</h3>
+    <p>이 페이지에서 방 가로·세로를 넣으면 침대마다 양옆과 발치에 남는 공간을 보여 줍니다. 옷장·책상까지 함께 놓아 보려면 ‘가구 배치 도우미에서 넣어 보기’를 누르세요. 그때는 매트리스가 아니라 프레임 바깥 치수로 고쳐 넣는 게 정확합니다.</p>
+  </article>
+
+  <section class="related">
+    <h2>다른 계산기도 필요하신가요?</h2>
+    <div class="list"><a class="item" href="/tile/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg></div><div class="txt"><b>타일 수량 계산기</b><span class="sub">필요한 타일 장수 · 박스 수 · 예상 비용</span></div><div class="go">→</div></a><a class="item" href="/wallpaper/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5.5" rx="2.75"/><path d="M6 8.5V20h8l3-3V8.5"/><path d="M14 20v-3h3"/><path d="M9.5 12v4.5"/></svg></div><div class="txt"><b>도배지 계산기</b><span class="sub">필요한 벽지 롤 수 · 실크 / 합지</span></div><div class="go">→</div></a><a class="item" href="/paint/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2a1 1 0 0 1 1 1v3.8a1 1 0 0 1-1 1h-8v2.7"/><rect x="10" y="14.5" width="4" height="6.5" rx="1.5" fill="currentColor"/></svg></div><div class="txt"><b>페인트 계산기</b><span class="sub">필요한 페인트 양 · 1L / 4L / 18L 통 조합</span></div><div class="go">→</div></a><a class="item" href="/floor/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.33h18M3 14.67h18M10.5 4v5.33M15.5 9.33v5.33M7.5 9.33v5.33M12.5 14.67V20"/></svg></div><div class="txt"><b>장판 · 마루 계산기</b><span class="sub">필요한 장판 길이 · 마루 박스 수</span></div><div class="go">→</div></a><a class="item" href="/insulation/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><circle cx="8" cy="7.5" r="1"/><circle cx="16" cy="16.5" r="1"/><circle cx="16" cy="7.5" r="1"/><circle cx="8" cy="16.5" r="1"/></svg></div><div class="txt"><b>창문 단열 · 뽁뽁이 계산기</b><span class="sub">뽁뽁이 롤 수 · 재단표 · 문풍지 · 단열벽지</span></div><div class="go">→</div></a><a class="item" href="/order/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M8 4a2 2 0 0 0-2 2v0H5v15h14V6h-1a2 2 0 0 0-2-2"/><path d="M9 11h6M9 15h6M9 19h3"/></svg></div><div class="txt"><b>자재 목록</b><span class="sub">계산기에서 담은 자재 모아 보기 · 복사 · 견적서로</span></div><div class="go">→</div></a><a class="item" href="/pyeong/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M4 3.5h13M4 2v3M17 2v3M20.5 7v13M19 7h3M19 20h3"/></svg></div><div class="txt"><b>평수 계산기</b><span class="sub">㎡ ↔ 평 변환 · 방 크기로 평수 · 아파트 면적 해설</span></div><div class="go">→</div></a><a class="item" href="/area/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h7V4h9v16z"/><path d="M4 20l7-7"/></svg></div><div class="txt"><b>면적 계산기</b><span class="sub">사각형·삼각형·원·ㄱ자 면적 · ㎡ / 평</span></div><div class="go">→</div></a><a class="item" href="/moving/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><path d="M7.5 9l9-4"/></svg></div><div class="txt"><b>이사 체크리스트</b><span class="sub">이사 날짜로 한 달 전부터 할 일 · 체크 저장</span></div><div class="go">→</div></a><a class="item" href="/move-in/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg></div><div class="txt"><b>전입신고 기간 · 확정일자</b><span class="sub">이사 날짜로 마감일 · 대항력 생기는 날</span></div><div class="go">→</div></a><a class="item" href="/waste/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg></div><div class="txt"><b>폐기물 정리 도우미</b><span class="sub">공사·이사 전 버릴 것 · 무상수거 / 대형폐기물 / 공사 잔재</span></div><div class="go">→</div></a><a class="item" href="/room/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="5.5" y="5.5" width="6" height="8" rx="1"/><path d="M14 21v-4.5a4.5 4.5 0 0 1 4.5-4.5H21"/></svg></div><div class="txt"><b>가구 배치 도우미</b><span class="sub">침대·옷장 넣어 보기 · 문 걸림 · 통로 폭</span></div><div class="go">→</div></a><a class="item" href="/measure/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5M20 8v3"/></svg></div><div class="txt"><b>교체 전 치수 기록</b><span class="sub">방문·변기 바꾸기 전 재야 할 곳 · 기준 치수 정리</span></div><div class="go">→</div></a><a class="item" href="/schedule/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h3M7.5 17h6"/></svg></div><div class="txt"><b>공사·이사 일정표</b><span class="sub">이사 날짜로 공사 순서와 할 일을 거꾸로 계산</span></div><div class="go">→</div></a><a class="item" href="/estimate/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg></div><div class="txt"><b>견적서 작성기</b><span class="sub">공종별 항목 · 부가세 자동 계산 · PDF 저장</span></div><div class="go">→</div></a><a class="item" href="/labor/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M3 13h18v2.5H3z"/><path d="M12 5v4"/><path d="M8 19h8"/></svg></div><div class="txt"><b>인건비 · 3.3% 계산기</b><span class="sub">일당 × 일수 · 3.3% 실수령액 · 일용직 세금</span></div><div class="go">→</div></a><a class="item" href="/vat/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M9 16.5l6-6"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="16" r="1"/></svg></div><div class="txt"><b>부가세 계산기</b><span class="sub">공급가액 ↔ 합계 · VAT 별도 / 포함</span></div><div class="go">→</div></a></div>
+  </section>
+  <footer>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/embed/">계산기 퍼가기</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    매트리스 크기는 여러 제조사 제품에서 공통으로 쓰는 값이에요. 실제 제품 치수는 판매 페이지에서 확인하세요.
+  </footer>
+</div>
+
+<script>
+const BEDS = {"SS":{"k":"SS","name":"슈퍼싱글","en":"SS","w":1100,"l":2000,"who":"혼자 넉넉하게"},"Q":{"k":"Q","name":"퀸","en":"Q","w":1500,"l":2000,"who":"두 사람이 쓰는 가장 흔한 크기"},"K":{"k":"K","name":"킹","en":"K","w":1600,"l":2000,"who":"퀸보다 10cm 넓게"},"LK":{"k":"LK","name":"라지킹","en":"LK","w":1800,"l":2000,"who":"두 사람이 넓게, 아이와 함께"}};
+const $ = id => document.getElementById(id);
+function calc(){
+  const b = BEDS[$('bed').value] || BEDS.Q;
+  const W = parseFloat($('rw').value) || 0, D = parseFloat($('rd').value) || 0, fx = Math.max(0, parseFloat($('fx').value) || 0);
+  const bw = b.w / 10, bl = b.l / 10 + fx;
+  // 침대 길이를 방의 긴 쪽 방향으로
+  const long = Math.max(W, D), short = Math.min(W, D);
+  const side = (short - bw) / 2, foot = long - bl;
+  const fits = side >= 0 && foot >= 0;
+  $('rSide').innerHTML = (fits ? Math.floor(side) : 0) + '<small>cm씩</small>';
+  $('rFoot').innerHTML = (fits ? Math.floor(foot) : 0) + '<small>cm</small>';
+  const area = W * D / 10000;
+  let h = '<b>' + b.name + '</b> ' + b.w + ' × ' + b.l + 'mm' + (fx ? ' (프레임 +' + fx + 'cm)' : '') + ' · 방 ' + area.toFixed(2) + '㎡ (' + (area * 121 / 400).toFixed(2) + '평)';
+  if (!W || !D) h = '방 가로·세로를 넣어 주세요.';
+  else if (!fits) h += '<br><b>이 방에는 침대 머리를 벽에 붙여 넣기 어려워요.</b> 방 크기를 다시 확인하거나 더 작은 침대를 골라 보세요.';
+  else {
+    h += '<br>침대가 바닥의 ' + Math.round(bw * bl / (W * D) * 100) + '%를 차지해요';
+    const others = Object.values(BEDS).filter(x => x.k !== b.k).map(x => { const s = (short - x.w / 10) / 2; return x.name + ' ' + (s >= 0 ? Math.floor(s) + 'cm' : '안 들어감'); });
+    h += '<br>다른 크기의 양옆 공간: ' + others.join(' · ');
+    h += '<br>한쪽 벽에 붙이면 반대쪽에 ' + Math.floor(short - bw) + 'cm가 한 번에 남아요';
+  }
+  $('rDetail').innerHTML = h;
+  $('goRoom').href = '/room/?w=' + (W / 100) + '&l=' + (D / 100) + '&bed=' + b.k;
+}
+document.querySelectorAll('.bed').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.bed').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  $('bed').value = btn.dataset.k; calc();
+}));
+document.addEventListener('input', calc);
+calc();
+</script>
+<p class="embed-credit" style="padding:0 16px"><a href="https://jibcalc.com/bed-size/">침대 사이즈 비교</a> · 집 공사 계산기 jibcalc.com</p>
+<script src="/common.js?v=66e531cf"></script>
+</body>
+</html>

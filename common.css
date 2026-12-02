@@ -194,3 +194,11 @@ body.nav-open{overflow:hidden}
   article{max-width:none}
   a{text-decoration:none}
 }
+
+/* 다른 사이트에 넣은 계산기(/embed/…) */
+body.embed{background:var(--card)}
+body.embed .wrap{padding-top:14px;padding-bottom:10px}
+body.embed .back,body.embed header>p,body.embed .myhome,body.embed article,body.embed .related,body.embed section.guide,body.embed .ad-slot,body.embed footer,body.embed .skip,body.embed .nav-btn,body.embed .sticky-bar{display:none!important}
+body.embed header h1{font-size:1.25rem;margin:0 0 10px}
+.embed-credit{margin:14px 0 4px;font-size:.85rem;color:var(--muted);text-align:center}
+.embed-credit a{color:var(--ink);font-weight:700}

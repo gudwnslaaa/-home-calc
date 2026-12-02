@@ -103,7 +103,7 @@ ${EXTRA_STYLE}
 const BACK = (href, text) => `<p style="margin-bottom:10px"><a href="${href}" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">${text}</a></p>`;
 
 const FOOT = `  <footer>
-    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/embed/">계산기 퍼가기</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
     결과는 참고용 추정치입니다. 아파트 공급면적은 단지마다 다르니 분양 공고나 건축물대장으로 확인하세요.
   </footer>
 </div>

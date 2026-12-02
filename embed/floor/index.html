@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<base target="_blank">
+<meta name="robots" content="noindex, follow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장판·마루 계산기 – 필요한 장판 길이·마루 박스 수 자동 계산</title>
+<meta name="description" content="방 크기만 넣으면 필요한 장판 길이(m)와 마루 박스 수를 바로 계산합니다. 여러 방 합산, 평수 환산, 로스율과 예상 비용까지 반영.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집 공사 계산기">
+<meta property="og:title" content="장판·마루 계산기 – 필요한 장판 길이·마루 박스 수 자동 계산">
+<meta property="og:description" content="방 크기만 넣으면 필요한 장판 길이(m)와 마루 박스 수를 바로 계산합니다. 여러 방 합산, 평수 환산, 로스율과 예상 비용까지 반영.">
+<meta property="og:url" content="https://jibcalc.com/floor/">
+<meta property="og:image" content="https://jibcalc.com/img/og/floor.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jibcalc.com/floor/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
+:root{
+  color-scheme:light;
+  --bg:#eef0ec; --card:#ffffff; --ink:#1c2024; --muted:#5b636b; --line:#d6dad3;
+  --field:#f7f8f5; --accent:#7a5a00; --accent-soft:#fff3c4; --soft:#f2f3ef;
+  --tape:#ffc400; --tape-deep:#e0ab00; --panel:#1c2024;
+  --shadow:0 1px 0 rgba(28,32,36,.04);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums}
+/* 페이지 맨 위 줄자 띠 */
+body::before{content:"";display:block;height:14px;background-color:var(--tape);
+  background-image:
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px);
+  background-size:100% 9px,100% 4px;background-repeat:no-repeat;background-position:0 0,0 0;
+  border-bottom:1px solid var(--tape-deep)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+a{color:var(--ink);text-decoration-color:var(--tape);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+header{text-align:left;margin-bottom:8px}
+header h1{font-size:1.85rem;font-weight:700;margin:4px 0 6px;letter-spacing:-0.02em;line-height:1.3}
+header p{margin:0;color:var(--muted);font-size:1rem;max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:-0.01em}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:5px;background:var(--tape);color:var(--ink);font-size:.8rem;font-weight:700;margin-right:9px;vertical-align:1px}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--field);color:var(--ink);font-size:1rem;font-family:inherit;
+  transition:border-color .15s, box-shadow .15s, background .15s}
+input::placeholder,textarea::placeholder{color:#8f969c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--card);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.del{border:none;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer;
+  min-width:44px;min-height:44px;padding:8px 10px;line-height:1;border-radius:8px}
+.del:hover{color:var(--ink);background:var(--soft)}
+.add{margin-top:6px;border:1px dashed #b9beb6;background:transparent;color:var(--ink);
+  border-radius:10px;padding:11px 12px;cursor:pointer;font-size:.92rem;width:100%;font-family:inherit;font-weight:500}
+.add:hover{border-color:var(--ink);background:var(--accent-soft)}
+.hint{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.divider{height:1px;background:var(--line);margin:22px 0}
+/* 결과판: 흑연색 바탕에 노란 숫자. 안쪽은 색 변수를 바꿔 어두운 판에 맞춤 */
+.result{--card:#1c2024;--ink:#f2f3ef;--muted:#aeb4b9;--line:#353b41;--field:#262b30;--soft:#262b30;--accent:#ffc400;--accent-soft:rgba(255,196,0,.16);
+  background:var(--panel);color:var(--ink);border-color:var(--panel);position:relative;overflow:hidden;padding-top:30px}
+.result::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg,#1c2024 0 1px,transparent 1px 10px);background-size:100% 4px;background-repeat:no-repeat}
+.result a{color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
+.stat .k{font-size:.86rem;color:var(--muted)}
+.stat .v{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-0.02em;line-height:1.25;margin-top:2px}
+.stat .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
+.detail{margin-top:14px;font-size:.92rem;color:var(--muted);line-height:1.9}
+.detail b{color:var(--ink);font-weight:600}
+.ad-slot{margin-top:20px;min-height:0}
+article{margin-top:48px;padding:0 2px;max-width:40em}
+article h2{font-size:1.2rem;font-weight:700;margin:40px 0 10px;letter-spacing:-0.01em}
+article h3{font-size:1rem;font-weight:700;margin:24px 0 4px}
+article p,article li{color:#30363c}
+article table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;margin:12px 0;
+  background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+article th,article td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
+article tr:last-child td{border-bottom:none}
+article th{color:var(--muted);font-weight:600;background:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:left}
+@media (max-width:560px){
+  .wrap{padding-top:20px}
+  header h1{font-size:1.6rem}
+  .card{padding:20px 16px}
+  .g2,.g3{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 1fr auto}
+  .row .name{grid-column:1 / -1}
+  .big{grid-template-columns:1fr 1fr}
+  .stat{padding:13px 14px}
+  .stat .v{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:14px;padding:5px;margin-top:24px}
+.tabs button{border:none;background:transparent;color:var(--muted);font-family:inherit;font-size:1rem;padding:10px;border-radius:10px;cursor:pointer;transition:all .2s}
+.tabs button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--line),0 2px 0 var(--tape) inset}
+.mode{display:none}.mode.on{display:block}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffc400">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/common.css?v=36fed339">
+<script type="application/ld+json" id="crumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"집 공사 계산기","item":"https://jibcalc.com/"},{"@type":"ListItem","position":2,"name":"장판·마루 계산기","item":"https://jibcalc.com/floor/"}]}</script>
+</head>
+<body class="embed">
+<div class="wrap">
+  <header>
+    <p style="margin-bottom:10px"><a href="/" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">집 공사 계산기 처음으로</a></p>
+    <h1>장판 · 마루 계산기</h1>
+    <p>방 크기만 넣으면 필요한 장판 길이와 마루 박스 수가 나옵니다.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="on" data-mode="vinyl">장판</button>
+    <button type="button" data-mode="wood">마루</button>
+  </div>
+
+  <section class="card">
+    <h2><span class="num">1</span>방 크기 (m)</h2>
+    <div id="rooms"></div>
+    <button class="add" type="button" onclick="addRow('rooms')">+ 방 추가</button>
+    <p class="hint">거실·안방처럼 방이 여러 개면 따로 넣으세요. 장판은 방마다 따로 재단해서 계산합니다.</p>
+  </section>
+
+  <section class="card mode on" id="m-vinyl">
+    <h2><span class="num">2</span>장판 정보</h2>
+    <div class="grid g3">
+      <div><label for="vw">장판 폭 (m)</label><input id="vw" type="number" inputmode="decimal" step="0.01" min="0.1" value="1.83"></div>
+      <div><label for="vm">여유 길이 (cm)</label><input id="vm" type="number" inputmode="decimal" min="0" value="10"></div>
+      <div><label for="vp">1m당 가격 (원)</label><input id="vp" type="number" inputmode="numeric" placeholder="선택" min="0"></div>
+    </div>
+    <p class="hint">장판 폭은 제품마다 다릅니다. 판매 페이지의 폭을 확인해 넣으세요. 여유 길이는 벽 쪽으로 올려 잘라내는 몫입니다.</p>
+  </section>
+
+  <section class="card mode" id="m-wood">
+    <h2><span class="num">2</span>마루 정보</h2>
+    <div class="grid g3">
+      <div><label for="wb">박스당 면적 (㎡)</label><input id="wb" type="number" inputmode="decimal" step="0.01" min="0.01" value="1.6"></div>
+      <div><label for="wl">시공 방식 (로스율)</label>
+        <select id="wl">
+          <option value="5" selected>일자 시공 – 5%</option>
+          <option value="10">엇갈림·복잡한 방 – 10%</option>
+          <option value="15">사선·헤링본 – 15%</option>
+        </select></div>
+      <div><label for="wp">박스당 가격 (원)</label><input id="wp" type="number" inputmode="numeric" placeholder="선택" min="0"></div>
+    </div>
+    <p class="hint">박스당 면적은 제품마다 크게 다릅니다. 박스 겉면이나 판매 페이지의 값을 꼭 확인하세요.</p>
+  </section>
+
+  <section class="card">
+    <h2>함께 계산 (선택)</h2>
+    <label class="check" style="display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:500;color:var(--ink);cursor:pointer"><input type="checkbox" style="width:20px;height:20px;accent-color:#1c2024;margin:0" id="bb"> 걸레받이 길이</label>
+    <div class="grid g2" style="margin-top:10px">
+      <div><label for="bbDoor">문 폭 합계 (m)</label><input id="bbDoor" data-unit="m" type="number" inputmode="decimal" min="0" step="0.05" value="0.9"></div>
+      <div><label for="bbLen">걸레받이 1개 길이 (m)</label><input id="bbLen" data-unit="none" type="number" inputmode="decimal" min="0" step="0.1" placeholder="선택"></div>
+    </div>
+    <p class="hint">걸레받이는 방 둘레에서 문 폭을 뺀 길이만큼 필요해요. 붙박이장 앞처럼 안 붙이는 곳이 있으면 문 폭 합계에 더해 넣으세요.</p>
+  </section>
+
+  <section class="card result" data-est="0" data-est-cat="바닥" aria-live="polite">
+    <h2>계산 결과</h2>
+    <div class="big">
+      <div class="stat"><div class="k" id="k1">필요한 장판</div><div class="v" id="r1">0<small>m</small></div></div>
+      <div class="stat"><div class="k">바닥 면적</div><div class="v" id="r2">0<small>평</small></div></div>
+    </div>
+    <div class="detail" id="rDetail"></div>
+  </section>
+
+  <!-- 애드센스 승인 후 광고 코드를 여기에 넣으세요 -->
+  <div class="ad-slot"></div>
+
+  <article>
+    <h2>장판은 길이, 마루는 박스로</h2>
+    <p>같은 바닥재라도 파는 방식이 달라서 계산법도 다릅니다. 장판은 정해진 폭의 롤을 필요한 길이만큼 끊어 사고, 마루는 정해진 면적이 담긴 박스 단위로 삽니다. 이 계산기는 위 탭에서 바닥재를 고르면 그에 맞는 방식으로 계산해 줍니다.</p>
+
+    <h3>장판 계산 방법</h3>
+    <p>장판은 한 변을 장판 폭으로 나눠 몇 장을 이어 붙일지 정하고, 한 장 길이는 다른 변에 여유 길이를 더해 계산합니다. 보통은 긴 변 방향으로 길게 깔지만, 방 모양에 따라 짧은 변 방향으로 까는 쪽이 장판이 덜 들 때가 있습니다. 예를 들어 3.6m × 1.9m 방에 폭 1.83m 장판을 쓰면 긴 변 방향은 3.7m짜리 2장(7.4m), 짧은 변 방향은 2.0m짜리 2장(4.0m)이에요. 이 계산기는 방마다 두 방향을 모두 계산해 덜 드는 쪽을 보여 주고, 긴 변 방향으로 깔 때의 길이도 함께 알려 줍니다.</p>
+
+    <h3>마루 계산 방법</h3>
+    <p>마루는 바닥 면적에 로스율을 더한 뒤 박스당 면적으로 나눠 올림합니다. 사선이나 헤링본처럼 모서리를 많이 자르는 시공일수록 로스율을 높게 잡아야 합니다.</p>
+    <table>
+      <thead><tr><th>시공 방식</th><th>일반적인 로스율</th></tr></thead>
+      <tbody>
+        <tr><td>일자 시공</td><td>5% 안팎</td></tr>
+        <tr><td>엇갈림 · 방 모양이 복잡함</td><td>10%</td></tr>
+        <tr><td>사선 · 헤링본</td><td>15% 이상</td></tr>
+      </tbody>
+    </table>
+
+    <h2>자주 묻는 질문</h2>
+    <h3>평수는 어떻게 환산하나요?</h3>
+    <p>1평은 약 3.3058㎡입니다. 이 계산기는 입력한 방 크기의 바닥 면적을 평으로 바꿔 함께 보여줍니다. 분양 평수(공급 면적)와 실제 바닥 면적은 다르니, 꼭 줄자로 잰 값을 넣으세요.</p>
+    <h3>남는 자재는 버려도 되나요?</h3>
+    <p>찍히거나 들뜬 부분을 나중에 고칠 때 같은 제품이 필요하니, 남는 조각이나 박스는 보관해 두는 게 좋습니다.</p>
+    <h3>계산 결과대로 사면 되나요?</h3>
+    <p>대략적인 수량을 빠르게 잡는 도구입니다. 무늬 방향이나 문턱 처리에 따라 달라질 수 있으니 주문 전 시공자와 한 번 더 확인하세요.</p>
+  </article>
+
+  <!-- notes -->
+  <article class="notes">
+    <h2>예시: 안방 3.6m × 3.3m, 장판과 마루를 나란히 비교</h2>
+    <p>바닥 면적은 11.88㎡, 약 3.6평입니다. <b>장판</b>(폭 1.83m)을 깔면 한 변을 1.83m로 나눠 2장을 이어 붙여야 해요. 긴 변(3.6m) 방향으로 깔면 3.7m짜리 2장, 짧은 변(3.3m) 방향으로 깔면 3.4m짜리 2장이라, 짧은 변 쪽이 <b>6.8m</b>로 0.6m 덜 듭니다.</p>
+    <p><b>마루</b>는 박스로 계산해요. 박스당 1.6㎡짜리 제품을 일자로 시공하면 로스율 5%를 더해 12.47㎡가 필요하고, 1.6㎡로 나눠 올림하면 <b>8박스</b>입니다. 8박스면 12.8㎡까지 깔 수 있어 조금 남아요. 같은 방을 헤링본(로스율 15%)으로 시공하면 13.66㎡가 필요해 9박스가 됩니다.</p>
+    <p>장판은 미터 단위로, 마루는 박스 단위로 주문한다는 점만 기억하면 위 계산기에서 탭을 바꿔 가며 두 자재를 바로 비교할 수 있어요.</p>
+
+    <h2>현장에서 자주 생기는 실수</h2>
+    <ul>
+      <li><b>분양 평수로 바닥재를 계산하는 경우.</b> 분양 평수(공급 면적)에는 벽 두께와 공용 공간이 들어 있어 실제 바닥보다 훨씬 큽니다. 바닥재는 꼭 줄자로 잰 방 크기로 계산하세요.</li>
+      <li><b>붙박이장·주방 하부장 밑까지 넣는 경우.</b> 붙박이 가구 밑에는 바닥재를 깔지 않는 경우가 많습니다. 시공 범위를 먼저 정하고 재세요.</li>
+      <li><b>문턱과 걸레받이를 빼먹는 경우.</b> 방과 방 사이 문턱을 없애거나 바꾸는지, 걸레받이를 새로 하는지에 따라 따로 사야 할 자재가 생깁니다. 아래 ‘함께 계산’에서 걸레받이 길이도 같이 잡을 수 있어요.</li>
+      <li><b>마루 박스를 평으로 반올림하는 경우.</b> “3.2㎡(0.97평)”을 1평으로 보고 계산하면 넓은 거실에서 한 박스가 모자랄 수 있습니다. 박스당 면적은 ㎡ 값 그대로 넣으세요.</li>
+    </ul>
+    <p class="hint">무늬 방향, 이음매 위치, 문턱 처리에 따라 실제 사용량은 달라질 수 있습니다. 기준 확인: 2026년 12월.</p>
+  </article>
+  <!-- /notes -->
+  <section class="related">
+    <h2>다른 계산기도 필요하신가요?</h2>
+    <div class="list"><a class="item" href="/tile/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg></div><div class="txt"><b>타일 수량 계산기</b><span class="sub">필요한 타일 장수 · 박스 수 · 예상 비용</span></div><div class="go">→</div></a><a class="item" href="/wallpaper/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5.5" rx="2.75"/><path d="M6 8.5V20h8l3-3V8.5"/><path d="M14 20v-3h3"/><path d="M9.5 12v4.5"/></svg></div><div class="txt"><b>도배지 계산기</b><span class="sub">필요한 벽지 롤 수 · 실크 / 합지</span></div><div class="go">→</div></a><a class="item" href="/paint/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="2"/><path d="M18 6h2a1 1 0 0 1 1 1v3.8a1 1 0 0 1-1 1h-8v2.7"/><rect x="10" y="14.5" width="4" height="6.5" rx="1.5" fill="currentColor"/></svg></div><div class="txt"><b>페인트 계산기</b><span class="sub">필요한 페인트 양 · 1L / 4L / 18L 통 조합</span></div><div class="go">→</div></a><a class="item" href="/insulation/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M4 12h16"/><circle cx="8" cy="7.5" r="1"/><circle cx="16" cy="16.5" r="1"/><circle cx="16" cy="7.5" r="1"/><circle cx="8" cy="16.5" r="1"/></svg></div><div class="txt"><b>창문 단열 · 뽁뽁이 계산기</b><span class="sub">뽁뽁이 롤 수 · 재단표 · 문풍지 · 단열벽지</span></div><div class="go">→</div></a><a class="item" href="/order/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M8 4a2 2 0 0 0-2 2v0H5v15h14V6h-1a2 2 0 0 0-2-2"/><path d="M9 11h6M9 15h6M9 19h3"/></svg></div><div class="txt"><b>자재 목록</b><span class="sub">계산기에서 담은 자재 모아 보기 · 복사 · 견적서로</span></div><div class="go">→</div></a><a class="item" href="/pyeong/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M4 3.5h13M4 2v3M17 2v3M20.5 7v13M19 7h3M19 20h3"/></svg></div><div class="txt"><b>평수 계산기</b><span class="sub">㎡ ↔ 평 변환 · 방 크기로 평수 · 아파트 면적 해설</span></div><div class="go">→</div></a><a class="item" href="/area/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h7V4h9v16z"/><path d="M4 20l7-7"/></svg></div><div class="txt"><b>면적 계산기</b><span class="sub">사각형·삼각형·원·ㄱ자 면적 · ㎡ / 평</span></div><div class="go">→</div></a><a class="item" href="/moving/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/><path d="M7.5 9l9-4"/></svg></div><div class="txt"><b>이사 체크리스트</b><span class="sub">이사 날짜로 한 달 전부터 할 일 · 체크 저장</span></div><div class="go">→</div></a><a class="item" href="/move-in/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg></div><div class="txt"><b>전입신고 기간 · 확정일자</b><span class="sub">이사 날짜로 마감일 · 대항력 생기는 날</span></div><div class="go">→</div></a><a class="item" href="/waste/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></svg></div><div class="txt"><b>폐기물 정리 도우미</b><span class="sub">공사·이사 전 버릴 것 · 무상수거 / 대형폐기물 / 공사 잔재</span></div><div class="go">→</div></a><a class="item" href="/room/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="5.5" y="5.5" width="6" height="8" rx="1"/><path d="M14 21v-4.5a4.5 4.5 0 0 1 4.5-4.5H21"/></svg></div><div class="txt"><b>가구 배치 도우미</b><span class="sub">침대·옷장 넣어 보기 · 문 걸림 · 통로 폭</span></div><div class="go">→</div></a><a class="item" href="/bed-size/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3H10v5"/><path d="M3 15h18"/><circle cx="6.5" cy="11.5" r="1.8"/></svg></div><div class="txt"><b>침대 사이즈 비교</b><span class="sub">슈퍼싱글·퀸·킹·라지킹 크기 · 우리 방에 넣으면</span></div><div class="go">→</div></a><a class="item" href="/measure/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5M20 8v3"/></svg></div><div class="txt"><b>교체 전 치수 기록</b><span class="sub">방문·변기 바꾸기 전 재야 할 곳 · 기준 치수 정리</span></div><div class="go">→</div></a><a class="item" href="/schedule/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M7.5 14h3M7.5 17h6"/></svg></div><div class="txt"><b>공사·이사 일정표</b><span class="sub">이사 날짜로 공사 순서와 할 일을 거꾸로 계산</span></div><div class="go">→</div></a><a class="item" href="/estimate/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg></div><div class="txt"><b>견적서 작성기</b><span class="sub">공종별 항목 · 부가세 자동 계산 · PDF 저장</span></div><div class="go">→</div></a><a class="item" href="/labor/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M3 13h18v2.5H3z"/><path d="M12 5v4"/><path d="M8 19h8"/></svg></div><div class="txt"><b>인건비 · 3.3% 계산기</b><span class="sub">일당 × 일수 · 3.3% 실수령액 · 일용직 세금</span></div><div class="go">→</div></a><a class="item" href="/vat/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M9 16.5l6-6"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="16" r="1"/></svg></div><div class="txt"><b>부가세 계산기</b><span class="sub">공급가액 ↔ 합계 · VAT 별도 / 포함</span></div><div class="go">→</div></a></div>
+  </section>
+<section class="guide">
+  <h2>바닥재 살 때 같이 알아두면 좋은 것</h2>
+
+  <h3>장판 폭 고르는 요령</h3>
+  <ul>
+    <li>국내에서 많이 쓰는 장판 폭은 1.8m와 2.0m입니다.</li>
+    <li>방의 짧은 변이 장판 폭과 거의 같다면 벽 쪽으로 올려 자를 여유가 없습니다. 한 단계 넓은 폭을 고르는 것이 안전합니다.</li>
+    <li>나뭇결처럼 무늬가 뚜렷한 장판을 이어 붙일 때는 무늬를 맞추느라 버리는 길이가 생기니, 계산 결과에 30~50cm를 더 잡으세요.</li>
+    <li>이음매는 창문에서 빛이 들어오는 방향과 나란하게, 싱크대 앞처럼 물이 자주 튀는 곳은 피해서 두면 덜 보이고 오래갑니다.</li>
+  </ul>
+
+  <h3>마루 박스 표기 읽는 법</h3>
+  <p>마루 박스에는 "3.2㎡(0.97평)"처럼 두 단위가 함께 적힌 경우가 많습니다. 평 단위를 1평으로 반올림해 계산하면 넓은 거실에서 한 박스가 모자랄 수 있으니, 박스당 면적 칸에는 ㎡ 값을 그대로 넣으세요.</p>
+
+  <h2>추가로 많이 묻는 질문</h2>
+  <details>
+    <summary>강마루, 강화마루, 장판 중 무엇이 좋나요?</summary>
+    <p>물이 자주 닿는 공간이나 원룸은 장판, 찍힘과 내구성이 중요하면 강마루, 직접 시공하고 싶다면 끼워 맞추는 방식의 강화마루가 일반적인 선택입니다. 강마루는 본드 시공이라 셀프로는 거의 하지 않습니다.</p>
+  </details>
+  <details>
+    <summary>방이 ㄱ자로 꺾여 있으면 어떻게 넣나요?</summary>
+    <p>직사각형 여러 개로 나눠 '방 추가'로 각각 입력하세요. 마루는 면적을 합쳐서, 장판은 나눈 구역마다 재단한다고 보고 계산하면 됩니다.</p>
+  </details>
+</section>
+  <footer>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/embed/">계산기 퍼가기</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    결과는 참고용 추정치이며, 실제 필요량은 현장 상황에 따라 달라질 수 있습니다.</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmt = (n, d = 0) => n.toLocaleString('ko-KR', {maximumFractionDigits: d, minimumFractionDigits: d});
+let mode = 'vinyl';
+
+function addRow(target, name = '', w = '', h = ''){
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `
+    <div class="name"><label>이름</label><input type="text" aria-label="이름" placeholder="예) 안방" value="${name}"></div>
+    <div><label>가로 (m)</label><input type="number" aria-label="가로 (m)" inputmode="decimal" step="0.01" min="0" value="${w}"></div>
+    <div><label>세로 (m)</label><input type="number" aria-label="세로 (m)" inputmode="decimal" step="0.01" min="0" value="${h}"></div>
+    <button class="del" type="button" aria-label="삭제">×</button>`;
+  row.querySelector('.del').onclick = () => { row.remove(); calc(); };
+  row.querySelectorAll('input').forEach(i => i.addEventListener('input', calc));
+  $(target).appendChild(row);
+  calc();
+}
+
+function rooms(){
+  const list = [];
+  $('rooms').querySelectorAll('.row').forEach(r => {
+    const n = r.querySelectorAll('input[type=number]');
+    const a = parseFloat(n[0].value) || 0, b = parseFloat(n[1].value) || 0;
+    if (a > 0 && b > 0) list.push([a, b]);
+  });
+  return list;
+}
+
+function calc(){
+  const list = rooms();
+  const area = list.reduce((s, [a, b]) => s + a * b, 0);
+  $('r2').innerHTML = `${fmt(area / 3.3058, 1)}<small>평</small>`;
+  let html = `바닥 면적 <b>${fmt(area, 2)}㎡</b>`;
+
+  if (mode === 'vinyl'){
+    const w = parseFloat($('vw').value) || 0;
+    const m = (parseFloat($('vm').value) || 0) / 100;
+    const price = parseFloat($('vp').value) || 0;
+    let len = 0, pieces = 0, turned = 0, longLen = 0;
+    // 방마다 두 방향(긴 변을 따라 / 짧은 변을 따라)으로 깔아 보고 장판이 덜 드는 쪽을 고름
+    if (w > 0) list.forEach(([a, b]) => {
+      const longSide = Math.max(a, b), shortSide = Math.min(a, b);
+      const n1 = Math.ceil(shortSide / w - 1e-9), l1 = n1 * (longSide + m);
+      const n2 = Math.ceil(longSide / w - 1e-9), l2 = n2 * (shortSide + m);
+      longLen += l1;
+      if (l2 < l1 - 1e-9) { pieces += n2; len += l2; turned++; }
+      else { pieces += n1; len += l1; }
+    });
+    len = Math.ceil(len * 10) / 10;
+    $('k1').textContent = '필요한 장판';
+    $('r1').innerHTML = `${fmt(len, 1)}<small>m</small>`;
+    if (pieces > 0) html += ` · 재단 <b>${fmt(pieces)}장</b> (폭 ${fmt(w, 2)}m 기준)`;
+    if (turned > 0) html += `<br>${list.length > 1 ? '방 ' + turned + '곳은 ' : ''}짧은 변을 따라 까는 쪽이 장판이 덜 들어서 그 방향으로 계산했어요. 모두 긴 변 방향으로 깔면 ${fmt(Math.ceil(longLen * 10) / 10, 1)}m예요`;
+    if (price > 0 && len > 0) html += `<br>예상 장판 비용 <b>${fmt(Math.ceil(len) * price)}원</b> (${fmt(Math.ceil(len))}m 기준)`;
+  } else {
+    const box = parseFloat($('wb').value) || 0;
+    const loss = Number($('wl').value) / 100;
+    const price = parseFloat($('wp').value) || 0;
+    const boxes = box > 0 && area > 0 ? Math.ceil(area * (1 + loss) / box - 1e-9) : 0;
+    $('k1').textContent = '구매할 마루';
+    $('r1').innerHTML = `${fmt(boxes)}<small>박스</small>`;
+    html += ` · 로스율 <b>${fmt(loss * 100)}%</b> 포함`;
+    if (boxes > 0) html += `<br>박스로 사면 <b>${fmt(boxes * box, 2)}㎡</b>까지 깔 수 있어요`;
+    if (price > 0 && boxes > 0) html += `<br>예상 마루 비용 <b>${fmt(boxes * price)}원</b>`;
+  }
+  if ($('bb').checked) {
+    const per = list.reduce((t, [a, b]) => t + 2 * (a + b), 0);
+    const bbNeed = Math.max(0, per - (parseFloat($('bbDoor').value) || 0));
+    const bbLen = parseFloat($('bbLen').value) || 0;
+    if (bbNeed > 0) html += `<br>걸레받이 <b>${fmt(bbNeed, 1)}m</b> (방 둘레 ${fmt(per, 1)}m − 문 폭)` + (bbLen > 0 ? ` → ${fmt(bbLen, 1)}m짜리 <b>${Math.ceil(bbNeed / bbLen - 1e-9)}개</b>` : '');
+  }
+  $('rDetail').innerHTML = html;
+}
+
+document.querySelectorAll('.tabs button').forEach(btn => btn.addEventListener('click', () => {
+  mode = btn.dataset.mode;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === btn));
+  $('m-vinyl').classList.toggle('on', mode === 'vinyl');
+  $('m-wood').classList.toggle('on', mode === 'wood');
+  calc();
+}));
+['vw','vm','vp','wb','wl','wp','bb','bbDoor','bbLen'].forEach(id => {
+  $(id).addEventListener('input', calc);
+  $(id).addEventListener('change', calc);
+});
+addRow('rooms', '안방', '3.6', '3.3');
+</script>
+<p class="embed-credit" style="padding:0 16px"><a href="https://jibcalc.com/floor/">장판 · 마루 계산기</a> · 집 공사 계산기 jibcalc.com</p>
+<script src="/common.js?v=66e531cf"></script>
+</body>
+</html>

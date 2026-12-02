@@ -8,4 +8,5 @@ for (const b of ['vat', 'labor', 'estimate', 'area', 'pyeong', 'waste', 'measure
 run('build-guide.js');
 run('inject-notes.js');
 run('sync-lists.js');
+run('build-embed.js');
 process.stdout.write(run('stamp-assets.js'));

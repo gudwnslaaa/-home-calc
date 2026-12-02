@@ -509,11 +509,11 @@
   }
 
   // 넓은 화면에서 결과를 오른쪽에 따라오게 (결과판이 .wrap 바로 아래에 있을 때만)
-  if (result.parentElement && result.parentElement.classList.contains('wrap') && !result.dataset.plain && !result.dataset.nocol) document.body.classList.add('two-col');
+  if (result.parentElement && result.parentElement.classList.contains('wrap') && !result.dataset.plain && !result.dataset.nocol && !document.body.classList.contains('embed')) document.body.classList.add('two-col');
 
   /* ---------- 4) 휴대폰 결과 고정 바 ---------- */
   const stats = [...result.querySelectorAll('.stat')];
-  if (!stats.length || result.dataset.plain) return; // 자재 목록처럼 직접 만든 결과판은 고정 바 없음
+  if (!stats.length || result.dataset.plain || document.body.classList.contains('embed')) return; // 자재 목록처럼 직접 만든 결과판·퍼가기 화면은 고정 바 없음
   const bar = document.createElement('button');
   bar.type = 'button';
   bar.className = 'sticky-bar';
@@ -566,7 +566,7 @@
 
   // 1) 모든 페이지 위쪽: '전체 계산기' 버튼 + 펼침 목록
   const header = document.querySelector('header');
-  if (header && location.pathname !== '/') {
+  if (header && location.pathname !== '/' && !document.body.classList.contains('embed')) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'nav-btn';
@@ -696,6 +696,7 @@
 
 /* ===== 앱처럼 쓰기(오프라인) · 최근 쓴 계산기 ===== */
 (function () {
+  if (document.body.classList.contains('embed')) return; // 다른 사이트에 넣은 계산기: 오프라인 저장·최근 기록 안 함
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   }
@@ -719,4 +720,19 @@
       box.hidden = false;
     }
   }
+})();
+
+/* ===== 다른 사이트에 넣은 계산기: 높이를 바깥 페이지에 알려 주기 ===== */
+(function () {
+  if (!document.body.classList.contains('embed') || window.parent === window) return;
+  let last = 0;
+  const send = () => {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - last) < 2) return;
+    last = h;
+    try { window.parent.postMessage({ jibcalcH: h }, '*'); } catch (e) {}
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load', send);
+  send();
 })();
