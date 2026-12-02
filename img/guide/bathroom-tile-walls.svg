@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 300" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">욕실 벽 면적 재는 법</title>
+  <desc id="d">왼쪽은 2.2m × 1.6m 욕실 평면도, 오른쪽은 높이 2.3m인 벽 네 면을 펼쳐 놓고 문 0.7m × 2.0m를 뺀 그림</desc>
+  <rect width="690" height="300" fill="#f6f7f4"/>
+  <text x="20" y="28" font-size="14" font-weight="700" fill="#1c2024">① 바닥 평면도</text>
+  <rect x="40" y="70" width="176" height="128" fill="#fff" stroke="#1c2024" stroke-width="3"/>
+  <rect x="40" y="186" width="56" height="12" fill="#ffc400"/>
+  <text x="68" y="216" font-size="11" text-anchor="middle" fill="#1c2024">문 0.7m</text>
+  <circle cx="190" cy="96" r="9" fill="none" stroke="#1c2024" stroke-width="2"/>
+  <text x="190" y="122" font-size="10" text-anchor="middle" fill="#5b6168">배수구</text>
+  <path d="M40 54h176M40 49v10M216 49v10" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="128" y="46" font-size="12" text-anchor="middle" fill="#1c2024">2.2m</text>
+  <path d="M232 70v128M227 70h10M227 198h10" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="240" y="138" font-size="12" fill="#1c2024">1.6m</text>
+  <text x="128" y="250" font-size="12" text-anchor="middle" fill="#1c2024">바닥 3.52㎡</text>
+  <text x="128" y="268" font-size="11" text-anchor="middle" fill="#5b6168">벽면 기준으로 벽에서 벽까지</text>
+  <text x="300" y="28" font-size="14" font-weight="700" fill="#1c2024">② 벽 네 면을 펼치면 (높이 2.3m)</text>
+  <g stroke="#1c2024" stroke-width="2" fill="#fff">
+    <rect x="300" y="70" width="110" height="115"/>
+    <rect x="410" y="70" width="80" height="115"/>
+    <rect x="490" y="70" width="110" height="115"/>
+    <rect x="600" y="70" width="80" height="115"/>
+  </g>
+  <rect x="306" y="85" width="35" height="100" fill="#ffc400" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="323.5" y="140" font-size="10" text-anchor="middle" fill="#1c2024" transform="rotate(-90 323.5 140)">문 빼기</text>
+  <g font-size="11" text-anchor="middle" fill="#1c2024">
+    <text x="355" y="205">2.2m</text><text x="450" y="205">1.6m</text><text x="545" y="205">2.2m</text><text x="640" y="205">1.6m</text>
+  </g>
+  <text x="480" y="240" font-size="12" text-anchor="middle" fill="#1c2024">(2.2 + 1.6 + 2.2 + 1.6) × 2.3 = 17.48㎡</text>
+  <text x="480" y="260" font-size="12" text-anchor="middle" fill="#1c2024">문 0.7 × 2.0 = 1.4㎡ 빼면 → 벽 <tspan font-weight="700">16.08㎡</tspan></text>
+</svg>

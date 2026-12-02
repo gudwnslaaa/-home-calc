@@ -6,6 +6,7 @@ const kit = require('./site-kit');
 
 const DIR = path.join(__dirname, 'guides');
 const BOOK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg>';
+// 처음 올린 6편끼리의 순서(같은 날짜일 때). 새 글은 날짜가 최신인 순서로 자동 정렬된다.
 const ORDER = ['renovation-order', 'bathroom-tile', 'wallpaper-quote', 'self-paint', 'floor-choice', 'winter-window'];
 
 const EXTRA_STYLE = `<style>
@@ -15,6 +16,9 @@ const EXTRA_STYLE = `<style>
 .gd article li{margin-bottom:6px}
 .gd-tools{margin-top:18px}
 .gd-list .item .sub{white-space:normal}
+.gd figure{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.gd figure svg,.gd figure img{display:block;width:100%;height:auto;max-height:420px}
+.gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>`;
 
 function read(slug) {
@@ -24,21 +28,25 @@ function read(slug) {
   return { slug, ...JSON.parse(m[1]), body: raw.slice(m[0].length) };
 }
 
-const guides = ORDER.map(read);
+const rank = (g) => { const i = ORDER.indexOf(g.slug); return i < 0 ? 99 : i; };
+const guides = fs.readdirSync(DIR)
+  .filter((f) => f.endsWith('.html') && !f.startsWith('_'))
+  .map((f) => read(f.replace(/\.html$/, '')))
+  .sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : rank(a) - rank(b)));
 const fmtDate = (d) => { const [y, mo, da] = d.split('-').map(Number); return `${y}년 ${mo}월 ${da}일`; };
 const toolItems = (keys) => keys.map((k) => kit.TOOLS.find((t) => t.key === k)).filter(Boolean).map(kit.itemHtml).join('');
 const guideItem = (g) => `<a class="item" href="/guide/${g.slug}/"><div class="ico">${BOOK}</div><div class="txt"><b>${g.title}</b><span class="sub">${g.lead}</span></div><div class="go">→</div></a>`;
 
 function articleLd(g, url) {
   return `<script type="application/ld+json">
-${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.date, inLanguage: 'ko', mainEntityOfPage: url, author: { '@type': 'Organization', name: '집 공사 계산기', url: 'https://jibcalc.com/about/' }, publisher: { '@type': 'Organization', name: '집 공사 계산기', logo: { '@type': 'ImageObject', url: 'https://jibcalc.com/img/logo-512.png' } } }, null, 2)}
+${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date, dateModified: g.updated || g.date, inLanguage: 'ko', mainEntityOfPage: url, author: { '@type': 'Organization', name: '집 공사 계산기', url: 'https://jibcalc.com/about/' }, publisher: { '@type': 'Organization', name: '집 공사 계산기', logo: { '@type': 'ImageObject', url: 'https://jibcalc.com/img/logo-512.png' } } }, null, 2)}
 </script>
 `;
 }
 
 for (const g of guides) {
   const url = `https://jibcalc.com/guide/${g.slug}/`;
-  const others = guides.filter((o) => o.slug !== g.slug);
+  const others = guides.filter((o) => o.slug !== g.slug).slice(0, 6);
   const html = kit.head({ title: `${g.title} – 집 공사 가이드`, desc: g.desc, url, jsonld: articleLd(g, url), extraStyle: EXTRA_STYLE }) + `  <header>
     ${kit.back('/guide/', '공사 가이드 목록')}
     <h1>${g.title}</h1>
@@ -98,7 +106,19 @@ console.log('가이드:', guides.length, '편');
   const a = '  <!-- guides:start -->\n', b = '  <!-- guides:end -->\n';
   const i = s.indexOf(a), j = s.indexOf(b);
   if (i >= 0 && j > i) {
-    const block = `  <section style="margin:0 0 22px"><h2 class="grp-title">공사 가이드</h2><div class="list">${guides.map(guideItem).join('')}</div><p class="hint" style="margin-top:8px"><a href="/guide/">가이드 전체 보기</a></p></section>\n`;
+    const block = `  <section style="margin:0 0 22px"><h2 class="grp-title">공사 가이드</h2><div class="list">${guides.slice(0, 6).map(guideItem).join('')}</div><p class="hint" style="margin-top:8px"><a href="/guide/">가이드 전체 보기</a></p></section>\n`;
     fs.writeFileSync(file, s.slice(0, i + a.length) + block + s.slice(j));
   }
+}
+
+// 사이트맵의 가이드 주소를 글 목록과 맞춘다
+{
+  const file = path.join(kit.ROOT, 'sitemap.xml');
+  let s = fs.readFileSync(file, 'utf8');
+  s = s.replace(/  <url><loc>https:\/\/jibcalc\.com\/guide\/[^<]*<\/loc>[^\n]*\n/g, '');
+  const newest = guides.reduce((m, g) => ((g.updated || g.date) > m ? (g.updated || g.date) : m), '');
+  const lines = [`  <url><loc>https://jibcalc.com/guide/</loc><lastmod>${newest}</lastmod></url>\n`]
+    .concat(guides.map((g) => `  <url><loc>https://jibcalc.com/guide/${g.slug}/</loc><lastmod>${g.updated || g.date}</lastmod></url>\n`));
+  s = s.replace('  <url><loc>https://jibcalc.com/about/', lines.join('') + '  <url><loc>https://jibcalc.com/about/');
+  fs.writeFileSync(file, s);
 }
