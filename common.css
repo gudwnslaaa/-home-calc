@@ -17,8 +17,8 @@ a.item:hover .ico{background:var(--tape)}
 .item .go{font-size:0;width:9px;height:9px;flex:none;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg);margin-right:4px}
 a.item:hover .go{border-color:var(--ink)}
 
-.foot-links{margin-bottom:8px}
-.foot-links a{color:var(--muted);text-decoration:none;margin:0 16px 0 0}
+.foot-links{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{color:var(--muted);text-decoration:none;margin:0;padding:4px 0;overflow-wrap:anywhere}
 .foot-links a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var(--tape)}
 
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
@@ -202,3 +202,8 @@ body.embed .back,body.embed header>p,body.embed .myhome,body.embed article,body.
 body.embed header h1{font-size:1.25rem;margin:0 0 10px}
 .embed-credit{margin:14px 0 4px;font-size:.85rem;color:var(--muted);text-align:center}
 .embed-credit a{color:var(--ink);font-weight:700}
+
+/* 좁은 화면에서 칸이 밀려 나가지 않게 */
+.grid>*{min-width:0}
+input,select,textarea{max-width:100%}
+input[type=date]{min-width:0}
