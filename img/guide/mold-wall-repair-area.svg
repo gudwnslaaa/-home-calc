@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">곰팡이 범위 재기</title>
+  <desc id="d">폭 3.3m, 높이 2.3m인 바깥 벽에 1.5m × 1.2m 창문이 있고, 왼쪽 아래 모서리에 0.6m × 0.8m 곰팡이가 핀 그림. 직접 처리 기준인 약 0.9㎡ 정사각형과 비교한다.</desc>
+  <defs>
+    <pattern id="mold" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#ffc400"/>
+      <path d="M0 0v8" stroke="#1c2024" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="680" height="330" fill="#f6f7f4"/>
+  <text x="20" y="22" font-size="14" font-weight="700" fill="#1c2024">① 곰팡이 핀 바깥 벽 (작은방, 창 있는 벽)</text>
+  <rect x="60" y="60" width="330" height="230" fill="#fff" stroke="#1c2024" stroke-width="3"/>
+  <rect x="170" y="80" width="150" height="120" fill="#f6f7f4" stroke="#1c2024" stroke-width="2"/>
+  <text x="245" y="146" font-size="11" text-anchor="middle" fill="#5b6168">창문 1.5 × 1.2m</text>
+  <rect x="60" y="210" width="60" height="80" fill="url(#mold)" stroke="#1c2024" stroke-width="1.5"/>
+  <rect x="60" y="195" width="95" height="95" fill="none" stroke="#1c2024" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="166" y="232" font-size="11" fill="#1c2024">점선: 약 0.9㎡</text>
+  <text x="166" y="247" font-size="11" fill="#5b6168">(가로세로 약 0.95m)</text>
+  <path d="M60 48h330M60 43v10M390 43v10" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="225" y="42" font-size="12" text-anchor="middle" fill="#1c2024">3.3m</text>
+  <path d="M406 60v230M401 60h10M401 290h10" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="414" y="180" font-size="12" fill="#1c2024">2.3m</text>
+  <path d="M60 306h60M60 301v10M120 301v10" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="90" y="322" font-size="11" text-anchor="middle" fill="#1c2024">0.6m</text>
+  <path d="M44 210v80M39 210h10M39 290h10" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="36" y="254" font-size="11" text-anchor="end" fill="#1c2024">0.8m</text>
+  <text x="470" y="22" font-size="14" font-weight="700" fill="#1c2024">② 범위 판단</text>
+  <rect x="470" y="60" width="16" height="16" fill="url(#mold)" stroke="#1c2024" stroke-width="1.2"/>
+  <text x="494" y="73" font-size="12" fill="#1c2024">곰팡이 0.6 × 0.8m</text>
+  <text x="470" y="100" font-size="13" fill="#1c2024">= <tspan font-weight="700">0.48㎡</tspan></text>
+  <text x="470" y="140" font-size="12" fill="#1c2024">직접 처리 기준</text>
+  <text x="470" y="158" font-size="12" fill="#1c2024">약 0.9㎡(10제곱피트)보다 작음</text>
+  <rect x="470" y="172" width="190" height="30" fill="#ffc400"/>
+  <text x="565" y="192" font-size="12" font-weight="700" text-anchor="middle" fill="#1c2024">→ 직접 걷어내고 닦기</text>
+  <text x="470" y="238" font-size="12" fill="#5b6168">기준보다 넓거나,</text>
+  <text x="470" y="256" font-size="12" fill="#5b6168">닦아도 금방 다시 생기면</text>
+  <text x="470" y="274" font-size="12" fill="#5b6168">→ 원인부터 전문가 점검</text>
+</svg>
