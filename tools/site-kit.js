@@ -25,6 +25,7 @@ const ICONS = {
   movein: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>',
   estimate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg>',
   labor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M3 13h18v2.5H3z"/><path d="M12 5v4"/><path d="M8 19h8"/></svg>',
+  brokerage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><circle cx="12" cy="14.5" r="3"/><path d="M12 13.2v2.6"/></svg>',
   vat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M9 16.5l6-6"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="16" r="1"/></svg>',
 };
 
@@ -47,6 +48,7 @@ const TOOLS = [
   { key: 'schedule', kw: '공사 일정 순서 이사 날짜 캘린더', group: 'prep', href: '/schedule/', name: '공사·이사 일정표', sub: '이사 날짜로 공사 순서와 할 일을 거꾸로 계산' },
   { key: 'estimate', kw: '견적서 견적 양식 PDF 계약금 잔금', group: 'money', href: '/estimate/', name: '견적서 작성기', sub: '공종별 항목 · 부가세 자동 계산 · PDF 저장' },
   { key: 'labor', kw: '인건비 일당 3.3 원천징수 일용직 기공 조공 실수령', group: 'money', href: '/labor/', name: '인건비 · 3.3% 계산기', sub: '일당 × 일수 · 3.3% 실수령액 · 일용직 세금' },
+  { key: 'brokerage', kw: '중개수수료 복비 중개보수 부동산 매매 전세 월세 요율', group: 'money', href: '/brokerage/', name: '중개수수료(복비) 계산기', sub: '매매 · 전세 · 월세 법정 상한 · 부가세' },
   { key: 'vat', kw: '부가세 VAT 공급가액 10%', group: 'money', href: '/vat/', name: '부가세 계산기', sub: '공급가액 ↔ 합계 · VAT 별도 / 포함' },
 ];
 
@@ -63,6 +65,8 @@ const related = (exclude) => `<div class="list">${TOOLS.filter((t) => t.key !== 
 
 // 페이지마다 링크 미리보기 그림 (img/og/<첫 경로>.jpg 가 있으면 그것, 없으면 기본 그림)
 function ogFor(url) {
+  const g = String(url || '').match(/^https:\/\/jibcalc\.com\/guide\/([a-z0-9-]+)\/$/);
+  if (g && fs.existsSync(path.join(ROOT, 'img', 'og', 'guide-' + g[1] + '.jpg'))) return `https://jibcalc.com/img/og/guide-${g[1]}.jpg`;
   const m = String(url || '').match(/^https:\/\/jibcalc\.com\/([a-z0-9-]+)\//);
   const key = m && m[1];
   return key && fs.existsSync(path.join(ROOT, 'img', 'og', key + '.jpg')) ? `https://jibcalc.com/img/og/${key}.jpg` : 'https://jibcalc.com/img/og-image.jpg';
@@ -97,6 +101,7 @@ function head({ title, desc, url, jsonld = '', extraStyle = '', noindex = false 
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${url}">
+<link rel="alternate" type="application/rss+xml" title="집 공사 가이드" href="https://jibcalc.com/rss.xml">
 ${jsonld}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 ${BASE_STYLE}

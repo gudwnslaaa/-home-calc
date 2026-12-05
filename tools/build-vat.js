@@ -6,8 +6,8 @@ const EXTRA_STYLE = `<style>
 .seg{display:flex;gap:6px;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;height:44px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:.92rem;cursor:pointer}
 .seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
-.quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.quick button{height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.presets button{height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-size:.85rem;cursor:pointer}
 .kor{margin-top:6px;font-size:.85rem;color:var(--muted)}
 table.vt{width:100%;border-collapse:collapse;font-size:.9rem;margin:10px 0}
 table.vt th,table.vt td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right}
@@ -47,7 +47,7 @@ const html = kit.head({
     <label for="amt" id="amtLabel">공급가액 (원)</label>
     <input id="amt" type="number" inputmode="numeric" min="0" step="1" value="1000000">
     <div class="kor" id="amtKor"></div>
-    <div class="quick">${QUICK.map((q) => `<button type="button" data-q="${q}">${q >= 10000 ? won(q / 10000) + '만' : won(q)}</button>`).join('')}</div>
+    <div class="presets">${QUICK.map((q) => `<button type="button" data-q="${q}">${q >= 10000 ? won(q / 10000) + '만' : won(q)}</button>`).join('')}</div>
     <p class="hint">일반과세자 10% 기준이에요. 금액은 어디로도 보내지 않고 이 화면에서만 계산해요.</p>
   </section>
 
@@ -116,7 +116,7 @@ function calc(){
     : '금액을 넣어 주세요.';
 }
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
-document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => { $('amt').value = b.dataset.q; calc(); }));
+document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => { $('amt').value = b.dataset.q; calc(); }));
 document.addEventListener('input', calc);
 document.addEventListener('change', () => setMode($('mode').value));
 calc();

@@ -18,6 +18,9 @@ const EXTRA_STYLE = `<style>
 .gd-list .item .sub{white-space:normal}
 .gd figure{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .gd figure svg,.gd figure img{display:block;width:100%;height:auto;max-height:420px}
+.gd-zoom{display:block;position:relative;cursor:zoom-in}
+.gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
+@media (min-width:900px){.gd-zoom::after{display:none}}
 .gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>`;
 
@@ -29,6 +32,8 @@ function read(slug) {
 }
 
 const rank = (g) => { const i = ORDER.indexOf(g.slug); return i < 0 ? 99 : i; };
+// 본문 그림은 눌러서 새 창에서 크게 볼 수 있게 링크로 감싼다
+const zoomFigures = (body) => body.replace(/(<figure>\s*)(<img src="(\/img\/guide\/[^"]+\.svg)"[^>]*>)/g, '$1<a class="gd-zoom" href="$3" target="_blank" rel="noopener" aria-label="그림 크게 보기 (새 창)">$2</a>');
 const guides = fs.readdirSync(DIR)
   .filter((f) => f.endsWith('.html') && !f.startsWith('_'))
   .map((f) => read(f.replace(/\.html$/, '')))
@@ -56,7 +61,7 @@ for (const g of guides) {
 
   <div class="gd">
   <article>
-${g.body.trim()}
+${zoomFigures(g.body.trim())}
   </article>
   </div>
 
@@ -121,4 +126,31 @@ console.log('가이드:', guides.length, '편');
     .concat(guides.map((g) => `  <url><loc>https://jibcalc.com/guide/${g.slug}/</loc><lastmod>${g.updated || g.date}</lastmod></url>\n`));
   s = s.replace('  <url><loc>https://jibcalc.com/about/', lines.join('') + '  <url><loc>https://jibcalc.com/about/');
   fs.writeFileSync(file, s);
+}
+
+// RSS 피드(/rss.xml): 네이버 서치어드바이저·구글이 새 글을 빨리 가져가게
+{
+  const xmlEsc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rfc = (d) => new Date(d + 'T09:00:00+09:00').toUTCString();
+  const latest = guides.slice(0, 20);
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>집 공사 계산기 – 공사 가이드</title>
+<link>https://jibcalc.com/guide/</link>
+<description>공사 순서, 자재 수량 잡는 법, 견적서 읽는 법처럼 집 공사 전에 알아 두면 좋은 내용을 계산 예시와 함께 정리합니다.</description>
+<language>ko</language>
+<atom:link href="https://jibcalc.com/rss.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>${rfc(latest[0] ? (latest[0].updated || latest[0].date) : '2026-12-02')}</lastBuildDate>
+${latest.map((g) => `<item>
+<title>${xmlEsc(g.title)}</title>
+<link>https://jibcalc.com/guide/${g.slug}/</link>
+<guid isPermaLink="true">https://jibcalc.com/guide/${g.slug}/</guid>
+<pubDate>${rfc(g.date)}</pubDate>
+<description>${xmlEsc(g.desc)}</description>
+</item>`).join('\n')}
+</channel>
+</rss>
+`;
+  fs.writeFileSync(path.join(kit.ROOT, 'rss.xml'), rss);
 }

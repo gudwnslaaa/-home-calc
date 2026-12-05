@@ -11,7 +11,7 @@ jibcalc.com/guide/ 에 올리는 글의 규칙이다. 예약 작업도 이 규�
   - tools: 함께 쓰는 계산기 키 2~4개 (tools/site-kit.js 의 TOOLS key)
   - lead: 목록에 보일 한 줄 요약
 - 본문은 `<p>`, `<h2>`, `<ul>`, `<ol>`, `<figure>` 만 쓴다(들여쓰기 4칸). `<h1>` 은 쓰지 않는다.
-- 목록·홈·사이트맵은 `node tools/build-all.js` 가 자동으로 맞춘다. 다른 파일은 손대지 않는다.
+- 목록·홈·사이트맵·RSS(/rss.xml)·공유 그림은 `node tools/build-all.js` 가 자동으로 맞춘다. 다른 파일은 손대지 않는다.
 
 ## 내용
 - 분량: 본문 한글 2,500~4,000자. 소제목(h2) 4~7개.
@@ -29,6 +29,8 @@ jibcalc.com/guide/ 에 올리는 글의 규칙이다. 예약 작업도 이 규�
 - 파일: `img/guide/<주소>-<이름>.svg`, viewBox 폭 600~700. 견본: `img/guide/bathroom-tile-walls.svg`
 - 색: 배경 #f6f7f4, 선·글자 #1c2024, 강조 #ffc400, 보조 글자 #5b6168. 글꼴 `IBM Plex Sans KR, sans-serif`.
 - 치수선, 평면도, 순서도처럼 본문 이해를 돕는 그림만. 그림 속 숫자도 본문 숫자와 같아야 한다.
+- 휴대폰(폭 약 340px)에서도 읽히게: viewBox 폭은 600 이하로 하고, 그림 속 글자는 font-size 15 이상(작은 보조 글자도 13 이상)으로 쓴다. 글자가 많으면 그림을 두 개로 나누거나 세로로 길게 그린다. 본문 그림은 빌드할 때 자동으로 '눌러서 크게 보기' 링크가 붙는다.
+- 공유 그림(img/og/guide-<주소>.jpg)은 `node tools/build-all.js` 가 자동으로 만든다. 따로 만들 필요 없다.
 - 넣는 법:
 ```
     <figure>

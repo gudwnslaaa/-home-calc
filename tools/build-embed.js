@@ -17,6 +17,7 @@ const EMBEDS = [
   { key: 'paint', h: 1860 },
   { key: 'floor', h: 1480 },
   { key: 'area', h: 1380 },
+  { key: 'brokerage', h: 1300 },
 ];
 
 const ROOT = kit.ROOT;
