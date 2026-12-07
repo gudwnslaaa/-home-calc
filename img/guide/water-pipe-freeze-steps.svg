@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">동파 예보 단계별로 집에서 할 일</title>
+  <desc id="d">서울시 수도계량기 동파 예보 네 단계의 일 최저기온 기준과, 단계마다 집에서 할 일. 최저기온 0도에서 영하 10도는 종이컵 한 잔을 45초, 영하 10도 미만은 33초에 채울 만큼 물을 흘린다.</desc>
+  <rect width="600" height="470" fill="#f6f7f4"/>
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#1c2024">동파 예보 단계별로 할 일</text>
+  <text x="20" y="58" font-size="14" fill="#5b6168">일 최저기온 기준 · 서울시 동파 예보</text>
+
+  <g font-size="16" fill="#1c2024">
+    <rect x="20" y="76" width="130" height="80" fill="#fff" stroke="#1c2024" stroke-width="2"/>
+    <text x="85" y="110" text-anchor="middle" font-weight="700">관심</text>
+    <text x="85" y="136" text-anchor="middle" font-size="15">-5℃ 초과</text>
+    <rect x="160" y="76" width="420" height="80" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="176" y="108">계량기함에 헌 옷 등 마른 보온재 채우기</text>
+    <text x="176" y="134">뚜껑은 비닐·테이프로 덮어 찬 바람 막기</text>
+
+    <rect x="20" y="168" width="130" height="80" fill="#fff" stroke="#1c2024" stroke-width="2"/>
+    <text x="85" y="202" text-anchor="middle" font-weight="700">주의</text>
+    <text x="85" y="228" text-anchor="middle" font-size="15">-5 ~ -10℃</text>
+    <rect x="160" y="168" width="420" height="80" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="176" y="200">보온 상태 다시 보기, 세탁실 창 닫기</text>
+    <text x="176" y="226">외출할 때 물 흘리기: 종이컵 한 잔 45초</text>
+
+    <rect x="20" y="260" width="130" height="80" fill="#ffc400" stroke="#1c2024" stroke-width="2"/>
+    <text x="85" y="294" text-anchor="middle" font-weight="700">경계</text>
+    <text x="85" y="320" text-anchor="middle" font-size="15">-10 ~ -15℃</text>
+    <rect x="160" y="260" width="420" height="80" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="176" y="292">이틀 이상 이어질 때 발령</text>
+    <text x="176" y="318">외출할 때 물 흘리기: 종이컵 한 잔 33초</text>
+
+    <rect x="20" y="352" width="130" height="80" fill="#1c2024" stroke="#1c2024" stroke-width="2"/>
+    <text x="85" y="386" text-anchor="middle" font-weight="700" fill="#ffc400">심각</text>
+    <text x="85" y="412" text-anchor="middle" font-size="15" fill="#fff">-15℃ 이하</text>
+    <rect x="160" y="352" width="420" height="80" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="176" y="384">이틀 이상 이어질 때 발령</text>
+    <text x="176" y="410">잠깐 외출·밤에도 가늘게 흘려 두기</text>
+  </g>
+  <text x="20" y="456" font-size="14" fill="#5b6168">지역마다 기준이 다를 수 있어요. 수도사업소 안내를 확인하세요.</text>
+</svg>

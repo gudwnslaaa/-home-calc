@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">세탁실 창문 단열 예시</title>
+  <desc id="d">창틀 1.9m × 1.3m 미닫이 창에 0.9m × 1.1m 유리 2장, 옆에 0.6m × 0.9m 작은 창 유리 1장. 문풍지는 창틀 둘레 6.4m와 가운데 맞물림 1.3m를 합한 7.7m라 2m짜리 4개, 뽁뽁이는 폭 1m 5m 롤 1롤.</desc>
+  <rect width="600" height="520" fill="#f6f7f4"/>
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#1c2024">예시: 뒤 베란다 세탁실 창</text>
+
+  <!-- 미닫이 창 (1m = 140px) -->
+  <rect x="40" y="70" width="266" height="182" fill="none" stroke="#ffc400" stroke-width="10"/>
+  <rect x="40" y="70" width="266" height="182" fill="none" stroke="#1c2024" stroke-width="2"/>
+  <rect x="47" y="85" width="126" height="154" fill="#dde6ee" stroke="#1c2024" stroke-width="2"/>
+  <rect x="173" y="85" width="126" height="154" fill="#dde6ee" stroke="#1c2024" stroke-width="2"/>
+  <line x1="173" y1="70" x2="173" y2="252" stroke="#ffc400" stroke-width="8"/>
+  <line x1="173" y1="70" x2="173" y2="252" stroke="#1c2024" stroke-width="2"/>
+  <g font-size="15" fill="#1c2024" text-anchor="middle">
+    <text x="110" y="160">유리</text><text x="110" y="180">0.9×1.1m</text>
+    <text x="236" y="160">유리</text><text x="236" y="180">0.9×1.1m</text>
+  </g>
+  <!-- 치수선 -->
+  <g stroke="#1c2024" stroke-width="1.5">
+    <line x1="40" y1="272" x2="306" y2="272"/><line x1="40" y1="264" x2="40" y2="280"/><line x1="306" y1="264" x2="306" y2="280"/>
+    <line x1="22" y1="70" x2="22" y2="252"/><line x1="14" y1="70" x2="30" y2="70"/><line x1="14" y1="252" x2="30" y2="252"/>
+  </g>
+  <text x="173" y="296" font-size="15" text-anchor="middle" fill="#1c2024">창틀 1.9m</text>
+  <text x="16" y="166" font-size="15" fill="#1c2024" transform="rotate(-90 16 166)" text-anchor="middle">1.3m</text>
+
+  <!-- 작은 창 -->
+  <rect x="360" y="98" width="84" height="126" fill="#dde6ee" stroke="#1c2024" stroke-width="2"/>
+  <g font-size="15" fill="#1c2024" text-anchor="middle">
+    <text x="402" y="250">작은 창</text><text x="402" y="270">0.6×0.9m</text>
+  </g>
+
+  <!-- 범례 -->
+  <rect x="470" y="90" width="26" height="10" fill="#ffc400" stroke="#1c2024" stroke-width="1"/>
+  <text x="470" y="124" font-size="15" fill="#1c2024">문풍지</text>
+  <rect x="470" y="150" width="26" height="18" fill="#dde6ee" stroke="#1c2024" stroke-width="1"/>
+  <text x="470" y="192" font-size="15" fill="#1c2024">뽁뽁이</text>
+
+  <!-- 결과 -->
+  <g font-size="16" fill="#1c2024">
+    <rect x="20" y="322" width="560" height="84" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="36" y="352" font-weight="700">문풍지 7.7m → 2m짜리 4개</text>
+    <text x="36" y="380" font-size="15" fill="#5b6168">창틀 둘레 6.4m + 가운데 맞물림 1.3m</text>
+    <rect x="20" y="418" width="560" height="84" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="36" y="448" font-weight="700">뽁뽁이 1롤 (폭 1m · 5m 롤)</text>
+    <text x="36" y="476" font-size="15" fill="#5b6168">1.1m 2조각 + 0.6m 1조각 = 2.8m · 두 겹이면 2롤</text>
+  </g>
+</svg>
