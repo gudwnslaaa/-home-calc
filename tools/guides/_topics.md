@@ -13,9 +13,9 @@
 - [x] 겨울 창문 단열 — winter-window (2026-12-02)
 - [x] 결로·곰팡이 핀 벽 보수 — mold-wall-repair (2026-12-04)
 - [x] 겨울 수도 동파 예방과 얼었을 때 대처 — water-pipe-freeze (2026-12-07)
+- [x] 이사 전 새 집 실측 체크리스트 — new-home-measure (2026-12-09)
 
 ## 쓸 주제 (위에서부터)
-- [ ] 이사 전 새 집 실측 체크리스트: 어디를 어떻게 재야 하나 (계산기: measure, room, area)
 - [ ] 셀프 줄눈 시공 순서와 재료 양 (계산기: tile, order)
 - [ ] 포인트 벽지 한 면만 바꾸기: 벽 고르는 법과 롤 수 (계산기: wallpaper)
 - [ ] 방문 교체 전에 재야 할 치수 (계산기: measure, estimate)
