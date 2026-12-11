@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">1㎡ 안의 줄눈 길이와 예시 욕실 계산</title>
+  <desc id="d">1m × 1m 안에 300×300 타일을 깔면 줄눈 길이가 약 6.7m, 300×600 타일은 약 5.0m다. 예시 욕실은 바닥 2.70㎡에 줄눈 약 18m와 줄눈재 1개, 벽 13.78㎡에 줄눈 약 69m와 줄눈재 4개가 든다.</desc>
+  <rect width="600" height="520" fill="#f6f7f4"/>
+  <text x="24" y="38" font-size="18" font-weight="700" fill="#1c2024">① 1m × 1m 안의 줄눈 길이</text>
+
+  <!-- 300x300 grid: 180px = 1m, tile 54px -->
+  <g transform="translate(40 66)">
+    <rect width="180" height="180" fill="#fff" stroke="#1c2024" stroke-width="2.5"/>
+    <g stroke="#ffc400" stroke-width="4">
+      <path d="M54 0v180M108 0v180M162 0v180M0 54h180M0 108h180M0 162h180"/>
+    </g>
+    <rect width="180" height="180" fill="none" stroke="#1c2024" stroke-width="2.5"/>
+    <text x="90" y="212" font-size="16" text-anchor="middle" fill="#1c2024">300 × 300 타일</text>
+    <text x="90" y="238" font-size="17" text-anchor="middle" font-weight="700" fill="#1c2024">약 6.7m</text>
+  </g>
+
+  <!-- 300x600 grid: tile 54 wide x 108 high -->
+  <g transform="translate(330 66)">
+    <rect width="180" height="180" fill="#fff" stroke="#1c2024" stroke-width="2.5"/>
+    <g stroke="#ffc400" stroke-width="4">
+      <path d="M54 0v180M108 0v180M162 0v180M0 108h180"/>
+    </g>
+    <rect width="180" height="180" fill="none" stroke="#1c2024" stroke-width="2.5"/>
+    <text x="90" y="212" font-size="16" text-anchor="middle" fill="#1c2024">300 × 600 타일</text>
+    <text x="90" y="238" font-size="17" text-anchor="middle" font-weight="700" fill="#1c2024">약 5.0m</text>
+  </g>
+  <text x="300" y="336" font-size="15" text-anchor="middle" fill="#5b6168">노란 선이 파내고 다시 채울 줄눈입니다</text>
+
+  <line x1="24" y1="360" x2="576" y2="360" stroke="#1c2024" stroke-width="1" opacity="0.25"/>
+  <text x="24" y="394" font-size="18" font-weight="700" fill="#1c2024">② 예시 욕실 (1.8m × 1.5m, 높이 2.3m)</text>
+
+  <g font-size="16" fill="#1c2024">
+    <rect x="24" y="410" width="268" height="92" rx="8" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="40" y="438" font-weight="700">바닥 2.70㎡ · 300×300</text>
+    <text x="40" y="464">줄눈 길이 약 18m</text>
+    <text x="40" y="490">줄눈재 <tspan font-weight="700">1개</tspan> (1개 3㎡ 기준)</text>
+
+    <rect x="308" y="410" width="268" height="92" rx="8" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="324" y="438" font-weight="700">벽 13.78㎡ · 300×600</text>
+    <text x="324" y="464">줄눈 길이 약 69m</text>
+    <text x="324" y="490">줄눈재 <tspan font-weight="700">4개</tspan> (1개 4㎡ 기준)</text>
+  </g>
+</svg>
