@@ -225,3 +225,11 @@ input[type=date]{min-width:0}
 input[type=checkbox]{width:22px;height:22px;min-width:22px;accent-color:var(--ink);cursor:pointer}
 .result input[type=checkbox]{accent-color:var(--tape)}
 .result .detail{overflow-wrap:anywhere}
+
+/* 내 단가표: 가격 칸 아래 저장·불러오기 */
+.price-mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.price-mine button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.82rem;cursor:pointer}
+.price-mine button[data-p="load"]{background:var(--accent-soft);border-color:var(--tape-deep)}
+.price-mine span{align-self:center}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

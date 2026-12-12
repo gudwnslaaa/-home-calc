@@ -396,7 +396,8 @@ function importFromUrl(){
   const name = (q.get('add') || '').slice(0, 60);
   const qty = parseFloat(q.get('qty'));
   if (!name || !(qty > 0)) return;
-  const el = addItem({ cat: (q.get('cat') || '').slice(0, 20), name, qty: +qty.toFixed(2), unit: (q.get('unit') || '').slice(0, 10), kind: '자재비' }, true);
+  const pr = Math.round(parseFloat(q.get('price')) || 0);
+  const el = addItem({ cat: (q.get('cat') || '').slice(0, 20), name, qty: +qty.toFixed(2), unit: (q.get('unit') || '').slice(0, 10), kind: '자재비', price: pr > 0 && pr < 1e9 ? pr : '' }, true);
   history.replaceState(null, '', location.pathname);
   setTimeout(() => { el.scrollIntoView({ block: 'center' }); el.querySelector('.price').focus({ preventScroll: true }); }, 200);
 }
@@ -612,7 +613,7 @@ function importInbox(){
   if (usedExamples) $('items').innerHTML = '';
   readItems().forEach(i => { if (!i.name && !i.qty && !i.price) i.el.remove(); });
   let first = null;
-  list.slice(0, 60).forEach(v => { const el = addItem({ cat: String(v.cat || '').slice(0, 20), name: String(v.name || '').slice(0, 60), qty: +v.qty || '', unit: String(v.unit || '').slice(0, 10), kind: '자재비' }, true); first = first || el; });
+  list.slice(0, 60).forEach(v => { const el = addItem({ cat: String(v.cat || '').slice(0, 20), name: String(v.name || '').slice(0, 60), qty: +v.qty || '', unit: String(v.unit || '').slice(0, 10), kind: '자재비', price: (+v.price > 0 && +v.price < 1e9) ? Math.round(+v.price) : '' }, true); first = first || el; });
   setTimeout(() => { if (first) first.scrollIntoView({ block: 'center' }); flash('자재 ' + list.length + '개를 넣었어요. 단가를 채워 주세요'); }, 250);
 }
 

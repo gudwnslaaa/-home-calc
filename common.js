@@ -22,6 +22,7 @@
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
+  window.jibcalcToast = toast;
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
     return new Promise((ok, fail) => {
@@ -347,6 +348,8 @@
 
   /* ---------- 2-2) 자재 목록에 담기 ---------- */
   const CKEY = 'jibcalc-order';
+  // 견적서로 넘길 때 같이 보낼 단가: 페이지별 [수량 단위 → 단가 입력칸 id]
+  const UNIT_PRICE = { '/tile/': { '박스': 'price' }, '/wallpaper/': { '롤': 'price' }, '/floor/': { 'm': 'vp', '박스': 'wp' }, '/insulation/': { '롤': 'bp' } };
   const readCart = () => { try { const a = JSON.parse(localStorage.getItem(CKEY)); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
   function cartItem() {
     const stat = result.querySelectorAll('.stat')[parseInt(result.dataset.est, 10) || 0];
@@ -362,7 +365,9 @@
     else if (hasRW) room = ($id('rw').value || '?') + '×' + ($id('rl') ? $id('rl').value : '?') + 'm';
     const detail = result.querySelector('.detail');
     const spec = detail ? detail.innerText.split('\n')[0].trim().slice(0, 80) : '';
-    return { id: 'o' + Date.now(), name: clean(name), qty, unit: clean(unit), cat: clean(result.dataset.estCat || ''), room: clean(room).slice(0, 40) || '', spec: spec.replace(/[<>]/g, ''), page: pageName, href: location.pathname, t: Date.now() };
+    const upId = (UNIT_PRICE[location.pathname] || {})[unit.trim()];
+    const up = upId && $id(upId) ? Math.round(parseFloat($id(upId).value) || 0) : 0;
+    return { id: 'o' + Date.now(), price: up > 0 ? up : undefined, name: clean(name), qty, unit: clean(unit), cat: clean(result.dataset.estCat || ''), room: clean(room).slice(0, 40) || '', spec: spec.replace(/[<>]/g, ''), page: pageName, href: location.pathname, t: Date.now() };
   }
 
   /* ---------- 3) 결과 복사 · 공유 ---------- */
@@ -436,6 +441,9 @@
     if (!(qty > 0)) { toast('먼저 계산 결과가 나오게 값을 넣어 주세요'); return; }
     const name = result.dataset.estName || stat.querySelector('.k').textContent.replace(/^(필요한|구매할)\s*/, '').trim();
     const q = new URLSearchParams({ add: name, qty: String(qty), unit, cat: result.dataset.estCat || '' });
+    const upId2 = (UNIT_PRICE[location.pathname] || {})[String(unit).trim()];
+    const up2 = upId2 && $id(upId2) ? Math.round(parseFloat($id(upId2).value) || 0) : 0;
+    if (up2 > 0) q.set('price', String(up2));
     location.href = '/estimate/?' + q.toString();
   }
 
@@ -581,7 +589,7 @@
 })();
 
 /* ===== 전체 계산기 메뉴 · 검색 ===== */
-/* tools:json */ const NAV = {"groups":[{"key":"mat","name":"자재 수량"},{"key":"size","name":"평수 · 면적 · 치수"},{"key":"money","name":"견적 · 비용"},{"key":"prep","name":"일정 · 정리"}],"tools":[{"key":"tile","group":"mat","href":"/tile/","name":"타일 수량 계산기","sub":"필요한 타일 장수 · 박스 수 · 예상 비용","kw":"타일 줄눈 박스 욕실 주방 벽타일 바닥타일"},{"key":"wallpaper","group":"mat","href":"/wallpaper/","name":"도배지 계산기","sub":"필요한 벽지 롤 수 · 실크 / 합지","kw":"도배 벽지 실크 합지 포인트벽지 천장 롤"},{"key":"paint","group":"mat","href":"/paint/","name":"페인트 계산기","sub":"필요한 페인트 양 · 1L / 4L / 18L 통 조합","kw":"페인트 도장 칠 셀프페인팅 벽 통"},{"key":"floor","group":"mat","href":"/floor/","name":"장판 · 마루 계산기","sub":"필요한 장판 길이 · 마루 박스 수","kw":"장판 마루 바닥재 강마루 걸레받이"},{"key":"insulation","group":"mat","href":"/insulation/","name":"창문 단열 · 뽁뽁이 계산기","sub":"뽁뽁이 롤 수 · 재단표 · 문풍지 · 단열벽지","kw":"뽁뽁이 단열 창문 문풍지 결로 단열벽지 겨울 외풍"},{"key":"order","group":"mat","href":"/order/","name":"자재 목록","sub":"계산기에서 담은 자재 모아 보기 · 복사 · 견적서로","kw":"자재 목록 주문 장바구니 담기 합계"},{"key":"pyeong","group":"size","href":"/pyeong/","name":"평수 계산기","sub":"㎡ ↔ 평 변환 · 방 크기로 평수 · 아파트 면적 해설","kw":"평수 평 제곱미터 아파트 전용면적"},{"key":"area","group":"size","href":"/area/","name":"면적 계산기","sub":"사각형·삼각형·원·ㄱ자 면적 · ㎡ / 평","kw":"면적 넓이 ㄱ자 삼각형 원"},{"key":"moving","group":"prep","href":"/moving/","name":"이사 체크리스트","sub":"이사 날짜로 한 달 전부터 할 일 · 체크 저장","kw":"이사 체크리스트 전입신고 확정일자 이사준비"},{"key":"movein","group":"prep","href":"/move-in/","name":"전입신고 기간 · 확정일자","sub":"이사 날짜로 마감일 · 대항력 생기는 날","kw":"전입신고 기간 기한 확정일자 대항력 보증금 전월세"},{"key":"waste","group":"prep","href":"/waste/","name":"폐기물 정리 도우미","sub":"공사·이사 전 버릴 것 · 무상수거 / 대형폐기물 / 공사 잔재","kw":"폐기물 대형폐기물 스티커 폐가전 버리기 무상수거"},{"key":"room","group":"size","href":"/room/","name":"가구 배치 도우미","sub":"침대·옷장 넣어 보기 · 문 걸림 · 통로 폭","kw":"가구 배치 침대 사이즈 퀸 슈퍼싱글 옷장 소파 평면도"},{"key":"bedsize","group":"size","href":"/bed-size/","name":"침대 사이즈 비교","sub":"슈퍼싱글·퀸·킹·라지킹 크기 · 우리 방에 넣으면","kw":"침대 사이즈 슈퍼싱글 퀸 킹 라지킹 매트리스 크기 SS"},{"key":"measure","group":"size","href":"/measure/","name":"교체 전 치수 기록","sub":"방문·변기 바꾸기 전 재야 할 곳 · 기준 치수 정리","kw":"치수 방문 변기 교체 실측"},{"key":"schedule","group":"prep","href":"/schedule/","name":"공사·이사 일정표","sub":"이사 날짜로 공사 순서와 할 일을 거꾸로 계산","kw":"공사 일정 순서 이사 날짜 캘린더"},{"key":"estimate","group":"money","href":"/estimate/","name":"견적서 작성기","sub":"공종별 항목 · 부가세 자동 계산 · PDF 저장","kw":"견적서 견적 양식 PDF 계약금 잔금"},{"key":"labor","group":"money","href":"/labor/","name":"인건비 · 3.3% 계산기","sub":"일당 × 일수 · 3.3% 실수령액 · 일용직 세금","kw":"인건비 일당 3.3 원천징수 일용직 기공 조공 실수령"},{"key":"brokerage","group":"money","href":"/brokerage/","name":"중개수수료(복비) 계산기","sub":"매매 · 전세 · 월세 법정 상한 · 부가세","kw":"중개수수료 복비 중개보수 부동산 매매 전세 월세 요율"},{"key":"vat","group":"money","href":"/vat/","name":"부가세 계산기","sub":"공급가액 ↔ 합계 · VAT 별도 / 포함","kw":"부가세 VAT 공급가액 10%"}]}; /* /tools:json */
+/* tools:json */ const NAV = {"groups":[{"key":"mat","name":"자재 수량"},{"key":"size","name":"평수 · 면적 · 치수"},{"key":"money","name":"견적 · 비용"},{"key":"prep","name":"일정 · 정리"}],"tools":[{"key":"tile","group":"mat","href":"/tile/","name":"타일 수량 계산기","sub":"필요한 타일 장수 · 박스 수 · 예상 비용","kw":"타일 줄눈 박스 욕실 주방 벽타일 바닥타일"},{"key":"wallpaper","group":"mat","href":"/wallpaper/","name":"도배지 계산기","sub":"필요한 벽지 롤 수 · 실크 / 합지","kw":"도배 벽지 실크 합지 포인트벽지 천장 롤"},{"key":"paint","group":"mat","href":"/paint/","name":"페인트 계산기","sub":"필요한 페인트 양 · 1L / 4L / 18L 통 조합","kw":"페인트 도장 칠 셀프페인팅 벽 통"},{"key":"floor","group":"mat","href":"/floor/","name":"장판 · 마루 계산기","sub":"필요한 장판 길이 · 마루 박스 수","kw":"장판 마루 바닥재 강마루 걸레받이"},{"key":"insulation","group":"mat","href":"/insulation/","name":"창문 단열 · 뽁뽁이 계산기","sub":"뽁뽁이 롤 수 · 재단표 · 문풍지 · 단열벽지","kw":"뽁뽁이 단열 창문 문풍지 결로 단열벽지 겨울 외풍"},{"key":"order","group":"mat","href":"/order/","name":"자재 목록","sub":"계산기에서 담은 자재 모아 보기 · 복사 · 견적서로","kw":"자재 목록 주문 장바구니 담기 합계"},{"key":"pyeong","group":"size","href":"/pyeong/","name":"평수 계산기","sub":"㎡ ↔ 평 변환 · 방 크기로 평수 · 아파트 면적 해설","kw":"평수 평 제곱미터 아파트 전용면적"},{"key":"area","group":"size","href":"/area/","name":"면적 계산기","sub":"사각형·삼각형·원·ㄱ자 면적 · ㎡ / 평","kw":"면적 넓이 ㄱ자 삼각형 원"},{"key":"moving","group":"prep","href":"/moving/","name":"이사 체크리스트","sub":"이사 날짜로 한 달 전부터 할 일 · 체크 저장","kw":"이사 체크리스트 전입신고 확정일자 이사준비"},{"key":"movein","group":"prep","href":"/move-in/","name":"전입신고 기간 · 확정일자","sub":"이사 날짜로 마감일 · 대항력 생기는 날","kw":"전입신고 기간 기한 확정일자 대항력 보증금 전월세"},{"key":"waste","group":"prep","href":"/waste/","name":"폐기물 정리 도우미","sub":"공사·이사 전 버릴 것 · 무상수거 / 대형폐기물 / 공사 잔재","kw":"폐기물 대형폐기물 스티커 폐가전 버리기 무상수거"},{"key":"room","group":"size","href":"/room/","name":"가구 배치 도우미","sub":"침대·옷장 넣어 보기 · 문 걸림 · 통로 폭","kw":"가구 배치 침대 사이즈 퀸 슈퍼싱글 옷장 소파 평면도"},{"key":"bedsize","group":"size","href":"/bed-size/","name":"침대 사이즈 비교","sub":"슈퍼싱글·퀸·킹·라지킹 크기 · 우리 방에 넣으면","kw":"침대 사이즈 슈퍼싱글 퀸 킹 라지킹 매트리스 크기 SS"},{"key":"measure","group":"size","href":"/measure/","name":"교체 전 치수 기록","sub":"방문·변기 바꾸기 전 재야 할 곳 · 기준 치수 정리","kw":"치수 방문 변기 교체 실측"},{"key":"schedule","group":"prep","href":"/schedule/","name":"공사·이사 일정표","sub":"이사 날짜로 공사 순서와 할 일을 거꾸로 계산","kw":"공사 일정 순서 이사 날짜 캘린더"},{"key":"estimate","group":"money","href":"/estimate/","name":"견적서 작성기","sub":"공종별 항목 · 부가세 자동 계산 · PDF 저장","kw":"견적서 견적 양식 PDF 계약금 잔금"},{"key":"labor","group":"money","href":"/labor/","name":"인건비 · 3.3% 계산기","sub":"일당 × 일수 · 3.3% 실수령액 · 일용직 세금","kw":"인건비 일당 3.3 원천징수 일용직 기공 조공 실수령"},{"key":"brokerage","group":"money","href":"/brokerage/","name":"중개수수료(복비) 계산기","sub":"매매 · 전세 · 월세 법정 상한 · 부가세","kw":"중개수수료 복비 중개보수 부동산 매매 전세 월세 요율"},{"key":"prices","group":"money","href":"/prices/","name":"내 단가표","sub":"자재 단가·일당 저장 · 계산기·견적서에 자동 반영","kw":"단가 단가표 자재 가격 일당 저장 견적"},{"key":"vat","group":"money","href":"/vat/","name":"부가세 계산기","sub":"공급가액 ↔ 합계 · VAT 별도 / 포함","kw":"부가세 VAT 공급가액 10%"}]}; /* /tools:json */
 
 (function () {
   if (typeof NAV === 'undefined') return;
@@ -802,4 +810,68 @@
   new MutationObserver(queue).observe(res, { childList: true, characterData: true, subtree: true });
   window.addEventListener('resize', queue);
   queue();
+})();
+
+/* ===== 내 단가표: 자재 단가·일당을 이 기기에 저장해 두고 계산기 가격 칸에 자동으로 넣기 ===== */
+(function () {
+  const PKEY = 'jibcalc-prices';
+  const PRICES = [
+    ['tile_box', '/tile/', 'price', '타일 박스당'], ['wall_roll', '/wallpaper/', 'price', '벽지 롤당'], ['wall_point', '/wallpaper/', 'ptPrice', '포인트 벽지 롤당'],
+    ['paint_18', '/paint/', 'p18', '페인트 18L 한 통'], ['paint_4', '/paint/', 'p4', '페인트 4L 한 통'], ['paint_1', '/paint/', 'p1', '페인트 1L 한 통'],
+    ['vinyl_m', '/floor/', 'vp', '장판 1m당'], ['wood_box', '/floor/', 'wp', '마루 박스당'], ['bubble_roll', '/insulation/', 'bp', '뽁뽁이 한 롤'], ['wage', '/labor/', 'wage', '기사 1인 일당'],
+  ];
+  window.JIBCALC_PRICES = PRICES;
+  let ls = null; try { ls = window.localStorage; ls.getItem('x'); } catch (e) { ls = null; }
+  if (!ls) return;
+  const read = () => { try { const o = JSON.parse(ls.getItem(PKEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } };
+  const write = (o) => { try { ls.setItem(PKEY, JSON.stringify(o)); } catch (e) {} };
+  const won = (n) => Math.round(n).toLocaleString('ko-KR') + '원';
+  const mine = PRICES.filter((p) => p[1] === location.pathname && document.getElementById(p[2]));
+  if (!mine.length || document.body.classList.contains('embed')) return;
+  let filled = 0;
+  // 지난번에 자동으로 넣었던 값(이 값이 그대로 남아 있으면 단가표가 바뀐 대로 새로 넣는다)
+  const AKEY = 'jibcalc-prices-auto';
+  let auto = {}; try { auto = JSON.parse(ls.getItem(AKEY)) || {}; } catch (e) { auto = {}; }
+  mine.forEach(([key, , id, label]) => {
+    const el = document.getElementById(id);
+    const saved = +read()[key] || 0;
+    // 처음 그대로인 칸(기본값·빈칸)이나 지난번 자동으로 넣은 값 그대로인 칸에만 내 단가를 넣는다. 직접 고친 값·공유받은 값은 건드리지 않음
+    const untouched = el.value === el.defaultValue || (auto[key] > 0 && Math.round(parseFloat(el.value) || 0) === auto[key]);
+    if (saved > 0 && untouched && Math.round(parseFloat(el.value) || 0) !== saved) { el.value = String(saved); filled++; }
+    if (saved > 0 && untouched) auto[key] = saved;
+    const bar = document.createElement('div');
+    bar.className = 'price-mine';
+    const field = el.closest('div') || el.parentElement;
+    field.appendChild(bar);
+    const paint = () => {
+      const sv = +read()[key] || 0;
+      const v = Math.round(parseFloat(el.value) || 0);
+      let h = '';
+      if (sv > 0 && v !== sv) h += '<button type="button" data-p="load">내 단가 ' + won(sv) + ' 넣기</button>';
+      if (v > 0 && v !== sv) h += '<button type="button" data-p="save">' + (sv > 0 ? '이 값으로 내 단가 바꾸기' : '내 단가로 저장') + '</button>';
+      if (sv > 0 && v === sv) h += '<span>내 단가표 값이에요 · <a href="/prices/">단가표 보기</a></span>';
+      bar.innerHTML = h;
+      bar.hidden = !h;
+    };
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const o = read();
+      if (b.dataset.p === 'load') { el.value = String(o[key]); el.dispatchEvent(new Event('input', { bubbles: true })); }
+      else {
+        const v = Math.round(parseFloat(el.value) || 0); if (!(v > 0)) return;
+        o[key] = v; write(o);
+        auto[key] = v; try { ls.setItem(AKEY, JSON.stringify(auto)); } catch (e2) {}
+        if (window.jibcalcToast) window.jibcalcToast(label + ' ' + won(v) + '을 내 단가표에 저장했어요. 다음부터 자동으로 들어가요');
+      }
+      paint();
+    });
+    el.addEventListener('input', paint);
+    paint();
+  });
+  try { ls.setItem(AKEY, JSON.stringify(auto)); } catch (e) {}
+  if (filled) {
+    const any = document.getElementById(mine[0][2]);
+    any.dispatchEvent(new Event('input', { bubbles: true }));
+    setTimeout(() => { if (window.jibcalcToast) window.jibcalcToast('내 단가표에 저장한 가격을 넣었어요'); }, 400);
+  }
 })();

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 단가표 – 자재 단가·일당 저장해서 계산기·견적서에 자동 반영</title>
+<meta name="description" content="타일·벽지·페인트·장판·마루·뽁뽁이 단가와 기사 일당을 한 번 저장해 두면 집 공사 계산기의 예상 비용과 견적서에 자동으로 들어갑니다. 이 기기에만 저장됩니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집 공사 계산기">
+<meta property="og:title" content="내 단가표 – 자재 단가·일당 저장해서 계산기·견적서에 자동 반영">
+<meta property="og:description" content="타일·벽지·페인트·장판·마루·뽁뽁이 단가와 기사 일당을 한 번 저장해 두면 집 공사 계산기의 예상 비용과 견적서에 자동으로 들어갑니다. 이 기기에만 저장됩니다.">
+<meta property="og:url" content="https://jibcalc.com/prices/">
+<meta property="og:image" content="https://jibcalc.com/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jibcalc.com/prices/">
+<link rel="alternate" type="application/rss+xml" title="집 공사 가이드" href="https://jibcalc.com/rss.xml">
+<script type="application/ld+json" id="crumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"집 공사 계산기","item":"https://jibcalc.com/"},{"@type":"ListItem","position":2,"name":"내 단가표","item":"https://jibcalc.com/prices/"}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "내 단가표에 넣은 가격은 어디에 저장되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "지금 쓰는 휴대폰이나 PC의 브라우저 안에만 저장됩니다. 운영자에게 보내지지 않아요. 다른 기기에서 쓰려면 처음 화면 아래의 ‘내 데이터 내보내기’로 백업 파일을 만들어 옮기면 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "계산기에 어떻게 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "타일·도배·페인트·장판·뽁뽁이 계산기의 가격 칸이 비어 있으면 저장한 단가가 자동으로 들어가 예상 비용이 바로 나옵니다. 계산기에서 가격을 직접 고치면 그 값이 우선이고, ‘내 단가로 저장’을 누르면 단가표가 바뀝니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "견적서에도 들어가나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "계산기에서 ‘견적서에 담기’나 ‘자재 목록 → 견적서로 보내기’를 하면 수량과 함께 단가도 넘어가서, 견적서 금액이 바로 계산됩니다."
+      }
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
+<style>
+/* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
+:root{
+  color-scheme:light;
+  --bg:#eef0ec; --card:#ffffff; --ink:#1c2024; --muted:#5b636b; --line:#d6dad3;
+  --field:#f7f8f5; --accent:#7a5a00; --accent-soft:#fff3c4; --soft:#f2f3ef;
+  --tape:#ffc400; --tape-deep:#e0ab00; --panel:#1c2024;
+  --shadow:0 1px 0 rgba(28,32,36,.04);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums}
+/* 페이지 맨 위 줄자 띠 */
+body::before{content:"";display:block;height:14px;background-color:var(--tape);
+  background-image:
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px);
+  background-size:100% 9px,100% 4px;background-repeat:no-repeat;background-position:0 0,0 0;
+  border-bottom:1px solid var(--tape-deep)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+a{color:var(--ink);text-decoration-color:var(--tape);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+header{text-align:left;margin-bottom:8px}
+header h1{font-size:1.85rem;font-weight:700;margin:4px 0 6px;letter-spacing:-0.02em;line-height:1.3}
+header p{margin:0;color:var(--muted);font-size:1rem;max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:-0.01em}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:5px;background:var(--tape);color:var(--ink);font-size:.8rem;font-weight:700;margin-right:9px;vertical-align:1px}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--field);color:var(--ink);font-size:1rem;font-family:inherit;
+  transition:border-color .15s, box-shadow .15s, background .15s}
+input::placeholder,textarea::placeholder{color:#8f969c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--card);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.del{border:none;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer;
+  min-width:44px;min-height:44px;padding:8px 10px;line-height:1;border-radius:8px}
+.del:hover{color:var(--ink);background:var(--soft)}
+.add{margin-top:6px;border:1px dashed #b9beb6;background:transparent;color:var(--ink);
+  border-radius:10px;padding:11px 12px;cursor:pointer;font-size:.92rem;width:100%;font-family:inherit;font-weight:500}
+.add:hover{border-color:var(--ink);background:var(--accent-soft)}
+.hint{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.divider{height:1px;background:var(--line);margin:22px 0}
+/* 결과판: 흑연색 바탕에 노란 숫자. 안쪽은 색 변수를 바꿔 어두운 판에 맞춤 */
+.result{--card:#1c2024;--ink:#f2f3ef;--muted:#aeb4b9;--line:#353b41;--field:#262b30;--soft:#262b30;--accent:#ffc400;--accent-soft:rgba(255,196,0,.16);
+  background:var(--panel);color:var(--ink);border-color:var(--panel);position:relative;overflow:hidden;padding-top:30px}
+.result::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg,#1c2024 0 1px,transparent 1px 10px);background-size:100% 4px;background-repeat:no-repeat}
+.result a{color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
+.stat .k{font-size:.86rem;color:var(--muted)}
+.stat .v{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-0.02em;line-height:1.25;margin-top:2px}
+.stat .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
+.detail{margin-top:14px;font-size:.92rem;color:var(--muted);line-height:1.9}
+.detail b{color:var(--ink);font-weight:600}
+.ad-slot{margin-top:20px;min-height:0}
+article{margin-top:48px;padding:0 2px;max-width:40em}
+article h2{font-size:1.2rem;font-weight:700;margin:40px 0 10px;letter-spacing:-0.01em}
+article h3{font-size:1rem;font-weight:700;margin:24px 0 4px}
+article p,article li{color:#30363c}
+article table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;margin:12px 0;
+  background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+article th,article td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
+article tr:last-child td{border-bottom:none}
+article th{color:var(--muted);font-weight:600;background:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:left}
+@media (max-width:560px){
+  .wrap{padding-top:20px}
+  header h1{font-size:1.6rem}
+  .card{padding:20px 16px}
+  .g2,.g3{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 1fr auto}
+  .row .name{grid-column:1 / -1}
+  .big{grid-template-columns:1fr 1fr}
+  .stat{padding:13px 14px}
+  .stat .v{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.pt{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:1fr 160px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px}
+.pr b{display:block;font-size:1rem}
+.pr .u{color:var(--muted);font-size:.84rem}
+.pr a{font-size:.84rem}
+.pr input{text-align:right}
+.pr.saved{border-color:var(--tape-deep);background:var(--accent-soft)}
+.pt-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.pt-foot button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:inherit;cursor:pointer}
+.pt-foot button.arm{color:#b3261e;border-color:#b3261e}
+.pt-foot span{color:var(--muted);font-size:.86rem}
+@media (max-width:420px){.pr{grid-template-columns:1fr 130px}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffc400">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/common.css?v=caf9e277">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p style="margin-bottom:10px"><a href="/" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">집 공사 계산기 처음으로</a></p>
+    <h1>내 단가표</h1>
+    <p>자주 쓰는 자재 단가와 일당을 저장해 두면 계산기 예상 비용과 견적서에 자동으로 들어가요. 이 기기에만 저장됩니다.</p>
+  </header>
+
+  <section class="card">
+    <h2><span class="num">1</span>단가 넣기</h2>
+    <div class="pt">
+      <div class="pr" data-k="tile_box"><div><b>타일 <span class="u">박스당</span></b><a href="/tile/">타일 수량 계산기에서 쓰기</a></div><label class="sr-only" for="pr-tile_box">타일 박스당 가격(원)</label><input class="pv" id="pr-tile_box" data-key="tile_box" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="wall_roll"><div><b>벽지 <span class="u">롤당</span></b><a href="/wallpaper/">도배지 계산기에서 쓰기</a></div><label class="sr-only" for="pr-wall_roll">벽지 롤당 가격(원)</label><input class="pv" id="pr-wall_roll" data-key="wall_roll" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="wall_point"><div><b>포인트 벽지 <span class="u">롤당</span></b><a href="/wallpaper/">도배지 계산기에서 쓰기</a></div><label class="sr-only" for="pr-wall_point">포인트 벽지 롤당 가격(원)</label><input class="pv" id="pr-wall_point" data-key="wall_point" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="paint_18"><div><b>페인트 <span class="u">18L 한 통</span></b><a href="/paint/">페인트 계산기에서 쓰기</a></div><label class="sr-only" for="pr-paint_18">페인트 18L 한 통 가격(원)</label><input class="pv" id="pr-paint_18" data-key="paint_18" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="paint_4"><div><b>페인트 <span class="u">4L 한 통</span></b><a href="/paint/">페인트 계산기에서 쓰기</a></div><label class="sr-only" for="pr-paint_4">페인트 4L 한 통 가격(원)</label><input class="pv" id="pr-paint_4" data-key="paint_4" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="paint_1"><div><b>페인트 <span class="u">1L 한 통</span></b><a href="/paint/">페인트 계산기에서 쓰기</a></div><label class="sr-only" for="pr-paint_1">페인트 1L 한 통 가격(원)</label><input class="pv" id="pr-paint_1" data-key="paint_1" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="vinyl_m"><div><b>장판 <span class="u">1m당</span></b><a href="/floor/">장판·마루 계산기에서 쓰기</a></div><label class="sr-only" for="pr-vinyl_m">장판 1m당 가격(원)</label><input class="pv" id="pr-vinyl_m" data-key="vinyl_m" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="wood_box"><div><b>마루 <span class="u">박스당</span></b><a href="/floor/">장판·마루 계산기에서 쓰기</a></div><label class="sr-only" for="pr-wood_box">마루 박스당 가격(원)</label><input class="pv" id="pr-wood_box" data-key="wood_box" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="bubble_roll"><div><b>단열 뽁뽁이 <span class="u">한 롤</span></b><a href="/insulation/">창문 단열 계산기에서 쓰기</a></div><label class="sr-only" for="pr-bubble_roll">단열 뽁뽁이 한 롤 가격(원)</label><input class="pv" id="pr-bubble_roll" data-key="bubble_roll" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+      <div class="pr" data-k="wage"><div><b>기사 1인 <span class="u">일당</span></b><a href="/labor/">인건비·3.3% 계산기에서 쓰기</a></div><label class="sr-only" for="pr-wage">기사 1인 일당 가격(원)</label><input class="pv" id="pr-wage" data-key="wage" type="number" inputmode="numeric" min="0" step="10" placeholder="원" data-unit="none"></div>
+    </div>
+    <div class="pt-foot">
+      <span id="ptState">넣는 즉시 저장돼요.</span>
+      <button type="button" id="ptClear">모두 지우기</button>
+    </div>
+  </section>
+
+  <article>
+    <h2>이렇게 쓰면 편해요</h2>
+    <ol>
+      <li>자주 쓰는 자재 거래처 단가와 기사 일당을 한 번 넣어 둡니다.</li>
+      <li>현장에서 계산기를 열면 가격 칸이 미리 채워져, 수량과 함께 예상 비용이 바로 나와요.</li>
+      <li>‘견적서에 담기’를 누르면 수량과 단가가 같이 넘어가 견적서 금액이 자동으로 계산됩니다.</li>
+      <li>단가가 바뀌면 여기서 고치거나, 계산기 가격 칸 아래 ‘이 값으로 내 단가 바꾸기’를 누르세요.</li>
+    </ol>
+    <h2>자주 묻는 질문</h2>
+    <h3>내 단가표에 넣은 가격은 어디에 저장되나요?</h3>
+    <p>지금 쓰는 휴대폰이나 PC의 브라우저 안에만 저장됩니다. 운영자에게 보내지지 않아요. 다른 기기에서 쓰려면 처음 화면 아래의 ‘내 데이터 내보내기’로 백업 파일을 만들어 옮기면 됩니다.</p>
+    <h3>계산기에 어떻게 들어가나요?</h3>
+    <p>타일·도배·페인트·장판·뽁뽁이 계산기의 가격 칸이 비어 있으면 저장한 단가가 자동으로 들어가 예상 비용이 바로 나옵니다. 계산기에서 가격을 직접 고치면 그 값이 우선이고, ‘내 단가로 저장’을 누르면 단가표가 바뀝니다.</p>
+    <h3>견적서에도 들어가나요?</h3>
+    <p>계산기에서 ‘견적서에 담기’나 ‘자재 목록 → 견적서로 보내기’를 하면 수량과 함께 단가도 넘어가서, 견적서 금액이 바로 계산됩니다.</p>
+  </article>
+
+  <section class="related">
+    <h2>함께 쓰는 계산기</h2>
+    <div class="list"><a class="item" href="/estimate/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg></div><div class="txt"><b>견적서 작성기</b><span class="sub">공종별 항목 · 부가세 자동 계산 · PDF 저장</span></div><div class="go">→</div></a><a class="item" href="/tile/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg></div><div class="txt"><b>타일 수량 계산기</b><span class="sub">필요한 타일 장수 · 박스 수 · 예상 비용</span></div><div class="go">→</div></a><a class="item" href="/wallpaper/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="5.5" rx="2.75"/><path d="M6 8.5V20h8l3-3V8.5"/><path d="M14 20v-3h3"/><path d="M9.5 12v4.5"/></svg></div><div class="txt"><b>도배지 계산기</b><span class="sub">필요한 벽지 롤 수 · 실크 / 합지</span></div><div class="go">→</div></a><a class="item" href="/labor/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M3 13h18v2.5H3z"/><path d="M12 5v4"/><path d="M8 19h8"/></svg></div><div class="txt"><b>인건비 · 3.3% 계산기</b><span class="sub">일당 × 일수 · 3.3% 실수령액 · 일용직 세금</span></div><div class="go">→</div></a><a class="item all-tools" href="/#all-tools"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg></div><div class="txt"><b>전체 계산기 보기</b><span class="sub">자재 수량 · 평수 · 견적 · 이사까지 20개</span></div><div class="go">→</div></a></div>
+  </section>
+  <footer>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/embed/">계산기 퍼가기</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    저장한 단가는 이 기기에만 있어요. 브라우저의 사이트 데이터를 지우면 함께 지워집니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var KEY = 'jibcalc-prices', ls = null;
+  try { ls = window.localStorage; ls.getItem('x'); } catch (e) { ls = null; }
+  var state = document.getElementById('ptState');
+  if (!ls) { state.textContent = '이 브라우저에서는 저장할 수 없어요(사생활 보호 모드 등).'; return; }
+  function read(){ try { var o = JSON.parse(ls.getItem(KEY)); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function write(o){ try { ls.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function show(){
+    var o = read(), n = 0;
+    document.querySelectorAll('.pv').forEach(function(el){
+      var v = +o[el.dataset.key] || 0;
+      if (document.activeElement !== el) el.value = v > 0 ? v : '';
+      el.closest('.pr').classList.toggle('saved', v > 0);
+      if (v > 0) n++;
+    });
+    state.textContent = n ? '저장된 단가 ' + n + '개 · 넣는 즉시 저장돼요.' : '넣는 즉시 저장돼요.';
+  }
+  document.addEventListener('input', function(e){
+    var el = e.target.closest('.pv'); if (!el) return;
+    var o = read(), v = Math.round(parseFloat(el.value) || 0);
+    if (v > 0 && v < 1e9) o[el.dataset.key] = v; else delete o[el.dataset.key];
+    write(o);
+    el.closest('.pr').classList.toggle('saved', v > 0);
+    var n = Object.keys(o).length;
+    state.textContent = n ? '저장된 단가 ' + n + '개 · 넣는 즉시 저장돼요.' : '넣는 즉시 저장돼요.';
+  });
+  var clr = document.getElementById('ptClear'), armT;
+  clr.addEventListener('click', function(){
+    if (!clr.classList.contains('arm')) { clr.classList.add('arm'); clr.textContent = '정말 모두 지울까요? 한 번 더 누르기'; armT = setTimeout(function(){ clr.classList.remove('arm'); clr.textContent = '모두 지우기'; }, 3500); return; }
+    clearTimeout(armT); try { ls.removeItem(KEY); } catch (e) {}
+    clr.classList.remove('arm'); clr.textContent = '모두 지우기'; show();
+  });
+  window.addEventListener('storage', show);
+  show();
+})();
+</script>
+<script src="/common.js?v=8144f9b5"></script>
+</body>
+</html>

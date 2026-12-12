@@ -132,7 +132,7 @@ $('copyBtn').addEventListener('click', () => {
 });
 $('estBtn').addEventListener('click', () => {
   const list = read(); if (!list.length) return toast2('담은 자재가 없어요');
-  try { store.setItem('jibcalc-estimate-inbox', JSON.stringify(list.map(x => ({ cat: x.cat, name: x.name + (x.room ? ' (' + x.room + ')' : ''), qty: x.qty, unit: x.unit, kind: '자재비' })))); } catch (e) {}
+  try { store.setItem('jibcalc-estimate-inbox', JSON.stringify(list.map(x => ({ cat: x.cat, name: x.name + (x.room ? ' (' + x.room + ')' : ''), qty: x.qty, unit: x.unit, price: x.price, kind: '자재비' })))); } catch (e) {}
   location.href = '/estimate/';
 });
 $('printBtn').addEventListener('click', () => window.print());

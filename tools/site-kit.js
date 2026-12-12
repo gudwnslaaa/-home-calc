@@ -26,6 +26,7 @@ const ICONS = {
   estimate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h9l4 4V21.5H6z"/><path d="M15 2.5v4h4"/><path d="M9 11h7M9 14.5h7M9 18h4"/></svg>',
   labor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><path d="M3 13h18v2.5H3z"/><path d="M12 5v4"/><path d="M8 19h8"/></svg>',
   brokerage: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><circle cx="12" cy="14.5" r="3"/><path d="M12 13.2v2.6"/></svg>',
+  prices: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>',
   vat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8"/><path d="M9 16.5l6-6"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="16" r="1"/></svg>',
 };
 
@@ -49,6 +50,7 @@ const TOOLS = [
   { key: 'estimate', kw: '견적서 견적 양식 PDF 계약금 잔금', group: 'money', href: '/estimate/', name: '견적서 작성기', sub: '공종별 항목 · 부가세 자동 계산 · PDF 저장' },
   { key: 'labor', kw: '인건비 일당 3.3 원천징수 일용직 기공 조공 실수령', group: 'money', href: '/labor/', name: '인건비 · 3.3% 계산기', sub: '일당 × 일수 · 3.3% 실수령액 · 일용직 세금' },
   { key: 'brokerage', kw: '중개수수료 복비 중개보수 부동산 매매 전세 월세 요율', group: 'money', href: '/brokerage/', name: '중개수수료(복비) 계산기', sub: '매매 · 전세 · 월세 법정 상한 · 부가세' },
+  { key: 'prices', kw: '단가 단가표 자재 가격 일당 저장 견적', group: 'money', href: '/prices/', name: '내 단가표', sub: '자재 단가·일당 저장 · 계산기·견적서에 자동 반영' },
   { key: 'vat', kw: '부가세 VAT 공급가액 10%', group: 'money', href: '/vat/', name: '부가세 계산기', sub: '공급가액 ↔ 합계 · VAT 별도 / 포함' },
 ];
 
@@ -68,7 +70,7 @@ const RELATED = {
   paint: ['wallpaper', 'area', 'order', 'estimate'],
   floor: ['pyeong', 'area', 'room', 'estimate'],
   insulation: ['wallpaper', 'paint', 'order', 'moving'],
-  order: ['estimate', 'tile', 'wallpaper', 'vat'],
+  order: ['estimate', 'prices', 'tile', 'wallpaper'],
   pyeong: ['area', 'floor', 'wallpaper', 'room'],
   area: ['pyeong', 'floor', 'tile', 'paint'],
   moving: ['movein', 'waste', 'schedule', 'brokerage'],
@@ -78,7 +80,8 @@ const RELATED = {
   bedsize: ['room', 'measure', 'pyeong', 'moving'],
   measure: ['room', 'bedsize', 'estimate', 'schedule'],
   schedule: ['moving', 'estimate', 'movein', 'waste'],
-  estimate: ['vat', 'labor', 'order', 'schedule'],
+  estimate: ['prices', 'vat', 'labor', 'order'],
+  prices: ['estimate', 'tile', 'wallpaper', 'labor'],
   labor: ['vat', 'estimate', 'order', 'schedule'],
   brokerage: ['movein', 'moving', 'vat', 'pyeong'],
   vat: ['estimate', 'labor', 'brokerage', 'order'],
