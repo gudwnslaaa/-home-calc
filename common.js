@@ -164,27 +164,68 @@
     }, 300);
   }
 
-  function restore() {
-    if (!store || typeof window.addRow !== 'function') return;
-    let d;
-    try { d = JSON.parse(store.getItem(KEY)); } catch (e) { return; }
-    if (!d) return;
+  function applyState(d) {
+    if (!d || typeof d !== 'object') return false;
     containers.forEach((c) => {
-      if (!d.r || !Array.isArray(d.r[c])) return;
+      if (!d.r || !Array.isArray(d.r[c]) || typeof window.addRow !== 'function') return;
       document.getElementById(c).innerHTML = '';
-      d.r[c].forEach((vals) => window.addRow(c, ...vals.slice(0, 3).map(esc)));
+      d.r[c].slice(0, 40).forEach((vals) => window.addRow(c, ...(Array.isArray(vals) ? vals : []).slice(0, 3).map(esc)));
     });
     Object.entries(d.f || {}).forEach(([id, v]) => {
       const el = document.getElementById(id);
       if (!el) return;
-      if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+      if (el.type === 'checkbox') el.checked = !!v; else el.value = esc(v);
     });
     if (d.tab) {
       const b = document.querySelector(`.tabs button[data-mode="${esc(d.tab)}"]`);
       if (b) b.click();
     }
+    if (d.x && window.jibcalcState && typeof window.jibcalcState.set === 'function') { try { window.jibcalcState.set(d.x); } catch (e) {} }
     const any = document.querySelector('input[id], select[id]');
-    if (any) any.dispatchEvent(new Event('change'));
+    if (any) { any.dispatchEvent(new Event('input', { bubbles: true })); any.dispatchEvent(new Event('change', { bubbles: true })); }
+    return true;
+  }
+
+  function restore() {
+    if (!store) return;
+    let d;
+    try { d = JSON.parse(store.getItem(KEY)); } catch (e) { return; }
+    if (d && (!Object.keys(d.r || {}).length || typeof window.addRow === 'function')) applyState(d);
+  }
+
+  /* ---------- 2-0) 공유 링크에 입력값 담기: /tile/#s=… 로 열면 같은 값으로 계산 ----------
+     고객 이름·주소 같은 글자 칸은 담지 않는다(숫자·선택·체크만, 면 이름은 담음). 견적서·자재 목록은 제외 */
+  const NO_SHARE_STATE = /^\/(estimate|order)\//.test(location.pathname);
+  const b64e = (t) => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64d = (t) => decodeURIComponent(escape(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+  function shareState() {
+    if (NO_SHARE_STATE) return null;
+    const d = snapshot();
+    if (window.jibcalcState && typeof window.jibcalcState.get === 'function') { try { d.x = window.jibcalcState.get(); } catch (e) {} }
+    Object.keys(d.f).forEach((id) => {
+      const el = document.getElementById(id);
+      const t = el ? (el.type || '').toLowerCase() : '';
+      if (!el || el.tagName === 'TEXTAREA' || ['text', 'search', 'email', 'tel', 'url', 'password'].includes(t)) delete d.f[id];
+    });
+    return d;
+  }
+  function shareUrl() {
+    const base = location.origin + location.pathname;
+    const d = shareState();
+    if (!d) return base;
+    try { return base + '#s=' + b64e(JSON.stringify(d)); } catch (e) { return base; }
+  }
+  window.jibcalcShareUrl = shareUrl;
+  function applyHash() {
+    const m = location.hash.match(/^#s=([A-Za-z0-9_-]{4,6000})$/);
+    if (!m || NO_SHARE_STATE) return false;
+    let d;
+    try { d = JSON.parse(b64d(m[1])); } catch (e) { return false; }
+    if (!applyState(d)) return false;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    markTouched();
+    setTimeout(() => toast('공유받은 계산을 같은 값으로 열었어요'), 300);
+    return true;
   }
 
   /* ---------- 2-1) 주소값으로 방 크기 미리 채우기 (평수 계산기에서 넘어온 경우) ----------
@@ -215,7 +256,8 @@
     return true;
   }
 
-  if (!prefillFromUrl()) restore();
+  if (!applyHash() && !prefillFromUrl()) restore();
+  window.addEventListener('hashchange', applyHash); // 같은 창에서 다른 예시 링크를 눌렀을 때
   ['input', 'change'].forEach((ev) => document.addEventListener(ev, save));
   document.addEventListener('click', (e) => { if (e.target.closest('.add, .del, .tabs button')) save(); });
 
@@ -234,7 +276,9 @@
     const firstCard = document.querySelector('.wrap > section.card');
     const box = document.createElement('section');
     box.className = 'card myhome';
-    firstCard.insertAdjacentElement('beforebegin', box);
+    // 저장한 방이 있으면 입력 위에서 바로 불러오게, 없으면 첫 입력 아래에 작게(처음 온 사람이 입력부터 보도록)
+    if (readRooms().length) firstCard.insertAdjacentElement('beforebegin', box);
+    else { box.classList.add('myhome-lite'); firstCard.insertAdjacentElement('afterend', box); }
     const fire = (el) => el.dispatchEvent(new Event('input', { bubbles: true }));
     function apply(r) {
       if (isRoomPage) { $id('rw').value = Math.round(r.w * 100); $id('rd').value = Math.round(r.l * 100); fire($id('rw')); }
@@ -332,7 +376,7 @@
     if (detail && detail.innerText.trim()) lines.push(detail.innerText.trim());
     const combo = result.querySelector('.combo');
     if (combo && combo.innerText.trim()) lines.push('추천 통 조합: ' + combo.innerText.trim().replace(/\s*\n\s*/g, ' · '));
-    lines.push('', location.origin + location.pathname);
+    lines.push('', shareUrl());
     return lines.join('\n');
   }
 
@@ -421,7 +465,7 @@
       copyText(resultText()).then(() => toast('결과를 복사했어요. 카톡이나 메모에 붙여넣으세요'),
                                   () => toast('복사하지 못했어요. 화면을 길게 눌러 복사해 주세요'));
     } else if (a === 'share') {
-      const data = { title: pageName, text: resultText(), url: location.origin + location.pathname };
+      const data = { title: pageName, text: resultText().replace(/\n\n[^\n]*$/, ''), url: shareUrl() };
       if (navigator.share) { try { await navigator.share(data); } catch (err) { /* 사용자가 취소 */ } }
       else copyText(resultText()).then(() => toast('결과와 주소를 복사했어요. 카톡에 붙여넣으세요'));
     } else if (a === 'image') {
@@ -735,4 +779,27 @@
   if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
   window.addEventListener('load', send);
   send();
+})();
+
+/* ===== 결과 숫자가 칸보다 길면 글자 크기를 줄여 칸 안에 맞추기 ===== */
+(function () {
+  const res = document.querySelector('.result');
+  if (!res) return;
+  let raf = 0;
+  function fitNumbers() {
+    raf = 0;
+    res.querySelectorAll('.stat .v').forEach((v) => {
+      v.style.fontSize = '';
+      v.style.whiteSpace = 'nowrap';
+      v.querySelectorAll('small').forEach((sm) => { sm.style.display = ''; });
+      let size = parseFloat(getComputedStyle(v).fontSize) || 28;
+      let guard = 0;
+      while (v.scrollWidth > v.clientWidth + 1 && size > 12 && guard++ < 30) { size -= 1; v.style.fontSize = size + 'px'; }
+      if (v.scrollWidth > v.clientWidth + 1) v.querySelectorAll('small').forEach((sm) => { sm.style.display = 'block'; }); // 그래도 길면 단위를 다음 줄로
+    });
+  }
+  const queue = () => { if (!raf) raf = requestAnimationFrame(fitNumbers); };
+  new MutationObserver(queue).observe(res, { childList: true, characterData: true, subtree: true });
+  window.addEventListener('resize', queue);
+  queue();
 })();

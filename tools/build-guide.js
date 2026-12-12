@@ -21,6 +21,9 @@ const EXTRA_STYLE = `<style>
 .gd-zoom{display:block;position:relative;cursor:zoom-in}
 .gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
 @media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
 .gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>`;
 
@@ -34,6 +37,12 @@ function read(slug) {
 const rank = (g) => { const i = ORDER.indexOf(g.slug); return i < 0 ? 99 : i; };
 // 본문 그림은 눌러서 새 창에서 크게 볼 수 있게 링크로 감싼다
 const zoomFigures = (body) => body.replace(/(<figure>\s*)(<img src="(\/img\/guide\/[^"]+\.svg)"[^>]*>)/g, '$1<a class="gd-zoom" href="$3" target="_blank" rel="noopener" aria-label="그림 크게 보기 (새 창)">$2</a>');
+// '이 예시 그대로 계산해 보기' 버튼: <a class="try-calc" data-try="/tile/" data-state='{"f":{...},"r":{...}}'>글자</a>
+// → 계산기 주소 + #s=(입력값). 계산기가 열리면 그 값이 그대로 채워진다(common.js applyHash)
+const tryLinks = (body) => body.replace(/<a class="try-calc" data-try="(\/[a-z-]+\/)" data-state='([^']+)'>/g, (m, href, json) => {
+  JSON.parse(json); // 잘못 쓴 JSON 이면 빌드를 멈춰서 알린다
+  return `<a class="try-calc" href="${href}#s=${Buffer.from(json, 'utf8').toString('base64url')}">`;
+});
 const guides = fs.readdirSync(DIR)
   .filter((f) => f.endsWith('.html') && !f.startsWith('_'))
   .map((f) => read(f.replace(/\.html$/, '')))
@@ -61,7 +70,7 @@ for (const g of guides) {
 
   <div class="gd">
   <article>
-${zoomFigures(g.body.trim())}
+${tryLinks(zoomFigures(g.body.trim()))}
   </article>
   </div>
 

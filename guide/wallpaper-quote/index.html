@@ -44,7 +44,9 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <style>
 /* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
 :root{
@@ -147,6 +149,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 .gd-zoom{display:block;position:relative;cursor:zoom-in}
 .gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
 @media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
 .gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -154,7 +159,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffc400">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/common.css?v=5d0a4439">
+<link rel="stylesheet" href="/common.css?v=76749358">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -177,6 +182,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       <li>작은방 3.0m × 2.7m: 14폭, <b>3롤</b></li>
       <li>셋째 방 2.7m × 2.4m: 13폭, <b>3롤</b></li>
     </ul>
+    <p><a class="try-calc" href="/wallpaper/#s=eyJmIjp7InJ3IjoiMy42IiwicmwiOiIzLjMiLCJyaCI6IjIuMyIsImNlaWwiOnRydWV9fQ">안방(3.6m × 3.3m, 천장 포함) 그대로 계산해 보기</a></p>
     <p>합치면 10롤이에요. 견적서에 11~12롤이 적혀 있다면 보수용 여분을 넣은 정상 범위로 볼 수 있고, 15롤 넘게 적혀 있다면 어느 공간을 포함했는지 물어볼 만합니다. 거실과 주방, 복도까지 포함했을 수도 있으니 공간별 롤 수를 요청하면 가장 확실해요.</p>
     <p>여기서 중요한 건 <b>방마다 따로 계산해서 더해야 한다</b>는 점입니다. 세 방 면적을 다 합쳐 한 번에 나누면 롤 수가 적게 나와요. 벽지는 천장 높이만큼 잘라 폭 단위로 붙이고, 자투리를 다른 방에서 쓰기 어렵기 때문입니다.</p>
 
@@ -223,6 +229,6 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   </footer>
 </div>
 
-<script src="/common.js?v=16ee2ec0"></script>
+<script src="/common.js?v=65a2606e"></script>
 </body>
 </html>

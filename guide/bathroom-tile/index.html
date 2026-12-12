@@ -44,7 +44,9 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <style>
 /* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
 :root{
@@ -147,6 +149,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 .gd-zoom{display:block;position:relative;cursor:zoom-in}
 .gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
 @media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
 .gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -154,7 +159,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffc400">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/common.css?v=5d0a4439">
+<link rel="stylesheet" href="/common.css?v=76749358">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -187,10 +192,12 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 
     <h2>2단계: 벽 타일 계산</h2>
     <p>벽은 긴 벽 두 면(2.2m × 2.3m)과 짧은 벽 두 면(1.6m × 2.3m)이라 합치면 17.48㎡입니다. 문 1.4㎡를 빼면 <b>16.08㎡</b>예요. 벽에 300×600 타일을 일자로 붙이고 로스율 10%를 잡으면 <a href="/tile/">타일 수량 계산기</a>에서 <b>98장</b>이 나옵니다. 박스당 8장짜리 제품이면 13박스(104장)를 사서 6장이 남아요.</p>
+    <p><a class="try-calc" href="/tile/#s=eyJmIjp7InNpemUiOiIzMDB4NjAwIiwicGF0dGVybiI6IjEwIiwicGVyQm94IjoiOCJ9LCJyIjp7ImFyZWFzIjpbWyLquLQg67K9IiwyLjIsMi4zXSxbIuq4tCDrsr0iLDIuMiwyLjNdLFsi7Ken7J2AIOuyvSIsMS42LDIuM10sWyLsp6fsnYAg67K9IiwxLjYsMi4zXV0sImhvbGVzIjpbWyLrrLgiLDAuNywyLjBdXX19">이 욕실 벽 그대로 계산해 보기</a></p>
     <p>벽을 반장씩 엇갈려 붙이거나 큰 타일로 바꾸면 결과가 달라집니다. 큰 타일은 장수는 줄지만 벽 끝에서 잘려 나가는 조각이 커서, 로스율을 한 단계 높게 잡는 게 안전해요.</p>
 
     <h2>3단계: 바닥 타일은 따로</h2>
     <p>바닥은 미끄럼을 막으려고 벽과 다른 타일을 쓰는 경우가 많아서 따로 계산합니다. 바닥 2.2m × 1.6m는 <b>3.52㎡</b>예요. 300×300 타일로 계산하면서 로스율을 15%로 높여 잡았습니다. 욕실 바닥은 물이 배수구로 흐르도록 경사를 주며 타일을 잘라 맞추기 때문에 벽보다 버리는 조각이 많거든요. 결과는 <b>45장</b>, 박스당 10장짜리라면 5박스(50장)입니다.</p>
+    <p><a class="try-calc" href="/tile/#s=eyJmIjp7InNpemUiOiIzMDB4MzAwIiwicGF0dGVybiI6IjE1IiwicGVyQm94IjoiMTAifSwiciI6eyJhcmVhcyI6W1si7JqV7IukIOuwlOuLpSIsMi4yLDEuNl1dLCJob2xlcyI6W119fQ">이 욕실 바닥 그대로 계산해 보기</a></p>
     <p>박스당 장수는 제품마다 다르니 꼭 상품 정보에서 확인하세요. 같은 300×300이라도 박스 입수가 다르면 박스 수가 바로 바뀝니다.</p>
 
     <h2>4단계: 견적서와 맞춰 보기</h2>
@@ -223,6 +230,6 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   </footer>
 </div>
 
-<script src="/common.js?v=16ee2ec0"></script>
+<script src="/common.js?v=65a2606e"></script>
 </body>
 </html>

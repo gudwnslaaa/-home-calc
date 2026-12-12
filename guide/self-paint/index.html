@@ -44,7 +44,9 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <style>
 /* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
 :root{
@@ -147,6 +149,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 .gd-zoom{display:block;position:relative;cursor:zoom-in}
 .gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
 @media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
 .gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -154,7 +159,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffc400">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/common.css?v=5d0a4439">
+<link rel="stylesheet" href="/common.css?v=76749358">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -172,6 +177,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 
     <h2>얼마나 사야 할까: 방 하나 계산해 보기</h2>
     <p>가로 3.0m, 세로 2.7m, 높이 2.3m인 방의 벽 네 면을 칠한다고 해 봅니다. 문(0.9m × 2.1m)과 창문(1.5m × 1.2m)을 빼면 칠할 면은 22.5㎡예요. 1L로 10㎡를 칠하는 페인트를 2회 바르면 <a href="/paint/">페인트 계산기</a>에서 여유분 포함 <b>5.0L</b>, 통으로는 4L 1통과 1L 1통이 나옵니다. 젯소를 1회 먼저 바른다면 <b>2.5L</b>가 따로 필요해요.</p>
+    <p><a class="try-calc" href="/paint/#s=eyJmIjp7InJ3IjoiMy4wIiwicmwiOiIyLjciLCJyaCI6IjIuMyIsImNvYXRzIjoiMiIsInByaW1lciI6dHJ1ZX19">이 방 그대로 계산해 보기</a></p>
     <p>통에 적힌 도포 면적은 대부분 1회 칠 기준이니, 2회를 칠하면 두 배로 잡아야 합니다. 같은 색을 나중에 다시 맞추기는 어려우니 처음에 넉넉하게 한 번에 사는 게 좋아요.</p>
 
     <h2>준비물</h2>
@@ -222,6 +228,6 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   </footer>
 </div>
 
-<script src="/common.js?v=16ee2ec0"></script>
+<script src="/common.js?v=65a2606e"></script>
 </body>
 </html>

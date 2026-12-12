@@ -44,7 +44,9 @@
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <style>
 /* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
 :root{
@@ -147,6 +149,9 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 .gd-zoom{display:block;position:relative;cursor:zoom-in}
 .gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
 @media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
 .gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -154,7 +159,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffc400">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/common.css?v=5d0a4439">
+<link rel="stylesheet" href="/common.css?v=76749358">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -192,6 +197,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       <li><b>폭 1.83m 장판:</b> 두 장으로는 3.66m라 3.8m를 덮지 못합니다. 그래서 4.5m 쪽을 3장으로 덮고, 한 장 길이는 3.8m에 여유 10cm를 더한 3.9m라 <b>11.7m</b>가 들어요. 긴 변 방향으로 깔면 13.8m로 더 늘어납니다.</li>
       <li><b>폭 2.0m 장판:</b> 두 장이면 4.0m라 3.8m를 덮을 수 있어서, 4.6m짜리 2장으로 <b>9.2m</b>면 됩니다.</li>
     </ul>
+    <p><a class="try-calc" href="/floor/#s=eyJmIjp7InZ3IjoiMi4wIn0sInIiOnsicm9vbXMiOltbIuqxsOyLpCIsNC41LDMuOF1dfX0">이 거실 그대로 계산해 보기</a></p>
     <p>폭 하나 차이로 2.5m가 줄고, 이음매도 두 줄에서 한 줄로 줄어요. 방의 짧은 변이 장판 폭의 두 배에 가까울 때는 넓은 폭을 고르는 쪽이 대개 유리합니다. <a href="/floor/">장판·마루 계산기</a>에 폭을 바꿔 넣으면 바로 비교할 수 있어요.</p>
 
     <h2>마루 수량: 박스와 로스율</h2>
@@ -218,6 +224,6 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   </footer>
 </div>
 
-<script src="/common.js?v=16ee2ec0"></script>
+<script src="/common.js?v=65a2606e"></script>
 </body>
 </html>

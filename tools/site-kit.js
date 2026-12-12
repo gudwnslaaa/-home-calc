@@ -61,7 +61,35 @@ const GROUPS = [
 ];
 
 const itemHtml = (t) => `<a class="item" href="${t.href}"><div class="ico">${ICONS[t.key]}</div><div class="txt"><b>${t.name}</b><span class="sub">${t.sub}</span></div><div class="go">→</div></a>`;
-const related = (exclude) => `<div class="list">${TOOLS.filter((t) => t.key !== exclude).map(itemHtml).join('')}</div>`;
+// 페이지마다 이어서 쓰기 좋은 계산기 4개만 보여 주고, 나머지는 '전체 계산기 보기'로 보낸다
+const RELATED = {
+  tile: ['order', 'estimate', 'area', 'wallpaper'],
+  wallpaper: ['paint', 'pyeong', 'order', 'estimate'],
+  paint: ['wallpaper', 'area', 'order', 'estimate'],
+  floor: ['pyeong', 'area', 'room', 'estimate'],
+  insulation: ['wallpaper', 'paint', 'order', 'moving'],
+  order: ['estimate', 'tile', 'wallpaper', 'vat'],
+  pyeong: ['area', 'floor', 'wallpaper', 'room'],
+  area: ['pyeong', 'floor', 'tile', 'paint'],
+  moving: ['movein', 'waste', 'schedule', 'brokerage'],
+  movein: ['moving', 'brokerage', 'schedule', 'waste'],
+  waste: ['moving', 'schedule', 'order', 'movein'],
+  room: ['bedsize', 'measure', 'pyeong', 'floor'],
+  bedsize: ['room', 'measure', 'pyeong', 'moving'],
+  measure: ['room', 'bedsize', 'estimate', 'schedule'],
+  schedule: ['moving', 'estimate', 'movein', 'waste'],
+  estimate: ['vat', 'labor', 'order', 'schedule'],
+  labor: ['vat', 'estimate', 'order', 'schedule'],
+  brokerage: ['movein', 'moving', 'vat', 'pyeong'],
+  vat: ['estimate', 'labor', 'brokerage', 'order'],
+  '': ['pyeong', 'vat', 'brokerage', 'bedsize', 'insulation', 'tile'],
+};
+const ALL_LINK = `<a class="item all-tools" href="/#all-tools"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg></div><div class="txt"><b>전체 계산기 보기</b><span class="sub">자재 수량 · 평수 · 견적 · 이사까지 ${TOOLS.length}개</span></div><div class="go">→</div></a>`;
+const related = (exclude) => {
+  const keys = RELATED[exclude] || RELATED[''];
+  const items = keys.map((k) => TOOLS.find((t) => t.key === k)).filter((t) => t && t.key !== exclude);
+  return `<div class="list">${items.map(itemHtml).join('')}${ALL_LINK}</div>`;
+};
 
 // 페이지마다 링크 미리보기 그림 (img/og/<첫 경로>.jpg 가 있으면 그것, 없으면 기본 그림)
 function ogFor(url) {

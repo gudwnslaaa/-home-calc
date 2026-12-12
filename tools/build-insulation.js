@@ -204,6 +204,11 @@ function load(){
   Object.entries(d.f || {}).forEach(([id, v]) => { const el = $(id); if (!el) return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; });
   return true;
 }
+// 공유 링크(#s=)에 유리 목록 담기 — common.js 가 읽고 씀
+window.jibcalcState = {
+  get: () => ({ panes: [...document.querySelectorAll('.pn')].map(el => ({ name: el.querySelector('.name').value.slice(0, 20), w: el.querySelector('.w').value, h: el.querySelector('.h').value, c: el.querySelector('.c').value })) }),
+  set: (x) => { if (!x || !Array.isArray(x.panes) || !x.panes.length) return; document.querySelectorAll('.pn').forEach(el => el.remove()); x.panes.slice(0, 30).forEach(v => addPane({ name: String(v.name || '').replace(/[<>"']/g, ''), w: v.w, h: v.h, c: v.c })); calc(); },
+};
 $('addPane').addEventListener('click', () => { addPane(); calc(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-a="reset"]') && store) { try { store.removeItem(KEY); } catch (err) {} } }, true);
 document.addEventListener('input', calc);

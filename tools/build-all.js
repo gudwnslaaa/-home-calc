@@ -11,4 +11,5 @@ run('build-guide.js');
 run('inject-notes.js');
 run('sync-lists.js');
 run('build-embed.js');
+run('fix-fonts.js');
 process.stdout.write(run('stamp-assets.js'));

@@ -21,7 +21,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
 <style>
 /* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
 :root{
@@ -117,7 +119,7 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#ffc400">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/common.css?v=5d0a4439">
+<link rel="stylesheet" href="/common.css?v=76749358">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
 <script type="application/ld+json">
 {
@@ -175,9 +177,20 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
       </div>
     </div>
   </header>
+  <!-- popular:start -->
+  <section class="home-pop" aria-labelledby="popTitle">
+    <h2 class="grp-title" id="popTitle">많이 찾는 계산기</h2>
+    <div class="pop-chips"><a class="pop-chip" href="/pyeong/">평수</a><a class="pop-chip" href="/vat/">부가세</a><a class="pop-chip" href="/bed-size/">침대 사이즈</a><a class="pop-chip" href="/brokerage/">중개수수료</a><a class="pop-chip" href="/labor/">3.3% 인건비</a><a class="pop-chip" href="/insulation/">뽁뽁이</a></div>
+    <p class="season" id="season" hidden></p>
+  </section>
+  <script>
+  (function(){var S={"1":["/insulation/","창문 단열·뽁뽁이 계산기","/guide/water-pipe-freeze/","수도 동파 예방과 대처"],"2":["/move-in/","전입신고·확정일자 계산기","/guide/new-home-measure/","이사 전 새 집 실측 체크리스트"],"3":["/brokerage/","중개수수료(복비) 계산기","/guide/new-home-measure/","이사 전 새 집 실측 체크리스트"],"4":["/paint/","페인트 계산기","/guide/self-paint/","셀프 페인트칠 순서"],"5":["/paint/","페인트 계산기","/guide/self-paint/","셀프 페인트칠 순서"],"6":["/wallpaper/","도배지 계산기","/guide/mold-wall-repair/","곰팡이 핀 벽 보수"],"7":["/wallpaper/","도배지 계산기","/guide/mold-wall-repair/","곰팡이 핀 벽 보수"],"8":["/moving/","이사 체크리스트","/guide/renovation-order/","이사 전 인테리어 공사 순서"],"9":["/brokerage/","중개수수료(복비) 계산기","/guide/renovation-order/","이사 전 인테리어 공사 순서"],"10":["/insulation/","창문 단열·뽁뽁이 계산기","/guide/winter-window/","겨울 창문 단열, 무엇부터"],"11":["/insulation/","창문 단열·뽁뽁이 계산기","/guide/winter-window/","겨울 창문 단열, 무엇부터"],"12":["/insulation/","창문 단열·뽁뽁이 계산기","/guide/water-pipe-freeze/","수도 동파 예방과 대처"]};var m=new Date().getMonth()+1,s=S[m],el=document.getElementById('season');if(!s||!el)return;
+  el.innerHTML='<b>'+m+'월에 많이 찾아요</b> <a href="'+s[0]+'">'+s[1]+'</a> · <a href="'+s[2]+'">'+s[3]+'</a>';el.hidden=false;})();
+  </script>
+  <!-- popular:end -->
   <section id="recent" hidden style="margin:0 0 22px"><h2 class="grp-title">최근 쓴 계산기</h2><div class="list"></div></section>
   <!-- tools:start -->
-  <div class="groups">
+  <div class="groups" id="all-tools">
     <section><h2 class="grp-title">자재 수량</h2>
     <div class="list">
       <a class="item" href="/tile/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6" fill="currentColor"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6" fill="currentColor"/></svg></div><div class="txt"><b>타일 수량 계산기</b><span class="sub">필요한 타일 장수 · 박스 수 · 예상 비용</span></div><div class="go">→</div></a>
@@ -250,6 +263,6 @@ footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-si
   upd();
 })();
 </script>
-<script src="/common.js?v=16ee2ec0"></script>
+<script src="/common.js?v=65a2606e"></script>
 </body>
 </html>
