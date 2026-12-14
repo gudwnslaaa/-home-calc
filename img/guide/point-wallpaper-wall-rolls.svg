@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">포인트 벽 한 면에 필요한 벽지 폭과 롤</title>
+  <desc id="d">폭 3.6m, 높이 2.3m인 침대 헤드 벽에 폭 106cm 광폭 실크를 세로로 붙이면 4폭이 필요하다. 15.6m 롤 하나를 2.4m씩 자르면 6폭과 끝 1.2m가 나오므로 4폭을 붙이고 2폭이 남는다.</desc>
+  <rect width="600" height="600" fill="#f6f7f4"/>
+  <text x="24" y="36" font-size="17" font-weight="700" fill="#1c2024">① 침대 헤드 벽 한 면 (광폭 실크 106cm)</text>
+  <rect x="400" y="70" width="64" height="230" fill="#e9eae6" stroke="#5b6168" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="40" y="70" width="360" height="230" fill="#fff" stroke="#1c2024" stroke-width="3"/>
+  <rect x="40" y="70" width="360" height="230" fill="#ffc400" fill-opacity="0.35"/>
+  <path d="M146 70v230M252 70v230M358 70v230" stroke="#1c2024" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <g font-size="18" font-weight="700" text-anchor="middle" fill="#1c2024">
+    <text x="93" y="192">1</text><text x="199" y="192">2</text><text x="305" y="192">3</text><text x="379" y="192">4</text>
+  </g>
+  <text x="432" y="160" font-size="13" text-anchor="middle" fill="#5b6168">잘라</text>
+  <text x="432" y="178" font-size="13" text-anchor="middle" fill="#5b6168">버림</text>
+  <path d="M40 322h360M40 316v12M400 316v12" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="220" y="346" font-size="15" text-anchor="middle" fill="#1c2024">벽 너비 3.6m</text>
+  <path d="M520 70v230M514 70h12M514 300h12" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="532" y="190" font-size="15" fill="#1c2024">2.3m</text>
+  <text x="300" y="380" font-size="15" text-anchor="middle" fill="#1c2024">3.6 ÷ 1.06 = 3.4 → <tspan font-weight="700">4폭</tspan>, 한 폭 길이 2.3 + 0.1 = 2.4m</text>
+  <text x="24" y="420" font-size="17" font-weight="700" fill="#1c2024">② 롤 하나(15.6m)를 2.4m씩 자르면 6폭</text>
+  <g stroke="#1c2024" stroke-width="1.5">
+    <rect x="30" y="436" width="83" height="34" fill="#ffc400"/>
+    <rect x="113" y="436" width="83" height="34" fill="#ffc400"/>
+    <rect x="196" y="436" width="83" height="34" fill="#ffc400"/>
+    <rect x="279" y="436" width="83" height="34" fill="#ffc400"/>
+    <rect x="362" y="436" width="83" height="34" fill="#fff"/>
+    <rect x="445" y="436" width="83" height="34" fill="#fff"/>
+    <rect x="528" y="436" width="42" height="34" fill="#e9eae6"/>
+  </g>
+  <text x="196" y="500" font-size="15" text-anchor="middle" fill="#1c2024">붙일 4폭</text>
+  <text x="445" y="500" font-size="15" text-anchor="middle" fill="#1c2024">보수용 2폭</text>
+  <text x="300" y="526" font-size="13" text-anchor="middle" fill="#5b6168">→ 포인트 벽지 1롤이면 충분</text>
+</svg>
