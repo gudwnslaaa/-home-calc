@@ -6,7 +6,14 @@
 <description>공사 순서, 자재 수량 잡는 법, 견적서 읽는 법처럼 집 공사 전에 알아 두면 좋은 내용을 계산 예시와 함께 정리합니다.</description>
 <language>ko</language>
 <atom:link href="https://jibcalc.com/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>방문교체 전 치수 재기, 문틀 교체까지 해야 할까</title>
+<link>https://jibcalc.com/guide/door-replace-size/</link>
+<guid isPermaLink="true">https://jibcalc.com/guide/door-replace-size/</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+<description>방문교체 전에는 문틀 안쪽 폭·높이를 세 곳씩 재고, 그 차이로 문짝만 바꿀지 문틀까지 바꿀지 가늠합니다. 차이 2mm인 안방 문과 폭 11mm·높이 13mm 차이가 난 작은방 문, 바닥재를 새로 깔 때 줄어드는 높이까지 계산했습니다.</description>
+</item>
 <item>
 <title>포인트벽지 한 면만 바꾸기, 벽 고르는 법과 롤 수</title>
 <link>https://jibcalc.com/guide/point-wallpaper/</link>

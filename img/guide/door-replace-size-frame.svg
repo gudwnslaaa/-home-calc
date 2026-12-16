@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">틀어진 문틀에 새 문짝을 넣으면 남는 틈</title>
+  <desc id="d">작은방 문틀 안쪽 폭 위 768, 가운데 771, 아래 779mm, 높이 왼쪽 2032, 가운데 2028, 오른쪽 2019mm. 기준 치수 폭 768, 높이 2019. 새 문짝을 넣으면 아래쪽 폭에서 11mm, 왼쪽 높이에서 13mm 더 남는다.</desc>
+  <rect width="600" height="600" fill="#f6f7f4"/>
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#1c2024">작은방 문틀, 세 곳씩 잰 값 (mm)</text>
+  <text x="20" y="58" font-size="14" fill="#5b6168">차이를 알아보기 쉽게 기울기를 과장해서 그렸습니다</text>
+
+  <!-- 틀어진 문틀 안쪽 (마름모꼴) -->
+  <path d="M150 110 L410 128 L424 450 L136 450 Z" fill="#fff" stroke="#1c2024" stroke-width="10" stroke-linejoin="round"/>
+  <!-- 새 문짝 (기준 치수) -->
+  <rect x="160" y="140" width="232" height="310" fill="#ffc400" fill-opacity="0.35" stroke="#1c2024" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="276" y="290" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">새 문짝</text>
+  <text x="276" y="312" font-size="15" fill="#1c2024" text-anchor="middle">768 × 2,019</text>
+
+  <!-- 폭 값 -->
+  <g font-size="15" fill="#1c2024">
+    <text x="440" y="150">① 위 768</text>
+    <text x="440" y="295">② 가운데 771</text>
+    <text x="440" y="440">③ 아래 779</text>
+  </g>
+  <!-- 높이 값 -->
+  <g font-size="15" fill="#1c2024" text-anchor="middle">
+    <text x="170" y="478">④ 2,032</text>
+    <text x="280" y="478">⑤ 2,028</text>
+    <text x="392" y="478">⑥ 2,019</text>
+  </g>
+  <text x="280" y="498" font-size="13" fill="#5b6168" text-anchor="middle">높이: 왼쪽 · 가운데 · 오른쪽</text>
+  <!-- 틈 표시 -->
+  <path d="M160 128 L160 140" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="40" y="120" font-size="14" fill="#1c2024">왼쪽 위 틈</text>
+  <text x="40" y="138" font-size="14" font-weight="700" fill="#1c2024">13mm</text>
+  <text x="40" y="420" font-size="14" fill="#1c2024">아래 옆 틈</text>
+  <text x="40" y="438" font-size="14" font-weight="700" fill="#1c2024">11mm</text>
+
+  <!-- 결과 -->
+  <rect x="20" y="518" width="560" height="68" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="36" y="546" font-size="16" font-weight="700" fill="#1c2024">기준 768 × 2,019 · 위치별 차이 폭 11, 높이 13</text>
+  <text x="36" y="572" font-size="15" fill="#5b6168">문짝만 바꾸면 넓은 쪽에 차이만큼 틈이 남습니다</text>
+</svg>

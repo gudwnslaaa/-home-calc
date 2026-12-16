@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">바닥재를 새로 깔면 줄어드는 문 높이</title>
+  <desc id="d">작은방 문틀 오른쪽 높이는 지금 바닥에서 2019mm. 새 바닥재로 바닥이 12mm 높아지면 문 높이는 2007mm가 된다.</desc>
+  <rect width="600" height="420" fill="#f6f7f4"/>
+  <text x="20" y="34" font-size="18" font-weight="700" fill="#1c2024">바닥이 올라가면 문 높이가 줄어듭니다</text>
+
+  <!-- 지금 -->
+  <text x="150" y="70" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">지금</text>
+  <rect x="90" y="84" width="120" height="14" fill="#1c2024"/>
+  <rect x="96" y="98" width="108" height="222" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+  <line x1="40" y1="320" x2="260" y2="320" stroke="#1c2024" stroke-width="3"/>
+  <rect x="40" y="320" width="220" height="24" fill="#d9dcd6"/>
+  <path d="M230 98 V320 M224 98 h12 M224 320 h12" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="150" y="215" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">2,019</text>
+  <text x="150" y="366" font-size="14" fill="#5b6168" text-anchor="middle">지금 바닥 마감면</text>
+
+  <!-- 바닥 공사 후 -->
+  <text x="450" y="70" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">새 바닥재 뒤</text>
+  <rect x="390" y="84" width="120" height="14" fill="#1c2024"/>
+  <rect x="396" y="98" width="108" height="208" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+  <rect x="340" y="306" width="220" height="14" fill="#ffc400"/>
+  <line x1="340" y1="320" x2="560" y2="320" stroke="#1c2024" stroke-width="3"/>
+  <rect x="340" y="320" width="220" height="24" fill="#d9dcd6"/>
+  <path d="M530 98 V306 M524 98 h12 M524 306 h12" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="450" y="210" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">2,007</text>
+  <text x="450" y="366" font-size="14" fill="#1c2024" text-anchor="middle">바닥 +12mm (노란 부분)</text>
+
+  <text x="300" y="402" font-size="15" fill="#1c2024" text-anchor="middle">2,019 − 12 = <tspan font-weight="700">2,007mm</tspan>로 주문</text>
+</svg>
