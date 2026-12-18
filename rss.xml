@@ -6,7 +6,14 @@
 <description>공사 순서, 자재 수량 잡는 법, 견적서 읽는 법처럼 집 공사 전에 알아 두면 좋은 내용을 계산 예시와 함께 정리합니다.</description>
 <language>ko</language>
 <atom:link href="https://jibcalc.com/rss.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+<title>걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까</title>
+<link>https://jibcalc.com/guide/baseboard-molding-length/</link>
+<guid isPermaLink="true">https://jibcalc.com/guide/baseboard-molding-length/</guid>
+<pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+<description>걸레받이 교체 길이는 방 둘레에서 문 폭과 붙박이장 앞을 뺀 값이고, 개수는 방마다 따로 나눠 올림해야 모자라지 않습니다. 방 3개 집을 예로 걸레받이 15개, 거실·안방 천장 몰딩 13개를 계산했습니다.</description>
+</item>
 <item>
 <title>방문교체 전 치수 재기, 문틀 교체까지 해야 할까</title>
 <link>https://jibcalc.com/guide/door-replace-size/</link>

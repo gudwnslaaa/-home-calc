@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">안방 걸레받이를 붙이는 구간</title>
+  <desc id="d">안방 3.6m × 3.3m. 방문 0.9m와 붙박이장 2.4m 앞을 빼면 걸레받이를 붙이는 구간은 3.6m, 3.3m, 1.2m, 1.8m, 장 옆면 0.6m로 합계 10.5m.</desc>
+  <rect width="600" height="520" fill="#f6f7f4"/>
+  <text x="20" y="32" font-size="18" font-weight="700" fill="#1c2024">안방 3.6m × 3.3m, 걸레받이 붙이는 곳</text>
+
+  <!-- 방 바닥 -->
+  <rect x="120" y="80" width="360" height="330" fill="#fff"/>
+  <!-- 벽 -->
+  <path d="M120 170 V410 H480 V80 H120" fill="none" stroke="#1c2024" stroke-width="4"/>
+  <!-- 붙박이장 -->
+  <rect x="120" y="350" width="240" height="60" fill="#d9dcd6" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="240" y="386" font-size="15" fill="#1c2024" text-anchor="middle">붙박이장 2.4m</text>
+  <!-- 방문 -->
+  <path d="M120 170 L200 125" stroke="#1c2024" stroke-width="2"/>
+  <path d="M120 80 A90 90 0 0 1 208 158" fill="none" stroke="#5b6168" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- 걸레받이(노란 선) -->
+  <g stroke="#ffc400" stroke-width="9" stroke-linecap="butt">
+    <line x1="126" y1="86" x2="474" y2="86"/>
+    <line x1="474" y1="86" x2="474" y2="404"/>
+    <line x1="360" y1="404" x2="474" y2="404"/>
+    <line x1="126" y1="170" x2="126" y2="345"/>
+    <line x1="365" y1="350" x2="365" y2="404"/>
+  </g>
+
+  <!-- 치수 글자 -->
+  <text x="300" y="66" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">긴 벽 3.6m</text>
+  <text x="492" y="240" font-size="16" font-weight="700" fill="#1c2024">짧은 벽</text>
+  <text x="492" y="262" font-size="16" font-weight="700" fill="#1c2024">3.3m</text>
+  <text x="420" y="436" font-size="16" font-weight="700" fill="#1c2024" text-anchor="middle">1.2m</text>
+  <text x="240" y="338" font-size="15" fill="#5b6168" text-anchor="middle">장 앞면은 빼기</text>
+  <text x="108" y="120" font-size="15" fill="#5b6168" text-anchor="end">방문</text>
+  <text x="108" y="140" font-size="15" fill="#5b6168" text-anchor="end">0.9m</text>
+  <text x="108" y="266" font-size="16" font-weight="700" fill="#1c2024" text-anchor="end">1.8m</text>
+  <text x="372" y="338" font-size="15" font-weight="700" fill="#1c2024">옆면 0.6m</text>
+
+  <rect x="20" y="460" width="560" height="44" rx="8" fill="#fff" stroke="#1c2024" stroke-width="1"/>
+  <text x="300" y="488" font-size="16" fill="#1c2024" text-anchor="middle">3.6 + 3.3 + 1.2 + 1.8 + 0.6 = <tspan font-weight="700">10.5m</tspan> (노란 선)</text>
+</svg>

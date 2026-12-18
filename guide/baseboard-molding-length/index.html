@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까 – 집 공사 가이드</title>
+<meta name="description" content="걸레받이 교체 길이는 방 둘레에서 문 폭과 붙박이장 앞을 뺀 값이고, 개수는 방마다 따로 나눠 올림해야 모자라지 않습니다. 방 3개 집을 예로 걸레받이 15개, 거실·안방 천장 몰딩 13개를 계산했습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집 공사 계산기">
+<meta property="og:title" content="걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까 – 집 공사 가이드">
+<meta property="og:description" content="걸레받이 교체 길이는 방 둘레에서 문 폭과 붙박이장 앞을 뺀 값이고, 개수는 방마다 따로 나눠 올림해야 모자라지 않습니다. 방 3개 집을 예로 걸레받이 15개, 거실·안방 천장 몰딩 13개를 계산했습니다.">
+<meta property="og:url" content="https://jibcalc.com/guide/baseboard-molding-length/">
+<meta property="og:image" content="https://jibcalc.com/img/og/guide-baseboard-molding-length.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jibcalc.com/guide/baseboard-molding-length/">
+<link rel="alternate" type="application/rss+xml" title="집 공사 가이드" href="https://jibcalc.com/rss.xml">
+<script type="application/ld+json" id="crumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"집 공사 계산기","item":"https://jibcalc.com/"},{"@type":"ListItem","position":2,"name":"걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까","item":"https://jibcalc.com/guide/baseboard-molding-length/"}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까",
+  "description": "걸레받이 교체 길이는 방 둘레에서 문 폭과 붙박이장 앞을 뺀 값이고, 개수는 방마다 따로 나눠 올림해야 모자라지 않습니다. 방 3개 집을 예로 걸레받이 15개, 거실·안방 천장 몰딩 13개를 계산했습니다.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "inLanguage": "ko",
+  "mainEntityOfPage": "https://jibcalc.com/guide/baseboard-molding-length/",
+  "author": {
+    "@type": "Organization",
+    "name": "집 공사 계산기",
+    "url": "https://jibcalc.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "집 공사 계산기",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://jibcalc.com/img/logo-512.png"
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
+<style>
+/* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
+:root{
+  color-scheme:light;
+  --bg:#eef0ec; --card:#ffffff; --ink:#1c2024; --muted:#5b636b; --line:#d6dad3;
+  --field:#f7f8f5; --accent:#7a5a00; --accent-soft:#fff3c4; --soft:#f2f3ef;
+  --tape:#ffc400; --tape-deep:#e0ab00; --panel:#1c2024;
+  --shadow:0 1px 0 rgba(28,32,36,.04);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums}
+/* 페이지 맨 위 줄자 띠 */
+body::before{content:"";display:block;height:14px;background-color:var(--tape);
+  background-image:
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px);
+  background-size:100% 9px,100% 4px;background-repeat:no-repeat;background-position:0 0,0 0;
+  border-bottom:1px solid var(--tape-deep)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+a{color:var(--ink);text-decoration-color:var(--tape);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+header{text-align:left;margin-bottom:8px}
+header h1{font-size:1.85rem;font-weight:700;margin:4px 0 6px;letter-spacing:-0.02em;line-height:1.3}
+header p{margin:0;color:var(--muted);font-size:1rem;max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:-0.01em}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:5px;background:var(--tape);color:var(--ink);font-size:.8rem;font-weight:700;margin-right:9px;vertical-align:1px}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--field);color:var(--ink);font-size:1rem;font-family:inherit;
+  transition:border-color .15s, box-shadow .15s, background .15s}
+input::placeholder,textarea::placeholder{color:#8f969c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--card);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.del{border:none;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer;
+  min-width:44px;min-height:44px;padding:8px 10px;line-height:1;border-radius:8px}
+.del:hover{color:var(--ink);background:var(--soft)}
+.add{margin-top:6px;border:1px dashed #b9beb6;background:transparent;color:var(--ink);
+  border-radius:10px;padding:11px 12px;cursor:pointer;font-size:.92rem;width:100%;font-family:inherit;font-weight:500}
+.add:hover{border-color:var(--ink);background:var(--accent-soft)}
+.hint{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.divider{height:1px;background:var(--line);margin:22px 0}
+/* 결과판: 흑연색 바탕에 노란 숫자. 안쪽은 색 변수를 바꿔 어두운 판에 맞춤 */
+.result{--card:#1c2024;--ink:#f2f3ef;--muted:#aeb4b9;--line:#353b41;--field:#262b30;--soft:#262b30;--accent:#ffc400;--accent-soft:rgba(255,196,0,.16);
+  background:var(--panel);color:var(--ink);border-color:var(--panel);position:relative;overflow:hidden;padding-top:30px}
+.result::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg,#1c2024 0 1px,transparent 1px 10px);background-size:100% 4px;background-repeat:no-repeat}
+.result a{color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
+.stat .k{font-size:.86rem;color:var(--muted)}
+.stat .v{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-0.02em;line-height:1.25;margin-top:2px}
+.stat .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
+.detail{margin-top:14px;font-size:.92rem;color:var(--muted);line-height:1.9}
+.detail b{color:var(--ink);font-weight:600}
+.ad-slot{margin-top:20px;min-height:0}
+article{margin-top:48px;padding:0 2px;max-width:40em}
+article h2{font-size:1.2rem;font-weight:700;margin:40px 0 10px;letter-spacing:-0.01em}
+article h3{font-size:1rem;font-weight:700;margin:24px 0 4px}
+article p,article li{color:#30363c}
+article table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;margin:12px 0;
+  background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+article th,article td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
+article tr:last-child td{border-bottom:none}
+article th{color:var(--muted);font-weight:600;background:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:left}
+@media (max-width:560px){
+  .wrap{padding-top:20px}
+  header h1{font-size:1.6rem}
+  .card{padding:20px 16px}
+  .g2,.g3{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 1fr auto}
+  .row .name{grid-column:1 / -1}
+  .big{grid-template-columns:1fr 1fr}
+  .stat{padding:13px 14px}
+  .stat .v{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.gd-meta{font-size:.82rem;color:var(--muted);margin-top:6px}
+.gd article h2{margin-top:26px}
+.gd article h2:first-child{margin-top:0}
+.gd article li{margin-bottom:6px}
+.gd-tools{margin-top:18px}
+.gd-list .item .sub{white-space:normal}
+.gd figure{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.gd figure svg,.gd figure img{display:block;width:100%;height:auto;max-height:420px}
+.gd-zoom{display:block;position:relative;cursor:zoom-in}
+.gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
+@media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
+.gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffc400">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/common.css?v=caf9e277">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p style="margin-bottom:10px"><a href="/guide/" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">공사 가이드 목록</a></p>
+    <h1>걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까</h1>
+    <p>방 3개 집을 예로 걸레받이와 천장 몰딩 길이를 재고, 벽마다 어떻게 잘라 써야 개수가 모자라지 않는지 따라가 봅니다.</p>
+    <p class="gd-meta">집 공사 계산기 · 2026년 12월 18일 작성</p>
+  </header>
+
+  <div class="gd">
+  <article>
+<p>걸레받이 교체를 앞두고 자재를 주문하려면 "몇 m, 몇 개"부터 정해야 합니다. 결론부터 말하면 <b>걸레받이 길이는 방 둘레에서 문 폭과 붙박이장 앞처럼 붙이지 않는 곳을 뺀 값이고, 개수는 집 전체를 한 번에 나누지 말고 방마다 나눠 올림한 뒤 더해야 모자라지 않습니다.</b> 천장 몰딩은 문 위로도 지나가니 문 폭을 빼지 않는 대신, 천장까지 닿는 붙박이장 위만 뺍니다.</p>
+    <p>이 글은 거실과 방 두 개가 있는 오래된 아파트 한 집을 예로 끝까지 계산합니다. 숫자는 모두 <a href="/floor/">장판·마루 계산기</a>의 '걸레받이 길이' 칸에 넣어 나온 값이고, 손으로도 한 번씩 검산했습니다.</p>
+
+    <h2>1단계: 방마다 가로·세로와 '빼는 곳'을 적는다</h2>
+    <p>줄자로 방의 가로와 세로를 벽 밑동에서 잽니다. 걸레받이는 바닥과 벽이 만나는 선을 따라 붙으니, 허리 높이보다 바닥 쪽에서 재는 편이 실제 길이에 가깝습니다. 그다음 벽을 한 바퀴 돌면서 걸레받이가 붙지 않는 자리를 적어요.</p>
+    <ul>
+      <li><b>문:</b> 문틀 바깥쪽 끝에서 끝까지 잰 폭입니다. 걸레받이는 문틀 옆에서 멈추기 때문입니다.</li>
+      <li><b>붙박이장 앞:</b> 장이 바닥까지 내려와 있으면 그 앞에는 걸레받이를 붙이지 않습니다.</li>
+      <li><b>트인 통로와 베란다 문:</b> 거실처럼 벽 없이 트인 곳, 바닥까지 내려오는 창이나 문 앞도 뺍니다.</li>
+    </ul>
+    <p>예시 집은 이렇게 적었습니다. 안방 3.6m × 3.3m에 방문 0.9m와 붙박이장 2.4m, 작은방 3.0m × 2.7m에 방문 0.8m, 거실 5.4m × 3.9m에 베란다 문 2.6m, 현관·주방 쪽 트인 곳 1.8m, 방문 세 개 2.7m가 있습니다. 거실 쪽에서도 방문 자리는 걸레받이가 끊기니, 방 안에서 한 번, 거실에서 한 번 빼는 게 맞아요. 문틀 폭을 정확히 재는 법은 <a href="/guide/door-replace-size/">방문교체 전 치수 재기</a>에 정리해 두었고, 잰 값을 남겨 두려면 <a href="/measure/">교체 전 치수 기록</a>을 쓰면 됩니다.</p>
+
+    <h2>2단계: 방 둘레에서 빼는 곳을 뺀다</h2>
+    <p>장판·마루 계산기에 방 크기를 넣고 '걸레받이 길이'를 켠 뒤, 문 폭 합계 칸에 그 방에서 빼는 길이를 모두 더해 넣습니다. 걸레받이 1개 길이는 사려는 제품의 길이를 넣어요. 제품마다 1개 길이가 다르니 상품 정보에서 꼭 확인하세요. 이 글에서는 1개 2.4m짜리를 고른 것으로 잡았습니다.</p>
+    <p>안방은 둘레 13.8m에서 방문과 붙박이장 3.3m를 빼서 <b>걸레받이 10.5m, 2.4m짜리 5개</b>가 나옵니다. 작은방은 둘레 11.4m에서 0.8m를 빼서 <b>10.6m, 5개</b>, 거실은 둘레 18.6m에서 7.1m를 빼서 <b>11.5m, 5개</b>입니다.</p>
+    <p><a class="try-calc" href="/floor/#s=eyJmIjp7ImJiIjp0cnVlLCJiYkRvb3IiOiIzLjMiLCJiYkxlbiI6IjIuNCJ9LCJyIjp7InJvb21zIjpbWyLslYjrsKkiLDMuNiwzLjNdXX19">이 안방 걸레받이 그대로 계산해 보기</a></p>
+    <p>세 방을 한 번에 넣고 빼는 길이 11.2m를 합쳐 넣으면 <b>32.6m, 14개</b>가 나옵니다. 그런데 방마다 따로 구한 개수를 더하면 5 + 5 + 5 = <b>15개</b>로 하나가 더 많습니다. 어느 쪽이 맞을까요. 다음 단계에서 벽 하나씩 잘라 보면 답이 보입니다.</p>
+    <p><a class="try-calc" href="/floor/#s=eyJmIjp7ImJiIjp0cnVlLCJiYkRvb3IiOiIxMS4yIiwiYmJMZW4iOiIyLjQifSwiciI6eyJyb29tcyI6W1si6rGw7IukIiw1LjQsMy45XSxbIuyViOuwqSIsMy42LDMuM10sWyLsnpHsnYDrsKkiLDMuMCwyLjddXX19">세 방을 한 번에 계산해 보기</a></p>
+
+    <h2>3단계: 벽마다 잘라 쓰는 계획을 세운다</h2>
+    <p>집 전체 길이를 2.4m로 나누는 계산은, 잘라 낸 자투리를 어느 방에서든 남김없이 이어 쓸 수 있다고 보는 값입니다. 실제로는 벽 하나가 끝나는 모서리에서 자르고, 짧은 자투리는 길이가 맞는 벽이 없으면 버려집니다. 그래서 방마다 나눠 올림한 15개가 현장에 가까운 숫자예요.</p>
+    <p>안방으로 확인해 보겠습니다. 붙박이장은 방문 쪽 구석에 있어서, 장 뒤로 가려진 벽 0.6m에는 걸레받이를 못 붙이는 대신 방 쪽으로 드러난 장 옆면 0.6m에 붙입니다. 그래서 붙이는 구간은 긴 벽 3.6m, 짧은 벽 3.3m, 붙박이장 옆 벽 1.2m, 방문 옆 벽 1.8m, 장 옆면 0.6m 다섯 곳이고, 더하면 10.5m로 계산기 값과 같습니다.</p>
+    <figure>
+      <a class="gd-zoom" href="/img/guide/baseboard-molding-length-room.svg" target="_blank" rel="noopener" aria-label="그림 크게 보기 (새 창)"><img src="/img/guide/baseboard-molding-length-room.svg" width="600" height="520" alt="안방 3.6m × 3.3m 평면도. 걸레받이를 붙이는 구간은 긴 벽 3.6m, 짧은 벽 3.3m, 붙박이장 2.4m 옆 벽 1.2m, 방문 0.9m 옆 벽 1.8m, 붙박이장 옆면 0.6m로 합계 10.5m" loading="lazy"></a>
+      <figcaption>안방 둘레 13.8m에서 방문 0.9m와 붙박이장 2.4m를 빼면 걸레받이를 붙일 길이는 10.5m입니다. 그림: 집 공사 계산기</figcaption>
+    </figure>
+    <ol>
+      <li>1번 막대는 통째로 긴 벽 3.6m의 앞부분에 씁니다.</li>
+      <li>2번 막대를 1.2m씩 둘로 잘라, 하나는 긴 벽의 나머지 1.2m에, 하나는 붙박이장 옆 벽 1.2m에 씁니다.</li>
+      <li>3번 막대는 통째로 짧은 벽 3.3m의 앞부분에 씁니다.</li>
+      <li>4번 막대에서 0.9m를 잘라 짧은 벽의 나머지에 쓰면 1.5m가 남습니다.</li>
+      <li>5번 막대를 1.8m와 0.6m로 잘라 방문 옆 벽과 붙박이장 옆면에 씁니다.</li>
+    </ol>
+    <p>5개로 딱 맞고 1.5m 자투리가 하나 남습니다. 다만 2번, 5번 막대처럼 둘로 나눠 여유 없이 쓰는 자리는 자를 때 몇 mm만 어긋나도 모자랍니다. 그래서 방마다 나눠 구한 개수에 <b>집 전체로 1개쯤 여유</b>를 두는 편이 안전합니다. 남은 자투리는 문틀 옆처럼 짧은 구간 보수용으로 보관해 두세요.</p>
+    <figure>
+      <a class="gd-zoom" href="/img/guide/baseboard-molding-length-cut.svg" target="_blank" rel="noopener" aria-label="그림 크게 보기 (새 창)"><img src="/img/guide/baseboard-molding-length-cut.svg" width="600" height="420" alt="2.4m 걸레받이 5개를 안방 벽마다 나눠 쓰는 재단도. 1번은 긴 벽 2.4m, 2번은 1.2m와 1.2m, 3번은 짧은 벽 2.4m, 4번은 0.9m를 쓰고 1.5m가 남고, 5번은 방문 옆 벽 1.8m와 장 옆면 0.6m" loading="lazy"></a>
+      <figcaption>안방 걸레받이 5개 재단도. 노란 부분이 남는 자투리입니다. 그림: 집 공사 계산기</figcaption>
+    </figure>
+
+    <h2>4단계: 천장 몰딩은 문 위로도 지나간다</h2>
+    <p>천장 몰딩은 벽과 천장이 만나는 선을 따라 붙으니, 문이나 베란다 문 위로도 끊기지 않고 지나갑니다. 그래서 문 폭 합계에 0을 넣고 방 둘레를 그대로 씁니다. 빼는 곳은 붙박이장이 천장까지 닿아 몰딩이 들어갈 자리가 없는 경우뿐입니다.</p>
+    <p>예시 집은 거실과 안방 천장 몰딩만 바꾸기로 했습니다. 거실은 둘레 그대로 <b>18.6m, 2.4m짜리 8개</b>입니다. 벽으로 나눠 보면 5.4m 벽 두 개는 통째 막대 2개에 0.6m씩, 3.9m 벽 두 개는 통째 막대 1개에 1.5m씩이 필요합니다. 통째로 쓰는 막대가 6개, 남은 0.6m와 1.5m를 한 막대에서 함께 잘라 내면 2개가 더 들어 8개로 계산기 값과 같습니다.</p>
+    <p><a class="try-calc" href="/floor/#s=eyJmIjp7ImJiIjp0cnVlLCJiYkRvb3IiOiIwIiwiYmJMZW4iOiIyLjQifSwiciI6eyJyb29tcyI6W1si6rGw7IukIiw1LjQsMy45XV19fQ">거실 천장 몰딩 그대로 계산해 보기</a></p>
+    <p>안방은 붙박이장이 천장까지 닿아 있어 그 위 2.4m를 빼면 <b>11.4m, 5개</b>입니다. 장 윗부분이 천장에서 떨어져 있다면 빼지 않고 13.8m, 6개로 잡아야 해요. 두 방을 더하면 천장 몰딩은 <b>13개</b>입니다. 붙박이장 위를 확인하지 않고 주문하면 이 한 개 차이가 그대로 남거나 모자랍니다.</p>
+
+    <h2>5단계: 지금 걸레받이 높이도 재 둔다</h2>
+    <p>길이를 다 쟀다면 지금 붙어 있는 걸레받이의 높이도 재 두세요. 오래 붙어 있던 걸레받이를 떼면, 그 높이까지는 벽지가 없거나 색이 다르거나 본드 자국이 남아 있는 경우가 많습니다. 새 걸레받이가 예전 것보다 낮으면 그 자국이 위로 드러나요. 그래서 도배를 새로 하지 않는다면 새 제품은 지금 높이와 같거나 더 높은 것으로 고르는 게 안전합니다.</p>
+    <p>바닥재를 함께 바꾸는 경우에는 순서도 정해 둡니다. 보통 바닥을 먼저 깔고 걸레받이를 마지막에 붙여, 바닥재 가장자리의 틈을 걸레받이가 덮게 합니다. 바닥이 높아지면 걸레받이가 덮는 벽 높이가 그만큼 줄어드니, 높이를 고를 때 새 바닥 두께도 같이 생각하세요. 오래된 집은 벽이 완전히 곧지 않아 걸레받이 아래로 틈이 생기기도 하니, 벽 아래쪽을 손으로 훑어 크게 휜 곳이 있는지 미리 봐 두면 시공할 때 당황하지 않습니다.</p>
+
+    <h2>6단계: 모서리와 이음 자리를 미리 정한다</h2>
+    <p>길이 계산이 끝났다면 붙이기 전에 두 가지를 정해 둡니다. 하나는 모서리 처리입니다. 방 안쪽 모서리와 기둥처럼 튀어나온 바깥 모서리에서는 두 막대가 만나는데, 각도를 맞춰 비스듬히 자르거나 전용 모서리 마감재를 쓰는 방법이 있습니다. 제품마다 맞는 마감재와 권하는 시공 방법이 다르니 상품 정보를 확인하세요. 비스듬히 자르는 방식이라면 모서리마다 조금씩 더 길게 잘라 맞추게 되니, 여유 개수를 꼭 챙깁니다.</p>
+    <p>다른 하나는 이음 자리입니다. 거실 5.4m 벽처럼 막대 길이보다 긴 벽은 중간에 이음이 생깁니다. 이음은 소파나 가구 뒤처럼 눈에 덜 띄는 쪽으로 보내고, 짧은 조각은 문틀 옆이나 모서리 쪽에 두면 깔끔해 보입니다. 천장 몰딩은 이음이 눈높이보다 위에 있어 생각보다 잘 보이니, 들어오는 문에서 정면으로 보이는 벽에는 이음을 두지 않는 쪽이 좋습니다.</p>
+
+    <h2>주문 전 확인 목록</h2>
+    <ol>
+      <li>방마다 가로·세로를 바닥 쪽에서 잰다.</li>
+      <li>문, 붙박이장 앞, 트인 통로, 베란다 문처럼 걸레받이가 끊기는 폭을 방마다 적는다. 방문은 방 안과 거실 양쪽에서 뺀다.</li>
+      <li>천장 몰딩은 문 폭을 빼지 않고, 천장까지 닿는 붙박이장 위만 뺀다.</li>
+      <li>제품 1개 길이를 확인하고 방마다 따로 개수를 구해 더한다. 예시 집은 걸레받이 15개, 천장 몰딩 13개.</li>
+      <li>집 전체로 1개쯤 여유를 더하고, 모서리 마감재가 따로 필요한지 본다.</li>
+    </ol>
+    <p>바닥재를 같이 바꾼다면 같은 계산기에서 장판 길이나 마루 박스 수까지 한 번에 나오니, 결과를 <a href="/order/">자재 목록</a>에 담아 두고 걸레받이·몰딩 개수와 함께 주문하면 빠지는 자재가 줄어듭니다. 바닥재 종류를 아직 못 정했다면 <a href="/guide/floor-choice/">장판·강마루·강화마루 고르는 기준</a>을 먼저 보세요.</p>
+  </article>
+  </div>
+
+  <section class="related gd-tools">
+    <h2>이 글과 함께 쓰는 계산기</h2>
+    <div class="list"><a class="item" href="/floor/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.33h18M3 14.67h18M10.5 4v5.33M15.5 9.33v5.33M7.5 9.33v5.33M12.5 14.67V20"/></svg></div><div class="txt"><b>장판 · 마루 계산기</b><span class="sub">필요한 장판 길이 · 마루 박스 수</span></div><div class="go">→</div></a><a class="item" href="/measure/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6 8v3M9.5 8v4.5M13 8v3M16.5 8v4.5M20 8v3"/></svg></div><div class="txt"><b>교체 전 치수 기록</b><span class="sub">방문·변기 바꾸기 전 재야 할 곳 · 기준 치수 정리</span></div><div class="go">→</div></a><a class="item" href="/order/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8M8 4a2 2 0 0 0-2 2v0H5v15h14V6h-1a2 2 0 0 0-2-2"/><path d="M9 11h6M9 15h6M9 19h3"/></svg></div><div class="txt"><b>자재 목록</b><span class="sub">계산기에서 담은 자재 모아 보기 · 복사 · 견적서로</span></div><div class="go">→</div></a></div>
+  </section>
+
+  <section class="related gd-list">
+    <h2>다른 공사 가이드</h2>
+    <div class="list"><a class="item" href="/guide/door-replace-size/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>방문교체 전 치수 재기, 문틀 교체까지 해야 할까</b><span class="sub">같은 집 방문 두 개를 재 보고, 문짝만 바꿔도 되는 문과 문틀 교체까지 생각해야 하는 문을 숫자로 가려 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/point-wallpaper/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>포인트벽지 한 면만 바꾸기, 벽 고르는 법과 롤 수</b><span class="sub">벽 한 면만 바꿀 때 어느 벽을 고를지, 몇 롤을 살지, 기존 벽지는 어떻게 할지 질문 순서대로 풀어 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/self-grout/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>욕실 줄눈 셀프 시공 순서, 파내기부터 줄눈재 양까지</b><span class="sub">욕실 하나를 예로 줄눈 파내기, 채우기, 닦기 순서와 줄눈재 개수를 따라가 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/new-home-measure/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>인테리어 실측 체크리스트, 이사 전 새 집 어디를 재야 하나</b><span class="sub">새 집에 한 번 들어갈 기회가 생겼을 때, 무엇을 어떤 순서로 재 와야 하는지 체크리스트로 따라가 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/water-pipe-freeze/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>수도 동파 예방과 얼었을 때 대처, 집 안에서 할 일</b><span class="sub">계량기함, 세탁실, 빈집까지 수도가 얼기 쉬운 곳을 질문 순서대로 짚어 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/mold-wall-repair/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>벽지 곰팡이 제거부터 다시 도배까지, 결로 벽 보수 순서</b><span class="sub">곰팡이 핀 벽을 어디까지 걷어내고, 무엇으로 다시 마감할지 작은방 하나로 따라가 봅니다.</span></div><div class="go">→</div></a></div>
+  </section>
+  <footer>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/embed/">계산기 퍼가기</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    가이드는 일반적인 기준을 정리한 참고 자료입니다. 집 상태와 제품에 따라 달라질 수 있으니 시공 전 시공자·제조사 안내를 꼭 확인하세요.
+  </footer>
+</div>
+
+<script src="/common.js?v=8144f9b5"></script>
+</body>
+</html>

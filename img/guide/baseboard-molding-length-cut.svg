@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">2.4m 걸레받이 5개 재단도</title>
+  <desc id="d">1번 긴 벽 2.4m, 2번 긴 벽 1.2m와 붙박이장 옆 1.2m, 3번 짧은 벽 2.4m, 4번 짧은 벽 0.9m와 남는 1.5m, 5번 방문 옆 벽 1.8m와 장 옆면 0.6m.</desc>
+  <rect width="600" height="420" fill="#f6f7f4"/>
+  <text x="20" y="32" font-size="18" font-weight="700" fill="#1c2024">2.4m짜리 5개를 벽마다 나눠 쓰기</text>
+  <g font-size="15" fill="#1c2024">
+    <text x="20" y="89" font-weight="700">1번</text>
+    <rect x="80" y="64" width="480" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="320" y="89" text-anchor="middle">긴 벽 2.4m</text>
+
+    <text x="20" y="151" font-weight="700">2번</text>
+    <rect x="80" y="126" width="240" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <rect x="320" y="126" width="240" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="200" y="151" text-anchor="middle">긴 벽 1.2m</text>
+    <text x="440" y="151" text-anchor="middle">장 옆 1.2m</text>
+
+    <text x="20" y="213" font-weight="700">3번</text>
+    <rect x="80" y="188" width="480" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="320" y="213" text-anchor="middle">짧은 벽 2.4m</text>
+
+    <text x="20" y="275" font-weight="700">4번</text>
+    <rect x="80" y="250" width="180" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <rect x="260" y="250" width="300" height="38" fill="#ffc400" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="170" y="275" text-anchor="middle">짧은 벽 0.9m</text>
+    <text x="410" y="275" text-anchor="middle" font-weight="700">남음 1.5m</text>
+
+    <text x="20" y="337" font-weight="700">5번</text>
+    <rect x="80" y="312" width="360" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <rect x="440" y="312" width="120" height="38" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+    <text x="260" y="337" text-anchor="middle">방문 옆 1.8m</text>
+    <text x="500" y="337" text-anchor="middle">옆면 0.6m</text>
+  </g>
+  <text x="300" y="392" font-size="15" fill="#5b6168" text-anchor="middle">붙이는 길이 10.5m · 5개 사용 · 자투리 1.5m</text>
+</svg>
