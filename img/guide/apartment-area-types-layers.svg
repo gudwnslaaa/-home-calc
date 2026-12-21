@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 560" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">매물 광고 속 면적의 겹</title>
+  <desc id="d">계약면적 안에 공급면적 112.39㎡, 그 안에 전용면적 84.97㎡와 주거공용면적 27.42㎡가 있고, 발코니 11.25㎡는 어느 면적에도 들어가지 않는 그림</desc>
+  <rect width="600" height="560" fill="#f6f7f4"/>
+  <rect x="20" y="20" width="560" height="390" rx="14" fill="none" stroke="#5b6168" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="40" y="52" font-size="17" font-weight="700" fill="#1c2024">계약면적 = 공급면적 + 기타공용면적</text>
+  <text x="40" y="76" font-size="14" fill="#5b6168">기타공용: 지하주차장·관리사무소 등</text>
+  <rect x="40" y="94" width="520" height="296" rx="12" fill="#fff" stroke="#1c2024" stroke-width="2"/>
+  <text x="60" y="126" font-size="17" font-weight="700" fill="#1c2024">공급면적 112.39㎡ (34.00평)</text>
+  <text x="60" y="150" font-size="14" fill="#5b6168">흔히 "34평형"이라고 부르는 기준</text>
+  <rect x="60" y="166" width="300" height="204" rx="10" fill="#ffc400" stroke="#1c2024" stroke-width="2"/>
+  <text x="210" y="240" font-size="18" font-weight="700" text-anchor="middle" fill="#1c2024">전용면적</text>
+  <text x="210" y="270" font-size="18" font-weight="700" text-anchor="middle" fill="#1c2024">84.97㎡</text>
+  <text x="210" y="296" font-size="16" text-anchor="middle" fill="#1c2024">(25.70평)</text>
+  <text x="210" y="332" font-size="14" text-anchor="middle" fill="#1c2024">현관문 안쪽, 우리 집만 쓰는 곳</text>
+  <rect x="376" y="166" width="164" height="204" rx="10" fill="#e4e7e1" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="458" y="226" font-size="16" font-weight="700" text-anchor="middle" fill="#1c2024">주거공용</text>
+  <text x="458" y="254" font-size="16" font-weight="700" text-anchor="middle" fill="#1c2024">27.42㎡</text>
+  <text x="458" y="278" font-size="15" text-anchor="middle" fill="#1c2024">(8.29평)</text>
+  <text x="458" y="312" font-size="14" text-anchor="middle" fill="#5b6168">계단·복도·</text>
+  <text x="458" y="332" font-size="14" text-anchor="middle" fill="#5b6168">현관 로비</text>
+  <rect x="20" y="430" width="560" height="110" rx="12" fill="#fff" stroke="#1c2024" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="40" y="464" font-size="17" font-weight="700" fill="#1c2024">발코니(서비스면적) 11.25㎡ (3.40평)</text>
+  <text x="40" y="492" font-size="15" fill="#1c2024">거실 앞 4.2×1.5m + 안방 앞 3.3×1.5m</text>
+  <text x="40" y="518" font-size="14" fill="#5b6168">위의 어느 면적에도 들어가지 않습니다</text>
+</svg>

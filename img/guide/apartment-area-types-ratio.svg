@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">전용률 비교</title>
+  <desc id="d">아파트 매물은 공급 112.39㎡ 중 전용 84.97㎡로 전용률 75.6%, 오피스텔 매물은 계약 52.8㎡ 중 전용 26.4㎡로 전용률 50.0%</desc>
+  <rect width="600" height="400" fill="#f6f7f4"/>
+  <text x="20" y="36" font-size="17" font-weight="700" fill="#1c2024">전용률 = 전용면적 ÷ 광고의 큰 숫자</text>
+  <text x="20" y="84" font-size="16" font-weight="700" fill="#1c2024">① 아파트: 공급 112.39㎡ (34.00평)</text>
+  <rect x="20" y="100" width="560" height="52" rx="8" fill="#e4e7e1" stroke="#1c2024" stroke-width="1.5"/>
+  <rect x="20" y="100" width="423" height="52" rx="8" fill="#ffc400" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="36" y="133" font-size="16" font-weight="700" fill="#1c2024">전용 84.97㎡ (25.70평)</text>
+  <text x="512" y="133" font-size="15" text-anchor="middle" fill="#1c2024">공용</text>
+  <text x="20" y="180" font-size="16" fill="#1c2024">84.97 ÷ 112.39 = <tspan font-weight="700">75.6%</tspan></text>
+  <text x="20" y="242" font-size="16" font-weight="700" fill="#1c2024">② 오피스텔: 계약 52.8㎡ (15.97평)</text>
+  <rect x="20" y="258" width="560" height="52" rx="8" fill="#e4e7e1" stroke="#1c2024" stroke-width="1.5"/>
+  <rect x="20" y="258" width="280" height="52" rx="8" fill="#ffc400" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="36" y="291" font-size="16" font-weight="700" fill="#1c2024">전용 26.4㎡ (7.99평)</text>
+  <text x="440" y="291" font-size="15" text-anchor="middle" fill="#1c2024">공용·주차장 등</text>
+  <text x="20" y="338" font-size="16" fill="#1c2024">26.4 ÷ 52.8 = <tspan font-weight="700">50.0%</tspan></text>
+  <text x="20" y="376" font-size="14" fill="#5b6168">광고의 큰 숫자가 같아도 노란 칸 크기가 다를 수 있습니다</text>
+</svg>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전용면적 공급면적 차이, 매물 광고 면적 읽는 법 – 집 공사 가이드</title>
+<meta name="description" content="전용면적은 현관문 안쪽 우리 집만 쓰는 넓이, 공급면적은 여기에 계단·복도 같은 주거공용면적을 더한 넓이입니다. 공급 112.39㎡·전용 84.97㎡ 매물이 왜 34평형인데 실제로는 25.70평인지, 전용률과 발코니까지 계산해 봤습니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="집 공사 계산기">
+<meta property="og:title" content="전용면적 공급면적 차이, 매물 광고 면적 읽는 법 – 집 공사 가이드">
+<meta property="og:description" content="전용면적은 현관문 안쪽 우리 집만 쓰는 넓이, 공급면적은 여기에 계단·복도 같은 주거공용면적을 더한 넓이입니다. 공급 112.39㎡·전용 84.97㎡ 매물이 왜 34평형인데 실제로는 25.70평인지, 전용률과 발코니까지 계산해 봤습니다.">
+<meta property="og:url" content="https://jibcalc.com/guide/apartment-area-types/">
+<meta property="og:image" content="https://jibcalc.com/img/og/guide-apartment-area-types.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://jibcalc.com/guide/apartment-area-types/">
+<link rel="alternate" type="application/rss+xml" title="집 공사 가이드" href="https://jibcalc.com/rss.xml">
+<script type="application/ld+json" id="crumb">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"집 공사 계산기","item":"https://jibcalc.com/"},{"@type":"ListItem","position":2,"name":"전용면적 공급면적 차이, 매물 광고 면적 읽는 법","item":"https://jibcalc.com/guide/apartment-area-types/"}]}</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "전용면적 공급면적 차이, 매물 광고 면적 읽는 법",
+  "description": "전용면적은 현관문 안쪽 우리 집만 쓰는 넓이, 공급면적은 여기에 계단·복도 같은 주거공용면적을 더한 넓이입니다. 공급 112.39㎡·전용 84.97㎡ 매물이 왜 34평형인데 실제로는 25.70평인지, 전용률과 발코니까지 계산해 봤습니다.",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
+  "inLanguage": "ko",
+  "mainEntityOfPage": "https://jibcalc.com/guide/apartment-area-types/",
+  "author": {
+    "@type": "Organization",
+    "name": "집 공사 계산기",
+    "url": "https://jibcalc.com/about/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "집 공사 계산기",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://jibcalc.com/img/logo-512.png"
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;700&display=swap"></noscript>
+<style>
+/* 집 공사 계산기 기본 스타일 — 현장 줄자 테마 (tools/apply-theme.js 가 모든 페이지에 넣음) */
+:root{
+  color-scheme:light;
+  --bg:#eef0ec; --card:#ffffff; --ink:#1c2024; --muted:#5b636b; --line:#d6dad3;
+  --field:#f7f8f5; --accent:#7a5a00; --accent-soft:#fff3c4; --soft:#f2f3ef;
+  --tape:#ffc400; --tape-deep:#e0ab00; --panel:#1c2024;
+  --shadow:0 1px 0 rgba(28,32,36,.04);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans KR","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums}
+/* 페이지 맨 위 줄자 띠 */
+body::before{content:"";display:block;height:14px;background-color:var(--tape);
+  background-image:
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px),
+    repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px);
+  background-size:100% 9px,100% 4px;background-repeat:no-repeat;background-position:0 0,0 0;
+  border-bottom:1px solid var(--tape-deep)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 18px 72px}
+a{color:var(--ink);text-decoration-color:var(--tape);text-decoration-thickness:3px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+header{text-align:left;margin-bottom:8px}
+header h1{font-size:1.85rem;font-weight:700;margin:4px 0 6px;letter-spacing:-0.02em;line-height:1.3}
+header p{margin:0;color:var(--muted);font-size:1rem;max-width:36em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:24px;margin-top:18px;box-shadow:var(--shadow)}
+.card h2{font-size:1.02rem;font-weight:700;margin:0 0 14px;color:var(--ink);letter-spacing:-0.01em}
+.card h2 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+  border-radius:5px;background:var(--tape);color:var(--ink);font-size:.8rem;font-weight:700;margin-right:9px;vertical-align:1px}
+label{display:block;font-size:.86rem;color:var(--muted);margin-bottom:6px;font-weight:500}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;
+  background:var(--field);color:var(--ink);font-size:1rem;font-family:inherit;
+  transition:border-color .15s, box-shadow .15s, background .15s}
+input::placeholder,textarea::placeholder{color:#8f969c}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:var(--card);
+  box-shadow:0 0 0 3px var(--accent-soft)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:1fr 1fr 1fr}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+.del{border:none;background:transparent;color:var(--muted);font-size:1.25rem;cursor:pointer;
+  min-width:44px;min-height:44px;padding:8px 10px;line-height:1;border-radius:8px}
+.del:hover{color:var(--ink);background:var(--soft)}
+.add{margin-top:6px;border:1px dashed #b9beb6;background:transparent;color:var(--ink);
+  border-radius:10px;padding:11px 12px;cursor:pointer;font-size:.92rem;width:100%;font-family:inherit;font-weight:500}
+.add:hover{border-color:var(--ink);background:var(--accent-soft)}
+.hint{font-size:.84rem;color:var(--muted);margin:10px 0 0}
+.divider{height:1px;background:var(--line);margin:22px 0}
+/* 결과판: 흑연색 바탕에 노란 숫자. 안쪽은 색 변수를 바꿔 어두운 판에 맞춤 */
+.result{--card:#1c2024;--ink:#f2f3ef;--muted:#aeb4b9;--line:#353b41;--field:#262b30;--soft:#262b30;--accent:#ffc400;--accent-soft:rgba(255,196,0,.16);
+  background:var(--panel);color:var(--ink);border-color:var(--panel);position:relative;overflow:hidden;padding-top:30px}
+.result::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background-color:var(--tape);
+  background-image:repeating-linear-gradient(90deg,#1c2024 0 1px,transparent 1px 10px);background-size:100% 4px;background-repeat:no-repeat}
+.result a{color:var(--ink)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--soft);border-radius:10px;padding:16px 18px;border:1px solid var(--line)}
+.stat .k{font-size:.86rem;color:var(--muted)}
+.stat .v{font-size:2rem;font-weight:700;color:var(--accent);letter-spacing:-0.02em;line-height:1.25;margin-top:2px}
+.stat .v small{font-size:.95rem;font-weight:500;color:var(--muted);margin-left:3px}
+.detail{margin-top:14px;font-size:.92rem;color:var(--muted);line-height:1.9}
+.detail b{color:var(--ink);font-weight:600}
+.ad-slot{margin-top:20px;min-height:0}
+article{margin-top:48px;padding:0 2px;max-width:40em}
+article h2{font-size:1.2rem;font-weight:700;margin:40px 0 10px;letter-spacing:-0.01em}
+article h3{font-size:1rem;font-weight:700;margin:24px 0 4px}
+article p,article li{color:#30363c}
+article table{width:100%;border-collapse:separate;border-spacing:0;font-size:.92rem;margin:12px 0;
+  background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+article th,article td{border-bottom:1px solid var(--line);padding:10px 14px;text-align:left}
+article tr:last-child td{border-bottom:none}
+article th{color:var(--muted);font-weight:600;background:var(--soft)}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);text-align:left}
+@media (max-width:560px){
+  .wrap{padding-top:20px}
+  header h1{font-size:1.6rem}
+  .card{padding:20px 16px}
+  .g2,.g3{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr 1fr auto}
+  .row .name{grid-column:1 / -1}
+  .big{grid-template-columns:1fr 1fr}
+  .stat{padding:13px 14px}
+  .stat .v{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<style>
+.gd-meta{font-size:.82rem;color:var(--muted);margin-top:6px}
+.gd article h2{margin-top:26px}
+.gd article h2:first-child{margin-top:0}
+.gd article li{margin-bottom:6px}
+.gd-tools{margin-top:18px}
+.gd-list .item .sub{white-space:normal}
+.gd figure{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.gd figure svg,.gd figure img{display:block;width:100%;height:auto;max-height:420px}
+.gd-zoom{display:block;position:relative;cursor:zoom-in}
+.gd-zoom::after{content:"눌러서 크게 보기";position:absolute;right:8px;bottom:8px;font-size:.75rem;background:rgba(28,32,36,.78);color:#fff;padding:3px 8px;border-radius:6px}
+@media (min-width:900px){.gd-zoom::after{display:none}}
+.try-calc{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:4px 0 8px;padding:0 16px;border-radius:12px;background:#ffc400;color:#1c2024;font-weight:700;text-decoration:none}
+.try-calc::after{content:"→"}
+.try-calc:hover{background:#e0ab00}
+.gd figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;line-height:1.5}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffc400">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/common.css?v=caf9e277">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2109467057955554" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p style="margin-bottom:10px"><a href="/guide/" style="color:var(--muted);text-decoration:none;font-size:.88rem;display:inline-flex;align-items:center;gap:8px"><img src="/img/logo-mark.svg" alt="" width="22" height="22">공사 가이드 목록</a></p>
+    <h1>전용면적 공급면적 차이, 매물 광고 면적 읽는 법</h1>
+    <p>매물 광고에 적힌 '112.39/84.97㎡' 같은 두 숫자가 각각 무엇인지, 몇 평이고 실제로 쓰는 넓이는 얼마인지 질문 순서대로 풀어 봅니다.</p>
+    <p class="gd-meta">집 공사 계산기 · 2026년 12월 21일 작성</p>
+  </header>
+
+  <div class="gd">
+  <article>
+<p>집을 보러 다니다 보면 광고마다 면적이 "112.39/84.97㎡", "34평형", "계약 52.8㎡"처럼 제각각으로 적혀 있습니다. 전용면적과 공급면적의 차이부터 정리하면, <b>전용면적은 현관문 안쪽에서 우리 집만 쓰는 넓이이고, 공급면적은 여기에 계단·복도처럼 같은 동 사람들이 함께 쓰는 주거공용면적을 더한 넓이</b>입니다. 흔히 말하는 "34평형"은 공급면적 기준이라, 실제로 살면서 쓰는 넓이는 그보다 한참 작아요.</p>
+    <p>이 글은 매물 광고 하나를 예로 들고, 사람들이 실제로 자주 묻는 질문 순서대로 따라갑니다. 숫자는 모두 <a href="/pyeong/">평수 계산기</a>와 <a href="/area/">면적 계산기</a>에 직접 넣어 나온 값이고, 손으로도 한 번씩 검산했습니다.</p>
+
+    <h2>광고에 숫자가 두 개면, 각각 무엇인가요?</h2>
+    <p>아파트 면적은 안쪽에서 바깥쪽으로 겹겹이 커진다고 생각하면 쉽습니다.</p>
+    <ul>
+      <li><b>전용면적(주거전용면적):</b> 방, 거실, 주방, 욕실처럼 현관문 안쪽에서 우리 세대만 쓰는 넓이입니다. 매물과 분양에서 말하는 59㎡, 84㎡가 이것이에요.</li>
+      <li><b>주거공용면적:</b> 계단, 복도, 1층 현관처럼 지상층에서 여러 세대가 함께 쓰는 넓이를 세대별로 나눈 몫입니다.</li>
+      <li><b>공급면적:</b> 전용면적 + 주거공용면적. "34평형", "25평형"처럼 평형을 말할 때 보통 이 숫자를 씁니다.</li>
+      <li><b>기타공용면적:</b> 지하층, 관리사무소처럼 주거공용에 들어가지 않는 나머지 공용 공간의 몫입니다. 지하주차장이 대표적이에요.</li>
+      <li><b>계약면적:</b> 공급면적 + 기타공용면적. 분양 계약서에 적히고, 오피스텔 광고에서 자주 보는 숫자입니다.</li>
+    </ul>
+    <p>그래서 아파트 광고에 "112.39/84.97㎡"처럼 두 숫자가 붙어 있으면 앞이 공급면적, 뒤가 전용면적인 경우가 대부분입니다. 큰 숫자가 공급, 작은 숫자가 전용이라고 기억하면 순서가 바뀌어 적혀 있어도 헷갈리지 않아요.</p>
+    <figure>
+      <a class="gd-zoom" href="/img/guide/apartment-area-types-layers.svg" target="_blank" rel="noopener" aria-label="그림 크게 보기 (새 창)"><img src="/img/guide/apartment-area-types-layers.svg" width="600" height="560" alt="계약면적 안에 공급면적 112.39㎡(34.00평)가 있고, 그 안에 전용면적 84.97㎡(25.70평)와 주거공용면적 27.42㎡(8.29평)가 들어 있다. 발코니 11.25㎡는 어느 면적에도 들어가지 않는다" loading="lazy"></a>
+      <figcaption>예시 매물의 면적을 겹으로 그렸습니다. 노란 칸이 실제로 우리 집 안에 있는 넓이예요. 그림: 집 공사 계산기</figcaption>
+    </figure>
+
+    <h2>"112.39/84.97㎡" 매물은 몇 평인가요?</h2>
+    <p>1평은 400/121㎡, 약 3.3058㎡입니다. 평수 계산기에 공급면적 112.39㎡를 넣으면 <b>34.00평</b>, 전용면적 84.97㎡를 넣으면 <b>25.70평</b>이 나옵니다. 광고에서 "34평"이라고 부르는 집의 실제 집 안 넓이는 25.7평이라는 뜻이에요.</p>
+    <p>둘의 차이 112.39 − 84.97 = 27.42㎡가 주거공용면적이고, 평으로는 <b>8.29평</b>입니다. 이 8평 남짓은 계단과 복도에 있으니 집 안에서는 쓸 수 없어요. 같은 전용 84㎡대라도 단지가 계단식인지 복도식인지, 동 구조가 어떤지에 따라 주거공용면적이 달라져서 32평형, 33평형, 34평형처럼 평형 이름이 갈립니다.</p>
+    <p><a class="try-calc" href="/pyeong/#s=eyJmIjp7Im0yIjoiMTEyLjM5In19">공급면적 112.39㎡ 평수로 바꿔 보기</a></p>
+    <p><a class="try-calc" href="/pyeong/#s=eyJmIjp7Im0yIjoiODQuOTcifX0">전용면적 84.97㎡ 평수로 바꿔 보기</a></p>
+
+    <h2>전용률은 어떻게 계산하고, 왜 봐야 하나요?</h2>
+    <p>전용률은 광고의 큰 숫자 가운데 실제 집 안 넓이가 차지하는 비율입니다. 전용면적을 공급면적(오피스텔이면 계약면적)으로 나누면 됩니다.</p>
+    <ul>
+      <li><b>예시 아파트:</b> 84.97 ÷ 112.39 = <b>75.6%</b></li>
+      <li><b>예시 오피스텔:</b> 광고에 "계약 52.8㎡ / 전용 26.4㎡"로 적힌 매물이라면 26.4 ÷ 52.8 = <b>50.0%</b></li>
+    </ul>
+    <p>평으로 바꾸면 차이가 더 잘 보입니다. 오피스텔의 계약면적 52.8㎡는 15.97평이라 "16평"처럼 들리지만, 전용면적 26.4㎡는 7.99평입니다. 아파트는 공급면적, 오피스텔은 계약면적이 광고의 큰 숫자로 쓰이는 일이 많아서, 큰 숫자끼리 비교하면 오피스텔이 실제보다 넓어 보이기 쉬워요. <b>서로 다른 매물을 비교할 때는 큰 숫자 말고 전용면적끼리</b> 비교하세요.</p>
+    <figure>
+      <a class="gd-zoom" href="/img/guide/apartment-area-types-ratio.svg" target="_blank" rel="noopener" aria-label="그림 크게 보기 (새 창)"><img src="/img/guide/apartment-area-types-ratio.svg" width="600" height="400" alt="아파트 매물은 공급 112.39㎡ 중 전용 84.97㎡로 전용률 75.6%, 오피스텔 매물은 계약 52.8㎡ 중 전용 26.4㎡로 전용률 50.0%를 막대로 비교한 그림" loading="lazy"></a>
+      <figcaption>노란 막대가 전용면적입니다. 광고의 큰 숫자가 무엇이냐에 따라 같은 비교도 결과가 달라집니다. 그림: 집 공사 계산기</figcaption>
+    </figure>
+
+    <h2>34평형과 32평형, 정말 2평 차이인가요?</h2>
+    <p>같은 동네에서 매물 두 개를 비교한다고 해 볼게요. 앞의 매물 A는 "공급 112.39㎡ / 전용 84.97㎡"인 34평형이고, 매물 B는 광고에 "공급 105.79㎡ / 전용 84.93㎡"로 적힌 32평형입니다. 이름만 보면 A가 2평 넓어 보입니다.</p>
+    <p>평수 계산기로 바꿔 보면 B의 공급면적 105.79㎡는 32.00평, 전용면적 84.93㎡는 <b>25.69평</b>입니다. A의 전용 25.70평과 거의 같아요. 두 집의 전용면적 차이는 84.97 − 84.93 = 0.04㎡뿐이고, 공급면적 차이는 대부분 계단·복도 몫인 주거공용면적에서 나옵니다. B의 주거공용면적은 105.79 − 84.93 = 20.86㎡(6.31평)로, A의 8.29평보다 2평 가까이 작습니다. 전용률도 B가 84.93 ÷ 105.79 = 80.3%로 더 높아요.</p>
+    <p><a class="try-calc" href="/pyeong/#s=eyJmIjp7Im0yIjoiODQuOTMifX0">매물 B 전용면적 84.93㎡ 평수로 바꿔 보기</a></p>
+    <p>정리하면 두 집의 집 안 넓이는 사실상 같습니다. 평형 이름이 다르다고 방 크기가 다르리라 생각하지 말고, 전용면적과 실제 방 배치를 보고 고르세요. 방 구조가 다르면 같은 넓이라도 쓰기 편한 정도가 달라지니, 평면도가 있으면 방마다 가로·세로를 함께 비교하는 게 좋습니다.</p>
+
+    <h2>발코니는 어느 면적에 들어가나요?</h2>
+    <p>발코니는 전용면적에도, 공급면적에도 들어가지 않습니다. 그래서 '서비스면적'이라고 부르기도 해요. 같은 전용 84㎡라도 발코니가 넓은 집은 실제로 쓸 수 있는 공간이 더 넓습니다.</p>
+    <p>예시 집에는 거실 앞에 4.2m × 1.5m, 안방 앞에 3.3m × 1.5m 발코니가 있습니다. 면적 계산기에 직사각형 두 개로 넣으면 6.30㎡ + 4.95㎡ = <b>11.25㎡(3.40평)</b>가 나옵니다. 광고 숫자 어디에도 없는 3.4평이 따로 있는 셈이에요. 발코니가 이미 확장되어 있는지, 몇 곳이 있는지는 광고만으로 알기 어려우니 집을 볼 때 직접 확인하고 폭과 깊이를 재 오세요.</p>
+    <p><a class="try-calc" href="/area/#s=eyJmIjp7InVuaXQiOiJtIiwidjFfMCI6IjQuMiIsInYxXzEiOiIxLjUiLCJ2Ml8wIjoiMy4zIiwidjJfMSI6IjEuNSJ9fQ">이 집 발코니 넓이 그대로 계산해 보기</a></p>
+
+    <h2>광고 숫자가 맞는지는 어디서 확인하나요?</h2>
+    <p>중개사무소의 매물 광고는 건물 면적을 전용면적으로, ㎡ 단위로 적도록 되어 있습니다. 그래서 요즘 광고에는 ㎡로 된 전용면적이 들어가고, 아파트는 공급면적을 함께 적는 경우가 많아요. 다만 광고는 사람이 옮겨 적은 숫자라 틀릴 수 있습니다.</p>
+    <ul>
+      <li><b>전용면적:</b> 아파트처럼 여러 세대가 있는 건물은 집합건축물대장의 전유부에 적힌 면적이 기준입니다. 계약 전에 대장을 떼어 광고 숫자와 맞는지 보세요.</li>
+      <li><b>공급면적·계약면적:</b> 단지와 타입마다 다릅니다. 분양 당시 입주자모집공고나 분양 계약서에 주거전용, 주거공용, 그 밖의 공용면적이 나뉘어 적혀 있습니다.</li>
+      <li><b>평형 이름:</b> "34평형"은 부르는 이름일 뿐이라 공식 면적이 아닙니다. 계산할 때는 ㎡ 숫자를 쓰세요.</li>
+    </ul>
+
+    <h2>인테리어 견적에는 어떤 숫자를 써야 하나요?</h2>
+    <p>도배·바닥재·타일 수량을 낼 때는 광고의 어느 숫자도 그대로 쓰면 안 됩니다. 공급면적은 계단과 복도까지 들어간 숫자라 물량이 크게 부풀고, 전용면적도 벽이 차지하는 자리와 욕실·현관처럼 바닥재를 따로 쓰는 곳까지 한데 묶인 숫자예요. 방마다 잰 바닥 넓이를 더하면 보통 전용면적보다 작게 나옵니다.</p>
+    <p>그래서 견적은 방마다 실측한 가로·세로로 냅니다. 무엇을 어떤 순서로 재야 하는지는 <a href="/guide/new-home-measure/">이사 전 새 집 실측 체크리스트</a>에 정리해 두었고, 잰 숫자로 가구가 들어가는지 보려면 <a href="/room/">가구 배치 도우미</a>에 넣어 보면 됩니다. 업체 견적서에 "34평 기준"처럼 평형만 적혀 있다면, 실제로 어느 숫자로 물량을 잡았는지 꼭 물어보세요.</p>
+    <p>견적을 "평당 얼마"로 말하는 경우도 조심해야 합니다. 예시 집에서 그 평이 공급면적 기준이면 34.00평, 전용면적 기준이면 25.70평이라 곱하는 숫자가 8평 넘게 달라집니다. 여러 업체의 견적을 나란히 놓고 볼 때는 평당 단가보다 어느 면적을 기준으로 몇 평을 곱했는지부터 맞춰 봐야 비교가 됩니다.</p>
+
+    <p><b>한눈에 정리하면 이렇습니다.</b></p>
+    <ul>
+      <li>전용면적: 현관문 안쪽 우리 집 넓이. 매물 비교는 이 숫자로.</li>
+      <li>공급면적 = 전용 + 주거공용(계단·복도). "○○평형"의 기준.</li>
+      <li>계약면적 = 공급 + 기타공용(지하주차장·관리사무소 등). 오피스텔 광고에 자주 나옴.</li>
+      <li>발코니는 어느 면적에도 안 들어가는 서비스면적.</li>
+      <li>예시 매물: 공급 112.39㎡(34.00평), 전용 84.97㎡(25.70평), 전용률 75.6%, 발코니 11.25㎡(3.40평).</li>
+      <li>32평형(전용 84.93㎡, 25.69평)과 34평형의 집 안 넓이 차이는 0.04㎡.</li>
+      <li>공사 물량은 광고 숫자가 아니라 방마다 실측한 값으로.</li>
+    </ul>
+    <p>광고 숫자 하나만 보고 "넓다, 좁다"를 정하기보다, 전용면적을 평으로 바꿔 보고 발코니까지 더해 보면 실제로 살 공간이 머릿속에 그려집니다. 집을 보러 가기 전에 관심 매물 두세 개의 전용면적을 평수 계산기로 바꿔 나란히 적어 가 보세요.</p>
+  </article>
+  </div>
+
+  <section class="related gd-tools">
+    <h2>이 글과 함께 쓰는 계산기</h2>
+    <div class="list"><a class="item" href="/pyeong/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M4 3.5h13M4 2v3M17 2v3M20.5 7v13M19 7h3M19 20h3"/></svg></div><div class="txt"><b>평수 계산기</b><span class="sub">㎡ ↔ 평 변환 · 방 크기로 평수 · 아파트 면적 해설</span></div><div class="go">→</div></a><a class="item" href="/area/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h7V4h9v16z"/><path d="M4 20l7-7"/></svg></div><div class="txt"><b>면적 계산기</b><span class="sub">사각형·삼각형·원·ㄱ자 면적 · ㎡ / 평</span></div><div class="go">→</div></a><a class="item" href="/room/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="1.5"/><rect x="5.5" y="5.5" width="6" height="8" rx="1"/><path d="M14 21v-4.5a4.5 4.5 0 0 1 4.5-4.5H21"/></svg></div><div class="txt"><b>가구 배치 도우미</b><span class="sub">침대·옷장 넣어 보기 · 문 걸림 · 통로 폭</span></div><div class="go">→</div></a></div>
+  </section>
+
+  <section class="related gd-list">
+    <h2>다른 공사 가이드</h2>
+    <div class="list"><a class="item" href="/guide/baseboard-molding-length/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>걸레받이 교체 길이 계산, 천장 몰딩은 몇 개 살까</b><span class="sub">방 3개 집을 예로 걸레받이와 천장 몰딩 길이를 재고, 벽마다 어떻게 잘라 써야 개수가 모자라지 않는지 따라가 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/door-replace-size/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>방문교체 전 치수 재기, 문틀 교체까지 해야 할까</b><span class="sub">같은 집 방문 두 개를 재 보고, 문짝만 바꿔도 되는 문과 문틀 교체까지 생각해야 하는 문을 숫자로 가려 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/point-wallpaper/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>포인트벽지 한 면만 바꾸기, 벽 고르는 법과 롤 수</b><span class="sub">벽 한 면만 바꿀 때 어느 벽을 고를지, 몇 롤을 살지, 기존 벽지는 어떻게 할지 질문 순서대로 풀어 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/self-grout/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>욕실 줄눈 셀프 시공 순서, 파내기부터 줄눈재 양까지</b><span class="sub">욕실 하나를 예로 줄눈 파내기, 채우기, 닦기 순서와 줄눈재 개수를 따라가 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/new-home-measure/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>인테리어 실측 체크리스트, 이사 전 새 집 어디를 재야 하나</b><span class="sub">새 집에 한 번 들어갈 기회가 생겼을 때, 무엇을 어떤 순서로 재 와야 하는지 체크리스트로 따라가 봅니다.</span></div><div class="go">→</div></a><a class="item" href="/guide/water-pipe-freeze/"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H11v17H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H13v17h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 7.5h2M15.5 7.5h2"/></svg></div><div class="txt"><b>수도 동파 예방과 얼었을 때 대처, 집 안에서 할 일</b><span class="sub">계량기함, 세탁실, 빈집까지 수도가 얼기 쉬운 곳을 질문 순서대로 짚어 봅니다.</span></div><div class="go">→</div></a></div>
+  </section>
+  <footer>
+    <div class="foot-links"><a href="/guide/">공사 가이드</a><a href="/embed/">계산기 퍼가기</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/contact/">문의</a><a href="mailto:gudwnslaaa@naver.com">gudwnslaaa@naver.com</a></div>
+    가이드는 일반적인 기준을 정리한 참고 자료입니다. 집 상태와 제품에 따라 달라질 수 있으니 시공 전 시공자·제조사 안내를 꼭 확인하세요.
+  </footer>
+</div>
+
+<script src="/common.js?v=8144f9b5"></script>
+</body>
+</html>
