@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">덧방 시공 때 현관문 아래 틈 확인</title>
+  <desc id="d">기존 타일 위에 접착층과 새 타일이 올라가면 바닥이 그만큼 높아지므로, 현관문 아래 틈이 새 타일과 접착층 두께를 합친 것보다 커야 문이 걸리지 않는다는 단면 그림</desc>
+  <rect width="600" height="340" fill="#f6f7f4"/>
+  <text x="20" y="32" font-size="17" font-weight="700" fill="#1c2024">덧방 전에 문 아래 틈부터 재기</text>
+  <rect x="60" y="60" width="200" height="150" fill="#fff" stroke="#1c2024" stroke-width="2.5"/>
+  <text x="160" y="140" font-size="16" text-anchor="middle" fill="#1c2024">현관문</text>
+  <rect x="40" y="250" width="320" height="26" fill="#e3e5e0" stroke="#1c2024" stroke-width="1.5"/>
+  <text x="200" y="268" font-size="13" text-anchor="middle" fill="#1c2024">기존 타일</text>
+  <rect x="40" y="236" width="320" height="14" fill="#ffc400" stroke="#1c2024" stroke-width="1.5"/>
+  <rect x="40" y="222" width="320" height="14" fill="#fff" stroke="#1c2024" stroke-width="1.5"/>
+  <path d="M60 222h200" stroke="#1c2024" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M285 210v40M279 210h12M279 250h12" stroke="#1c2024" stroke-width="1.8"/>
+  <text x="300" y="196" font-size="15" fill="#1c2024">문 아래 틈</text>
+  <path d="M380 222v28M374 222h12M374 250h12" stroke="#1c2024" stroke-width="1.8"/>
+  <text x="396" y="232" font-size="15" fill="#1c2024">새 타일 +</text>
+  <text x="396" y="252" font-size="15" fill="#1c2024">접착층</text>
+  <text x="20" y="306" font-size="16" font-weight="700" fill="#1c2024">문 아래 틈 &gt; 새 타일 두께 + 접착층 두께</text>
+  <text x="20" y="328" font-size="14" fill="#5b6168">모자라면 문 하부 조정이나 기존 타일 철거를 함께 견적받습니다.</text>
+</svg>

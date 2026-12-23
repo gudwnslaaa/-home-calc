@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" font-family="IBM Plex Sans KR, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">현관 바닥 1.5m × 1.2m에 타일 크기별로 깔아 본 그림</title>
+  <desc id="d">같은 현관 바닥에 300×300, 600×600, 200×200 타일을 깔았을 때 줄눈 모양과 잘리는 줄, 필요한 장수와 박스 수</desc>
+  <rect width="600" height="330" fill="#f6f7f4"/>
+  <text x="20" y="32" font-size="17" font-weight="700" fill="#1c2024">현관 바닥 1.5m × 1.2m (1.80㎡)</text>
+  <text x="20" y="56" font-size="14" fill="#5b6168">노란 줄 = 반장 이하로 잘라 넣는 자리</text>
+  <rect x="25" y="95" width="150" height="120" fill="#fff" stroke="#1c2024" stroke-width="2.5"/>
+  <path d="M55.0 95v120M85.0 95v120M115.0 95v120M145.0 95v120M25 125.0h150M25 155.0h150M25 185.0h150" stroke="#5b6168" stroke-width="1"/>
+  <rect x="25" y="95" width="150" height="120" fill="none" stroke="#1c2024" stroke-width="2.5"/>
+  <text x="100.0" y="245" font-size="17" font-weight="700" text-anchor="middle" fill="#1c2024">300×300</text>
+  <text x="100.0" y="269" font-size="15" text-anchor="middle" fill="#1c2024">22장 → 3박스</text>
+  <text x="100.0" y="291" font-size="13" text-anchor="middle" fill="#5b6168">박스당 10장</text>
+  <rect x="220" y="95" width="150" height="120" fill="#fff" stroke="#1c2024" stroke-width="2.5"/>
+  <rect x="340.0" y="95" width="30.0" height="120" fill="#ffc400"/>
+  <path d="M280.0 95v120M340.0 95v120M220 155.0h150" stroke="#5b6168" stroke-width="1"/>
+  <rect x="220" y="95" width="150" height="120" fill="none" stroke="#1c2024" stroke-width="2.5"/>
+  <text x="295.0" y="245" font-size="17" font-weight="700" text-anchor="middle" fill="#1c2024">600×600</text>
+  <text x="295.0" y="269" font-size="15" text-anchor="middle" fill="#1c2024">6장 → 2박스</text>
+  <text x="295.0" y="291" font-size="13" text-anchor="middle" fill="#5b6168">박스당 4장</text>
+  <rect x="415" y="95" width="150" height="120" fill="#fff" stroke="#1c2024" stroke-width="2.5"/>
+  <rect x="555.0" y="95" width="10.0" height="120" fill="#ffc400"/>
+  <path d="M435.0 95v120M455.0 95v120M475.0 95v120M495.0 95v120M515.0 95v120M535.0 95v120M555.0 95v120M415 115.0h150M415 135.0h150M415 155.0h150M415 175.0h150M415 195.0h150" stroke="#5b6168" stroke-width="1"/>
+  <rect x="415" y="95" width="150" height="120" fill="none" stroke="#1c2024" stroke-width="2.5"/>
+  <text x="490.0" y="245" font-size="17" font-weight="700" text-anchor="middle" fill="#1c2024">200×200</text>
+  <text x="490.0" y="269" font-size="15" text-anchor="middle" fill="#1c2024">49장 → 2박스</text>
+  <text x="490.0" y="291" font-size="13" text-anchor="middle" fill="#5b6168">박스당 25장</text>
+  <text x="20" y="319" font-size="13" fill="#5b6168">줄눈 2mm, 로스율 300·200은 10%, 600은 15%로 계산</text>
+</svg>

@@ -19,9 +19,9 @@
 - [x] 방문 교체 전에 재야 할 치수 — door-replace-size (2026-12-16)
 - [x] 몰딩·걸레받이 교체 길이 계산하는 법 — baseboard-molding-length (2026-12-18)
 - [x] 아파트 매물 광고의 면적 읽는 법: 전용·공급·계약면적 — apartment-area-types (2026-12-21)
+- [x] 현관 타일 바꾸기: 타일 크기 고르기와 수량 — entrance-tile-size (2026-12-23)
 
 ## 쓸 주제 (위에서부터)
-- [ ] 현관 타일 바꾸기: 타일 크기 고르기와 수량 (계산기: tile)
 - [ ] 아이방 침대 고르기와 배치 (계산기: bed-size, room)
 - [ ] 원룸 셀프 인테리어 예산 짜는 법 (계산기: estimate, order, pyeong)
 - [ ] 인테리어 견적 여러 곳 비교하는 체크리스트 (계산기: estimate, vat)
